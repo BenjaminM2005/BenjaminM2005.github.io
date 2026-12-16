@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Benjamin Muya | Portfolio</title>
+  <meta name="description" content="Benjamin Muya, Business Information Technology at Virginia Tech. Web apps, databases, and data projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Top menu ===== -->
+  <nav class="nav">
+    <a href="#top" class="logo">Ben Muya</a>
+    <div class="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ===== Intro ===== -->
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <p class="pill">Open to full-time roles starting May 2027</p>
+        <h1>Benjamin Muya</h1>
+        <p class="hero-sub">Business Information Technology at Virginia Tech</p>
+        <p class="hero-intro">
+          I build web apps and databases that solve real business problems. My favorite part is
+          figuring out what people actually need, then building something that does it. Most of my
+          projects below include the code or files, so feel free to download them and look around.
+        </p>
+        <div class="hero-buttons">
+          <a href="resume.pdf" class="btn btn-main" target="_blank">View resume</a>
+          <a href="https://www.linkedin.com/in/benjamin-muya-845262286" class="btn btn-light" target="_blank">LinkedIn</a>
+          <a href="#contact" class="btn btn-light">Contact</a>
+        </div>
+      </div>
+      <img src="headshot.jpg" alt="Benjamin Muya" class="hero-photo">
+    </div>
+  </header>
+
+  <!-- ===== Quick facts ===== -->
+  <div class="facts">
+    <div class="fact"><span class="fact-big">May 2027</span><span class="fact-small">Graduating</span></div>
+    <div class="fact"><span class="fact-big">Northern VA</span><span class="fact-small">Based in the DMV</span></div>
+    <div class="fact"><span class="fact-big">8 projects</span><span class="fact-small">Most with downloadable files</span></div>
+    <div class="fact"><span class="fact-big">Flask + MySQL</span><span class="fact-small">My main stack</span></div>
+  </div>
+
+  <!-- ===== Projects ===== -->
+  <section id="projects" class="section">
+    <h2>Projects</h2>
+    <p class="section-intro">Click a download button to get the code or files for that project. Each download includes a short note on what I built.</p>
+
+    <div class="project-grid">
+
+      <!-- ReadIn -->
+      <article class="card">
+        <div class="card-top">
+          <div class="icon icon-maroon">
+            <svg viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4z"/><rect x="10" y="9" width="4" height="3"/><path d="M11 9V8a1 1 0 0 1 2 0v1"/></svg>
+          </div>
+          <div>
+            <p class="card-type">Full-stack web app</p>
+            <h3>ReadIn: Secure Messaging App</h3>
+          </div>
+        </div>
+        <p class="card-meta">3-person team &middot; Fall 2026</p>
+        <p>A messaging app set up for a defense contractor, where each employee's clearance level decides which message groups they can open.</p>
+        <ul>
+          <li>Designed and built the 5-table MySQL database, with rules for clearance levels, roles, and CUI/ITAR labels</li>
+          <li>Built the login and Employee Management module with hashed passwords and role-based access</li>
+          <li>Made a workforce dashboard with clickable charts by department and clearance</li>
+        </ul>
+        <div class="tags"><span>Flask</span><span>MySQL</span><span>Bootstrap</span><span>FusionCharts</span></div>
+        <div class="card-actions">
+          <a href="downloads/ReadIn-Code.zip" class="btn-download" download>Download code (9.6 MB)</a>
+        </div>
+      </article>
+
+      <!-- Pickup Stats -->
+      <article class="card">
+        <div class="card-top">
+          <div class="icon icon-orange">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4v16M6.5 6.5c3 2.5 3 8.5 0 11M17.5 6.5c-3 2.5-3 8.5 0 11"/></svg>
+          </div>
+          <div>
+            <p class="card-type">AI-agent project</p>
+            <h3>Pickup Basketball Stat Tracker</h3>
+          </div>
+        </div>
+        <p class="card-meta">Individual &middot; Dec 2026</p>
+        <p>An app for logging pickup games and tracking each player's points, rebounds, and assists. I built it with an AI coding agent, made the design calls, and reviewed every change.</p>
+        <ul>
+          <li>Worked through 12 issues, reading and approving the agent's code for each one</li>
+          <li>Caught a setup bug the agent's own test missed, plus out-of-scope edits</li>
+          <li>4-table schema, player averages, a trend chart, and 35 tests</li>
+        </ul>
+        <div class="tags"><span>Flask</span><span>MySQL</span><span>GitHub Copilot</span><span>pytest</span></div>
+        <div class="card-actions">
+          <a href="downloads/PickupStats-Code.zip" class="btn-download" download>Download code (7.8 MB)</a>
+        </div>
+      </article>
+
+      <!-- Jungle Gem -->
+      <article class="card">
+        <div class="card-top">
+          <div class="icon icon-green">
+            <svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/></svg>
+          </div>
+          <div>
+            <p class="card-type">Real client website</p>
+            <h3>Jungle Gem Plant Co.</h3>
+          </div>
+        </div>
+        <p class="card-meta">2 developers &middot; Fall 2026</p>
+        <p>The website for a real plant shop in Christiansburg, VA. I built the cart and the newsletter email template. Later, the owner decided not to sell online, so the final site dropped the shop and cart.</p>
+        <ul>
+          <li>Cart saves items in the browser and won't let customers order more than what's in stock</li>
+          <li>Sends the shop a pre-filled order email with item SKUs</li>
+          <li>Newsletter template built to display correctly in Gmail and Outlook</li>
+        </ul>
+        <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Git/GitHub</span></div>
+        <div class="card-actions">
+          <a href="downloads/JungleGem-Final-Site.zip" class="btn-download" download>Final site (3 MB)</a>
+          <a href="downloads/JungleGem-With-Cart.zip" class="btn-download btn-outline" download>Version with my cart (0.2 MB)</a>
+        </div>
+      </article>
+
+      <!-- Global Expenditure -->
+      <article class="card">
+        <div class="card-top">
+          <div class="icon icon-navy">
+            <svg viewBox="0 0 24 24"><path d="M4 20h16"/><rect x="6" y="11" width="3" height="7"/><rect x="11" y="6" width="3" height="12"/><rect x="16" y="9" width="3" height="9"/></svg>
+          </div>
+          <div>
+            <p class="card-type">Data analysis</p>
+            <h3>Global Expenditure Analysis</h3>
+          </div>
+        </div>
+        <p class="card-meta">Individual &middot; Python</p>
+        <p>A comparison of military, healthcare, and education spending for the top 10 countries over five years.</p>
+        <ul>
+          <li>Cleaned and merged SIPRI and World Bank data that named countries differently</li>
+          <li>Checked my numbers against published figures, within about 1%</li>
+          <li>Made 20+ charts comparing total, per-person, and percent-of-GDP spending</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>pandas</span><span>matplotlib</span><span>Jupyter</span></div>
+        <div class="card-actions">
+          <a href="downloads/GlobalExpenditure-Project.zip" class="btn-download" download>Notebook, data &amp; charts (9.8 MB)</a>
+        </div>
+      </article>
+
+      <!-- Comic store redesign -->
+      <article class="card">
+        <div class="card-top">
+          <div class="icon icon-maroon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="5"/><rect x="14" y="4" width="7" height="5"/><rect x="8.5" y="15" width="7" height="5"/><path d="M6.5 9v3h11V9M12 12v3"/></svg>
+          </div>
+          <div>
+            <p class="card-type">Systems analysis</p>
+            <h3>Retail System Redesign</h3>
+          </div>
+        </div>
+        <p class="card-meta">Individual &middot; Comic book store</p>
+        <p>An analysis and redesign of a comic book store's sales and inventory system, from how it works today (AS-IS) to how it should work (TO-BE).</p>
+        <ul>
+          <li>Added an editable cart with a review step before checkout</li>
+          <li>Added a returns process that puts refunded comics back into stock</li>
+          <li>Documented it with use case, activity, sequence, and class diagrams</li>
+        </ul>
+        <div class="tags"><span>UML</span><span>Visual Paradigm</span><span>Requirements</span></div>
+        <div class="card-actions">
+          <a href="downloads/ComicStore-TO-BE-Design.pdf" class="btn-download" target="_blank">View design document (PDF)</a>
+        </div>
+      </article>
+
+      <!-- Event Rental Database -->
+      <article class="card">
+        <div class="card-top">
+          <div class="icon icon-navy">
+            <svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>
+          </div>
+          <div>
+            <p class="card-type">Database design</p>
+            <h3>Event Equipment Rental Database</h3>
+          </div>
+        </div>
+        <p class="card-meta">4-person team &middot; Fall 2026</p>
+        <p>A 9-table MySQL database for a business that rents out event equipment like tables, tents, speakers, and generators.</p>
+        <ul>
+          <li>Normalized design with keys, CHECK constraints, and powered vs. non-powered equipment subtypes</li>
+          <li>13 stored procedures for revenue by category and city, repeat customers, and employee workload, plus 2 triggers that keep payment totals and equipment counts up to date</li>
+          <li>I owned query validation and built the final EER diagram</li>
+        </ul>
+        <div class="tags"><span>MySQL</span><span>SQL</span><span>EER Modeling</span></div>
+        <div class="card-actions">
+          <a href="downloads/EventRental-Database.zip" class="btn-download" download>Download database (1.4 MB)</a>
+          <a href="downloads/EventRental-EER-Diagram.pdf" class="btn-download btn-outline" target="_blank">View EER diagram</a>
+        </div>
+      </article>
+
+      <!-- SharePoint -->
+      <article class="card">
+        <div class="card-top">
+          <div class="icon icon-orange">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="6" height="6"/><rect x="15" y="14" width="6" height="6"/><path d="M9 7h6a3 3 0 0 1 3 3v4M15 17H9a3 3 0 0 1-3-3v-4"/></svg>
+          </div>
+          <div>
+            <p class="card-type">Workflow automation</p>
+            <h3>SharePoint Referral Automation</h3>
+          </div>
+        </div>
+        <p class="card-meta">Team &middot; ACCA</p>
+        <p>Replaced a slow, manual referral process at ACCA with an automated SharePoint workflow.</p>
+        <ul>
+          <li>Saved staff 10+ hours per week</li>
+          <li>I rebuilt the intake forms that feed SharePoint Lists</li>
+          <li>Wrote the guides staff use to enter and track records</li>
+        </ul>
+        <div class="tags"><span>SharePoint</span><span>Power Automate</span><span>Microsoft Forms</span></div>
+        <p class="card-note">Built for ACCA, so the files stay internal.</p>
+      </article>
+
+      <!-- Logistics DSS -->
+      <article class="card">
+        <div class="card-top">
+          <div class="icon icon-green">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>
+          </div>
+          <div>
+            <p class="card-type">Decision support system</p>
+            <h3>Logistics Decision Support System</h3>
+          </div>
+        </div>
+        <p class="card-meta">Presented at the VT BIT Showcase</p>
+        <p>An Excel and VBA tool that finds the cheapest way to ship products from several warehouses to several destinations.</p>
+        <ul>
+          <li>Used Solver to minimize total shipping cost within each warehouse's supply and each destination's demand</li>
+          <li>Wrote the core VBA logic and cost formulas behind the model</li>
+          <li>Menu-driven interface with a role-based login, input validation, and pivot chart reports</li>
+        </ul>
+        <div class="tags"><span>Excel</span><span>VBA</span><span>Solver</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===== Experience ===== -->
+  <section id="experience" class="section section-tint">
+    <h2>Experience</h2>
+    <div class="timeline">
+      <div class="job">
+        <p class="job-date">Jun 2024 &ndash; Aug 2025 &middot; Annandale, VA</p>
+        <h3>IT Team Member, ACCA</h3>
+        <p>Maintained the organization's Microsoft 365 SharePoint portal, rebuilt 50+ intake and directory forms so submissions went straight into SharePoint Lists, and wrote user guides for staff.</p>
+      </div>
+      <div class="job">
+        <p class="job-date">Aug 2021 &ndash; Jun 2023 &middot; Springfield, VA</p>
+        <h3>IT Support Technician Intern, IIB Development</h3>
+        <p>Configured, repaired, and reimaged 300+ machines, and gave hands-on technical support to end users.</p>
+      </div>
+      <div class="job">
+        <p class="job-date">May 2020 &ndash; Aug 2023 &middot; Bristow, VA</p>
+        <h3>IT Volunteer, Grace Covenant Church</h3>
+        <p>Developed and maintained the church's web pages in HTML and CSS.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Skills ===== -->
+  <section id="skills" class="section">
+    <h2>Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-box">
+        <h3>Languages</h3>
+        <div class="tags"><span>Python</span><span>SQL</span><span>Java</span><span>JavaScript</span><span>HTML/CSS</span><span>VBA</span></div>
+      </div>
+      <div class="skill-box">
+        <h3>Web &amp; Databases</h3>
+        <div class="tags"><span>Flask</span><span>Jinja</span><span>MySQL</span><span>Bootstrap</span><span>FusionCharts</span></div>
+      </div>
+      <div class="skill-box">
+        <h3>Microsoft 365</h3>
+        <div class="tags"><span>SharePoint</span><span>Power Automate</span><span>Power Apps</span><span>Microsoft Forms</span><span>Excel</span></div>
+      </div>
+      <div class="skill-box">
+        <h3>Tools</h3>
+        <div class="tags"><span>Git/GitHub</span><span>pandas</span><span>Jupyter</span><span>pytest</span><span>Jira</span><span>Agile</span><span>Visual Paradigm</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section id="contact" class="contact">
+    <h2>Let's talk</h2>
+    <p>I'm looking for full-time roles starting May 2027, especially in the DC, Maryland, and Virginia area.</p>
+    <p class="contact-email">benmuya8@gmail.com</p>
+    <div class="hero-buttons">
+      <a href="https://www.linkedin.com/in/benjamin-muya-845262286" class="btn btn-main" target="_blank">Connect on LinkedIn</a>
+      <a href="resume.pdf" class="btn btn-light" target="_blank">View resume</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2026 Benjamin Muya</p>
+  </footer>
+
+</body>
+</html>
