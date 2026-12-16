@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery — Jungle Gem Plant Co.</title>
+<meta name="description" content="A look inside Jungle Gem Plant Co., a woman-owned specialty plant shop in Historic Cambria, Christiansburg, VA. Rare plants, easy keepers, and work from local artists.">
+<meta property="og:title" content="Gallery — Jungle Gem Plant Co.">
+<meta property="og:description" content="A look inside the shop in Historic Cambria, Christiansburg, VA.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000000'/%3E%3Cpath d='M16 5 L27 16 L16 27 L5 16 Z' fill='none' stroke='%23CBC3C1' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=20261108g">
+</head>
+<body><div style="background:#1f2430;color:#e9e6e1;font:13px Arial,sans-serif;text-align:center;padding:8px 14px;position:relative;z-index:9999">Class project demo of the Jungle Gem Plant Co. website (final version), not the shop's official site.<a href="/jungle-gem-cart/" style="color:#ffb27a;font-weight:600;margin-left:10px">See the version with the cart</a><a href="/#projects" style="color:#ffb27a;font-weight:600;margin-left:10px">&larr; Back to Ben Muya's portfolio</a></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <nav aria-label="Main">
+    <a class="logo" href="index.html"><img src="assets/logo-sm.webp?v=20261102" alt="Jungle Gem Plant Co." width="450" height="221"></a>
+    <div class="nav-links">
+      <a href="gallery.html" aria-current="page">Gallery</a>
+      <a href="care.html">Care</a>
+      <div class="dd" data-dd>
+        <a href="visit.html">Visit</a>
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="visit-menu" aria-label="Visit sections">
+          <svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+        <div class="dd-menu" id="visit-menu">
+          <div class="dd-links">
+            <span class="dd-label">Visit</span>
+            <a href="visit.html#hours">Hours &amp; location</a>
+            <a href="visit.html#directions">Getting here</a>
+            <a href="visit.html#faq">Questions</a>
+            <a href="visit.html#newsletter">Newsletter</a>
+          </div>
+          <a class="dd-feature dd-sign" href="visit.html#hours">
+            <span class="dd-label">Right now</span>
+            <strong class="dd-status" data-open-now>Open now</strong>
+            <span class="dd-hours">Tue&ndash;Sat<br>10am&ndash;6pm</span>
+            <span class="dd-hours">1035 Cambria St NE<br>Christiansburg, VA</span>
+            <span class="dd-hours">(540) 922-7673</span>
+          </a>
+        </div>
+      </div>
+      <span class="nav-icons">
+        <a class="icon-link" href="https://www.instagram.com/junglegemplantco/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg>
+        </a>
+      </span>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap" id="main">
+
+  <section class="hero page gal-hero">
+    <h1>From the <em>shop floor</em>.</h1>
+    <div class="btn-row">
+      <a class="btn" href="visit.html">Plan a visit &rarr;</a>
+      <a class="btn ghost" href="care.html">Care guides</a>
+    </div>
+  </section>
+
+  <!-- Photos come from GALLERY in js/plants.js — add the shop's photos there. -->
+  <section class="band gal-band">
+    <div class="gallery" data-gallery></div>
+  </section>
+
+  <section class="band light">
+    <div class="head">
+      <h2>See something you like?</h2>
+    </div>
+    <div class="visit-grid">
+      <div class="visit-cell">
+        <span class="tag">Come by</span>
+        <p>1035 Cambria St NE</p>
+        <p class="muted">Historic Cambria, Christiansburg</p>
+      </div>
+      <a class="visit-cell" href="tel:+15409227673">
+        <span class="tag">Call to ask what&rsquo;s in</span>
+        <p>(540) 922-7673</p>
+        <p class="muted">We&rsquo;re happy to set something aside</p>
+      </a>
+      <a class="visit-cell" href="https://www.instagram.com/junglegemplantco/" target="_blank" rel="noopener">
+        <span class="tag">New arrivals</span>
+        <p>@junglegemplantco</p>
+        <p class="muted">Follow on Instagram &rarr;</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="band" id="makers">
+    <div class="head">
+      <h2>More than plants</h2>
+    </div>
+    <div class="ship-grid makers-grid">
+      <div>
+        <strong>Rare finds</strong>
+        <p>Rare plants come in small batches and go fast. Follow <a href="https://www.instagram.com/junglegemplantco/" target="_blank" rel="noopener">@junglegemplantco</a> for new arrivals, or call to ask what&rsquo;s in.</p>
+      </div>
+      <div>
+        <strong>Handcrafted goods</strong>
+        <p>Pieces made by hand, for your plants and your shelves. Selection changes &mdash; come see it in person.</p>
+      </div>
+      <div>
+        <strong>Local artists</strong>
+        <p>We carry work from amazing artists on consignment. Are you a maker? <a href="mailto:hello@junglegemplantco.com?subject=Consignment%20inquiry">Ask about consigning &rarr;</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-size photo viewer (opened from the gallery) -->
+  <dialog class="lightbox" data-lightbox aria-label="Photo viewer">
+    <button class="lb-close" type="button" data-lb-close aria-label="Close">&times;</button>
+    <button class="lb-nav lb-prev" type="button" data-lb-step="-1" aria-label="Previous photo">&#8249;</button>
+    <figure>
+      <img data-lb-img src="" alt="">
+      <figcaption data-lb-cap></figcaption>
+    </figure>
+    <button class="lb-nav lb-next" type="button" data-lb-step="1" aria-label="Next photo">&#8250;</button>
+  </dialog>
+
+</main>
+
+<footer>
+  <a class="logo logo-foot" href="index.html"><img src="assets/logo-sm.webp?v=20261102" alt="Jungle Gem Plant Co. home" width="450" height="221" loading="lazy"></a>
+  <nav aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="care.html">Plant Care</a>
+    <a href="visit.html">Visit</a>
+    <a href="visit.html#newsletter">Newsletter</a>
+    <a href="https://www.instagram.com/junglegemplantco/" target="_blank" rel="noopener">Instagram</a>
+  </nav>
+  <span class="meta">1035 Cambria St NE, Christiansburg, VA &middot; <a href="tel:+15409227673">(540) 922-7673</a> &middot; &copy; <span data-year>2026</span></span>
+</footer>
+
+<script src="js/plants.js?v=20261108g"></script>
+<script src="js/main.js?v=20261108g"></script>
+</body>
+</html>

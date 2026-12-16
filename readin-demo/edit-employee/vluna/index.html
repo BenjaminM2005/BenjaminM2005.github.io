@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html data-bs-theme="light" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Edit Employee - ReadIn</title>
+    <link rel="stylesheet" href="/readin-demo/static/assets/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i&amp;display=swap">
+    <link rel="stylesheet" href="/readin-demo/static/assets/fonts/fontawesome-all.min.css">
+    <link rel="stylesheet" href="/readin-demo/static/assets/fonts/font-awesome.min.css">
+    <link rel="stylesheet" href="/readin-demo/static/assets/fonts/fontawesome5-overrides.min.css">
+</head>
+
+<body id="page-top"><div style="background:#1f2430;color:#e9e6e1;font:13px Arial,sans-serif;text-align:center;padding:8px 14px;position:relative;z-index:2000">Live demo of ReadIn with sample data. You're signed in as Valerie Luna (Security Admin). Saving is turned off. <a href="/#projects" style="color:#ffb27a;font-weight:600;margin-left:8px">&larr; Back to Ben Muya's portfolio</a></div>
+    <div id="wrapper">
+        <nav class="navbar align-items-start p-0 sidebar sidebar-dark bg-danger navbar-dark" style="min-width:220px;min-height:100vh;align-self:stretch;"><div class="container-fluid d-flex flex-column align-items-stretch p-0"><a class="navbar-brand text-white px-3 py-3" href="/readin-demo/">🔒 ReadIn</a><div class="nav flex-column">
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/">Home</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/employee-directory/">Employees</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/workforce-dashboard/">Workforce Dashboard</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/group-directory/">Groups</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/group-dashboard/">Group Dashboard</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/messages/">Group Chat</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/message-search/">Message Search</a>
+
+
+
+
+
+
+<a class="nav-link text-white px-3 py-2" href="/readin-demo/login/">Logout</a></div></div></nav>
+        <div class="d-flex flex-column" id="content-wrapper">
+            <div id="content">
+                <header class="bg-white shadow-sm text-end p-3 mb-4">Valerie · vluna@readin.com · SecurityAdmin | ReadIn</header>
+                <div class="container-fluid">
+                    <div class="d-sm-flex justify-content-between align-items-center mb-4">
+                        <h3 class="text-dark mb-0">Edit Employee</h3><a class="btn btn-secondary" href="/readin-demo/employee-directory/">Back to Directory</a>
+                    </div>
+                    <!-- Show any error message from Flask (e.g. a required field is missing) -->
+                    <!-- alert-dismissible + the btn-close button let the user close the message (Bootstrap JS does the work) -->
+                    
+                    <div class="row">
+                        <div class="col-lg-4">
+                            <div class="card shadow mb-4">
+                                <div class="card-header py-3">
+                                    <p class="text-danger m-0 fw-bold">Employee Summary</p>
+                                </div>
+                                <div class="card-body text-center"><i class="fas fa-user-edit text-danger mb-3 fa-4x"></i>
+                                    <!-- Summary of the employee being edited, from the database -->
+                                    <h5 class="text-dark mb-2">Valerie Luna</h5>
+                                    <p class="text-muted mb-2">vluna@readin.com</p>
+                                    <p class="text-muted mb-0">Status: <span class="badge bg-success">Active</span></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="card shadow mb-4">
+                                <div class="card-header py-3">
+                                    <p class="text-danger m-0 fw-bold">Employee Information</p>
+                                </div>
+                                <div class="card-body">
+                                    <p class="text-muted mb-3">Update the fields that changed. The work email can't be edited because it identifies the employee.</p>
+                                    <!-- method="post" sends the form back to this page; the email stays in the URL -->
+                                    <form method="post" action="#"><input type="hidden" name="csrf_token" value="2e2e6202f629264a52f2a1eba947371e52a1c48ecc846a27fc779d49a6ee9a31">
+                                        <!-- Each value="..." fills the box with the employee's current data -->
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="mb-3"><label class="form-label" for="firstname"><strong>First Name *</strong></label><input class="form-control form-control" type="text" id="firstname" name="firstname" maxlength="50" placeholder="e.g. Jordan" required="" value="Valerie"></div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="mb-3"><label class="form-label" for="lastname"><strong>Last Name *</strong></label><input class="form-control form-control" type="text" id="lastname" name="lastname" maxlength="50" placeholder="e.g. Hayes" required="" value="Luna"></div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <!-- Email is shown only: readonly, and no name="" so it isn't sent with the form -->
+                                                <div class="mb-3"><label class="form-label" for="email"><strong>Work Email (read-only)</strong></label><input class="form-control form-control" type="email" id="email" maxlength="100" value="vluna@readin.com" readonly=""></div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="mb-3"><label class="form-label" for="jobtitle"><strong>Job Title *</strong></label><input class="form-control form-control" type="text" id="jobtitle" name="jobtitle" maxlength="100" placeholder="e.g. Systems Engineer" required="" value="Security Administrator"></div>
+                                            </div>
+                                        </div>
+                                        <!-- In each dropdown, "selected" marks the employee's current choice -->
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="mb-3"><label class="form-label" for="departmentid"><strong>Department *</strong></label><select class="form-select form-select" id="departmentid" name="departmentid" required="">
+                                                        <option value="">Select a department</option>
+                                                        
+                                                        <option value="4" >Contracts</option>
+                                                        
+                                                        <option value="1" selected>Cybersecurity</option>
+                                                        
+                                                        <option value="2" >Engineering</option>
+                                                        
+                                                        <option value="5" >HR</option>
+                                                        
+                                                        <option value="3" >Program Management</option>
+                                                        
+                                                    </select></div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="mb-3"><label class="form-label" for="clearancelevel"><strong>Clearance Level *</strong></label><select class="form-select form-select" id="clearancelevel" name="clearancelevel" required="">
+                                                        <option value="">Select a clearance level</option>
+                                                        <option value="0" >0 - None</option>
+                                                        <option value="1" >1 - Confidential</option>
+                                                        <option value="2" >2 - Secret</option>
+                                                        <option value="3" selected>3 - Top Secret</option>
+                                                    </select></div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="mb-3"><label class="form-label" for="approle"><strong>Role *</strong></label><select class="form-select form-select" id="approle" name="approle" required="">
+                                                        <option value="">Select a role</option>
+                                                        <option value="Employee" >Employee</option>
+                                                        <option value="SecurityAdmin" selected>SecurityAdmin</option>
+                                                        <option value="ComplianceOfficer" >ComplianceOfficer</option>
+                                                    </select></div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="mb-3"><label class="form-label" for="accountstatus"><strong>Account Status *</strong></label><select class="form-select form-select" id="accountstatus" name="accountstatus" required="">
+                                                        <option value="">Select a status</option>
+                                                        <option value="Active" selected>Active</option>
+                                                        <option value="Inactive" >Inactive</option>
+                                                    </select></div>
+                                            </div>
+                                        </div>
+                                        <!-- Notes is optional, so it has no * and no "required" -->
+                                        <div class="mb-3"><label class="form-label" for="notes"><strong>Notes</strong></label><textarea class="form-control" id="notes" name="notes" maxlength="500" rows="3" placeholder="Optional"></textarea></div>
+                                        <div class="mb-3 alert alert-warning" role="alert">
+                                            <p class="text-dark mb-0">Lowering a clearance level removes access to any groups above the new level.</p>
+                                        </div>
+                                        <div class="mt-2 mb-0"><button class="btn btn-danger" type="submit">Save Changes</button><a class="btn btn-secondary ms-2" href="/readin-demo/employee-directory/">Cancel</a></div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer class="bg-white sticky-footer">
+                <div class="container my-auto">
+                    <div class="text-center my-auto copyright"><span>Copyright © ReadIn 2026</span></div>
+                </div>
+            </footer>
+        </div><a class="border rounded d-inline scroll-to-top" href="#page-top"><i class="fas fa-angle-up"></i></a>
+    </div>
+    <script src="/readin-demo/static/assets/bootstrap/js/bootstrap.min.js"></script>
+    <script src="/readin-demo/static/assets/js/theme.js"></script>
+<script src="/readin-demo/static/js/demo.js"></script>
+</body>
+
+</html>

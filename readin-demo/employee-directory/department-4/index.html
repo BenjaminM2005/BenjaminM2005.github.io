@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html data-bs-theme="light" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Employee Directory - ReadIn</title>
+    <link rel="stylesheet" href="/readin-demo/static/assets/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i&amp;display=swap">
+    <link rel="stylesheet" href="/readin-demo/static/assets/fonts/fontawesome-all.min.css">
+    <link rel="stylesheet" href="/readin-demo/static/assets/fonts/font-awesome.min.css">
+    <link rel="stylesheet" href="/readin-demo/static/assets/fonts/fontawesome5-overrides.min.css">
+</head>
+
+<body id="page-top"><div style="background:#1f2430;color:#e9e6e1;font:13px Arial,sans-serif;text-align:center;padding:8px 14px;position:relative;z-index:2000">Live demo of ReadIn with sample data. You're signed in as Valerie Luna (Security Admin). Saving is turned off. <a href="/#projects" style="color:#ffb27a;font-weight:600;margin-left:8px">&larr; Back to Ben Muya's portfolio</a></div>
+    <div id="wrapper">
+        <nav class="navbar align-items-start p-0 sidebar sidebar-dark bg-danger navbar-dark" style="min-width:220px;min-height:100vh;align-self:stretch;"><div class="container-fluid d-flex flex-column align-items-stretch p-0"><a class="navbar-brand text-white px-3 py-3" href="/readin-demo/">🔒 ReadIn</a><div class="nav flex-column">
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/">Home</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 active-link fw-bold" href="/readin-demo/employee-directory/">Employees</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/workforce-dashboard/">Workforce Dashboard</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/group-directory/">Groups</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/group-dashboard/">Group Dashboard</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/messages/">Group Chat</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/message-search/">Message Search</a>
+
+
+
+
+
+
+<a class="nav-link text-white px-3 py-2" href="/readin-demo/login/">Logout</a></div></div></nav>
+        <div class="d-flex flex-column" id="content-wrapper">
+            <div id="content">
+                <header class="bg-white shadow-sm text-end p-3 mb-4">Valerie · vluna@readin.com · SecurityAdmin | ReadIn</header>
+                <div class="container-fluid">
+                    <div class="d-sm-flex justify-content-between align-items-center mb-4">
+                        <h3 class="text-dark mb-0">Employee Directory</h3>
+                        <div><a class="btn btn-outline-danger" href="/readin-demo/workforce-dashboard/">Workforce Dashboard</a><a class="btn btn-danger ms-2" href="/readin-demo/add-employee/">+ Add Employee</a></div>
+                    </div>
+                    <!-- Show messages from add, edit, and delete.
+                         The category picks the color: success = green, warning = yellow, danger = red -->
+                    
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <p class="text-danger m-0 fw-bold">Search Employees</p>
+                        </div>
+                        <div class="card-body">
+                            <!-- method="get" puts the filters in the URL, e.g. /employee-directory?status=Active -->
+                            <!-- Each "selected" check keeps the user's choice showing after the search -->
+                            <form method="get" action="#">
+                            <div class="row mb-0 align-items-end">
+                                <div class="col-md-4"><label class="form-label" for="keyword"><strong>Name or Email</strong></label><input type="text" id="keyword" name="keyword" placeholder="Name or email" class="form-control" value=""></div>
+                                <div class="col-md-2"><label class="form-label" for="department"><strong>Department</strong></label><select id="department" name="department" class="form-select">
+                                        <option value="">All Departments</option>
+                                        <!-- One option per row in the department table -->
+                                        
+                                        <option value="4" selected>Contracts</option>
+                                        
+                                        <option value="1" >Cybersecurity</option>
+                                        
+                                        <option value="2" >Engineering</option>
+                                        
+                                        <option value="5" >HR</option>
+                                        
+                                        <option value="3" >Program Management</option>
+                                        
+                                    </select></div>
+                                <div class="col-md-2"><label class="form-label" for="clearance"><strong>Clearance</strong></label><select id="clearance" name="clearance" class="form-select">
+                                        <option value="">All Levels</option>
+                                        <option value="0" >None</option>
+                                        <option value="1" >Confidential</option>
+                                        <option value="2" >Secret</option>
+                                        <option value="3" >Top Secret</option>
+                                    </select></div>
+                                <div class="col-md-2"><label class="form-label" for="status"><strong>Status</strong></label><select id="status" name="status" class="form-select">
+                                        <option value="">All Statuses</option>
+                                        <option value="Active" >Active</option>
+                                        <option value="Inactive" >Inactive</option>
+                                    </select></div>
+                                <!-- type="submit" makes the button send the form.
+                                     Clear is a plain link back to the directory with no filters in the URL -->
+                                <div class="col-md-2 d-flex"><button class="btn btn-danger w-100" type="submit">Search</button><a class="btn btn-outline-secondary w-100 ms-2" href="/readin-demo/employee-directory/">Clear</a></div>
+                            </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="card shadow">
+                        <div class="card-header py-3">
+                            <p class="text-danger m-0 fw-bold">Employees</p>
+                        </div>
+                        <div class="card-body">
+                            <!-- X = rows found by the search, Y = everyone in the employee table -->
+                            <p class="text-muted mb-0">Showing 2 of 9 employees</p>
+                            <div class="table-responsive mt-2 table" id="dataTable" role="grid" aria-describedby="dataTable_info">
+                                <table class="table table-hover my-0" id="dataTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>Department</th>
+                                            <th>Job Title</th>
+                                            <th>Clearance</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <!-- Clearance is stored as 0-3; this list turns the number into a name -->
+                                    
+                                    <!-- Badge color for each level, in the same order: None, Confidential, Secret, Top Secret -->
+                                    
+                                    <tbody>
+                                        <!-- One table row per employee from the database -->
+                                        
+                                        <!-- Inactive rows use gray text. Bootstrap tables color each cell,
+                                             so the class goes on every <td>, not on the <tr> -->
+                                        
+                                        <tr>
+                                            <!-- "(You)" marks the logged-in admin's own row -->
+                                            <td class="">Jordan Hayes</td>
+                                            <td class="">jhayes@readin.com</td>
+                                            <td class="">Contracts</td>
+                                            <td class="">Compliance Officer</td>
+                                            <td class=""><span class="badge bg-warning text-dark">Secret</span></td>
+                                            <!-- Green badge for Active, grey for anything else -->
+                                            <td class=""><span class="badge bg-success">Active</span></td>
+                                            <!-- Each button sends this employee's email to the edit or delete page -->
+                                            <!-- No Delete button on your own row (BR4) -->
+                                            <td class=""><a class="btn btn-secondary btn-sm" href="/readin-demo/edit-employee/jhayes/">Edit</a><a class="btn btn-danger btn-sm ms-1" href="/readin-demo/confirm-delete/jhayes/">Delete</a></td>
+                                        </tr>
+                                        <!-- "else" runs only when the loop had no employees -->
+                                        
+                                        <!-- Inactive rows use gray text. Bootstrap tables color each cell,
+                                             so the class goes on every <td>, not on the <tr> -->
+                                        
+                                        <tr>
+                                            <!-- "(You)" marks the logged-in admin's own row -->
+                                            <td class="">Priya Shah</td>
+                                            <td class="">pshah@readin.com</td>
+                                            <td class="">Contracts</td>
+                                            <td class="">Contracts Analyst</td>
+                                            <td class=""><span class="badge bg-primary">Confidential</span></td>
+                                            <!-- Green badge for Active, grey for anything else -->
+                                            <td class=""><span class="badge bg-success">Active</span></td>
+                                            <!-- Each button sends this employee's email to the edit or delete page -->
+                                            <!-- No Delete button on your own row (BR4) -->
+                                            <td class=""><a class="btn btn-secondary btn-sm" href="/readin-demo/edit-employee/pshah/">Edit</a><a class="btn btn-danger btn-sm ms-1" href="/readin-demo/confirm-delete/pshah/">Delete</a></td>
+                                        </tr>
+                                        <!-- "else" runs only when the loop had no employees -->
+                                        
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer class="bg-white sticky-footer">
+                <div class="container my-auto">
+                    <div class="text-center my-auto copyright"><span>Copyright © ReadIn 2026</span></div>
+                </div>
+            </footer>
+        </div><a class="border rounded d-inline scroll-to-top" href="#page-top"><i class="fas fa-angle-up"></i></a>
+    </div>
+    <script src="/readin-demo/static/assets/bootstrap/js/bootstrap.min.js"></script>
+    <script src="/readin-demo/static/assets/js/theme.js"></script>
+<script src="/readin-demo/static/js/demo.js"></script>
+</body>
+
+</html>

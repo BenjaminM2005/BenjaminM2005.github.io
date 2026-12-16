@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html data-bs-theme="light" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Home - ReadIn</title>
+    <link rel="stylesheet" href="/readin-demo/static/assets/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i&amp;display=swap">
+    <link rel="stylesheet" href="/readin-demo/static/assets/fonts/fontawesome-all.min.css">
+    <link rel="stylesheet" href="/readin-demo/static/assets/fonts/font-awesome.min.css">
+    <link rel="stylesheet" href="/readin-demo/static/assets/fonts/fontawesome5-overrides.min.css">
+</head>
+
+<body id="page-top"><div style="background:#1f2430;color:#e9e6e1;font:13px Arial,sans-serif;text-align:center;padding:8px 14px;position:relative;z-index:2000">Live demo of ReadIn with sample data. You're signed in as Valerie Luna (Security Admin). Saving is turned off. <a href="/#projects" style="color:#ffb27a;font-weight:600;margin-left:8px">&larr; Back to Ben Muya's portfolio</a></div>
+    <div id="wrapper">
+        <nav class="navbar align-items-start p-0 sidebar sidebar-dark bg-danger navbar-dark" style="min-width:220px;min-height:100vh;align-self:stretch;"><div class="container-fluid d-flex flex-column align-items-stretch p-0"><a class="navbar-brand text-white px-3 py-3" href="/readin-demo/">🔒 ReadIn</a><div class="nav flex-column">
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/">Home</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/employee-directory/">Employees</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/workforce-dashboard/">Workforce Dashboard</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 active-link fw-bold" href="/readin-demo/group-directory/">Groups</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/group-dashboard/">Group Dashboard</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/messages/">Group Chat</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/message-search/">Message Search</a>
+
+
+
+
+
+
+<a class="nav-link text-white px-3 py-2" href="/readin-demo/login/">Logout</a></div></div></nav>
+        <div class="d-flex flex-column" id="content-wrapper">
+            <div id="content">
+                <header class="bg-white shadow-sm text-end p-3 mb-4">Valerie · vluna@readin.com · SecurityAdmin | ReadIn</header>
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col col-xxl-7">
+                            <h1>Group Directory</h1>
+                            <div class="card" style="margin-bottom: 24px;">
+                                <div class="card-body">
+                                    <h4 class="card-title">Search Groups</h4>
+                                    <form method="get" action="#">
+                                        <div class="row">
+                                            <div class="col"><label class="form-label">Group Name</label><input class="form-control" type="text" name="groupname"
+       placeholder="Enter Group Name" value=""></div>
+                                            <div class="col"><label class="col-form-label">Department<select class="form-select" name="departmentid">
+                                                        <option value="" selected>All Departments</option>
+<option value="4" >Contracts</option><option value="1" >Cybersecurity</option><option value="2" >Engineering</option><option value="5" >HR</option><option value="3" >Program Management</option>
+                                                    </select></label></div>
+                                            <div class="col"><label class="col-form-label">Minimum Clearance<select class="form-select" name="minclearance">
+                                                        <option value="" selected>All Levels</option>
+<option value="0" >None</option>
+<option value="1" >Confidential</option>
+<option value="2" >Secret</option>
+<option value="3" >Top Secret</option>
+                                                    </select></label></div>
+                                        </div><button class="btn btn-primary" type="submit">Search</button>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card-body">
+                                    <h4 class="card-title">Groups</h4>
+                                    <div class="table-responsive">
+                                        <table class="table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Group Name</th>
+                                                    <th>Department</th>
+                                                    <th>Minimum Clearance</th>
+                                                    <th>Owner</th>
+                                                    <th>Members</th>
+                                                    <th>Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+    
+    <tr>
+        <td>Cybersecurity Team</td>
+        <td>Cybersecurity</td>
+        <td>Top Secret</td>
+        <td>Sarah Williams</td>
+        <td>2</td>
+        <td>
+            <a href="/readin-demo/group-settings/2/">
+                Settings
+            </a>
+        </td>
+    </tr>
+    
+    <tr>
+        <td>Engineering Team</td>
+        <td>Engineering</td>
+        <td>Secret</td>
+        <td>Marcus Reed</td>
+        <td>5</td>
+        <td>
+            <a href="/readin-demo/group-settings/1/">
+                Settings
+            </a>
+        </td>
+    </tr>
+    
+    <tr>
+        <td>Program Management</td>
+        <td>Program Management</td>
+        <td>Confidential</td>
+        <td>No Owner</td>
+        <td>3</td>
+        <td>
+            <a href="/readin-demo/group-settings/3/">
+                Settings
+            </a>
+        </td>
+    </tr>
+    
+</tbody>
+                                        </table>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col"><a class="btn btn-primary" role="button" href="/readin-demo/create-group/">Create Group</a><a class="btn btn-primary" role="button" href="/readin-demo/group-dashboard/">Group Dashboard</a></div>
+                    </div>
+                </div>
+            </div>
+            <footer class="bg-white sticky-footer">
+                <div class="container my-auto">
+                    <div class="text-center my-auto copyright"><span>Copyright © ReadIn 2026</span></div>
+                </div>
+            </footer>
+        </div><a class="border rounded d-inline scroll-to-top" href="#page-top"><i class="fas fa-angle-up"></i></a>
+    </div>
+    <script src="/readin-demo/static/assets/bootstrap/js/bootstrap.min.js"></script>
+    <script src="/readin-demo/static/assets/js/theme.js"></script>
+<script src="/readin-demo/static/js/demo.js"></script>
+</body>
+
+</html>

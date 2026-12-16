@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html data-bs-theme="light" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Workforce Dashboard - ReadIn</title>
+    <link rel="stylesheet" href="/readin-demo/static/assets/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i&amp;display=swap">
+    <link rel="stylesheet" href="/readin-demo/static/assets/fonts/fontawesome-all.min.css">
+    <link rel="stylesheet" href="/readin-demo/static/assets/fonts/font-awesome.min.css">
+    <link rel="stylesheet" href="/readin-demo/static/assets/fonts/fontawesome5-overrides.min.css">
+</head>
+
+<body id="page-top"><div style="background:#1f2430;color:#e9e6e1;font:13px Arial,sans-serif;text-align:center;padding:8px 14px;position:relative;z-index:2000">Live demo of ReadIn with sample data. You're signed in as Valerie Luna (Security Admin). Saving is turned off. <a href="/#projects" style="color:#ffb27a;font-weight:600;margin-left:8px">&larr; Back to Ben Muya's portfolio</a></div>
+    <div id="wrapper">
+        <nav class="navbar align-items-start p-0 sidebar sidebar-dark bg-danger navbar-dark" style="min-width:220px;min-height:100vh;align-self:stretch;"><div class="container-fluid d-flex flex-column align-items-stretch p-0"><a class="navbar-brand text-white px-3 py-3" href="/readin-demo/">🔒 ReadIn</a><div class="nav flex-column">
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/">Home</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/employee-directory/">Employees</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 active-link fw-bold" href="/readin-demo/workforce-dashboard/">Workforce Dashboard</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/group-directory/">Groups</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/group-dashboard/">Group Dashboard</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/messages/">Group Chat</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/message-search/">Message Search</a>
+
+
+
+
+
+
+<a class="nav-link text-white px-3 py-2" href="/readin-demo/login/">Logout</a></div></div></nav>
+        <div class="d-flex flex-column" id="content-wrapper">
+            <div id="content">
+                <header class="bg-white shadow-sm text-end p-3 mb-4">Valerie · vluna@readin.com · SecurityAdmin | ReadIn</header>
+                <div class="container-fluid">
+                    <div class="d-sm-flex justify-content-between align-items-center mb-4">
+                        <h3 class="text-dark mb-0">Workforce Dashboard</h3>
+                    </div>
+                    <!-- Two charts side by side: col-lg-6 is half the width on large screens -->
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="card shadow mb-4">
+                                <div class="card-header py-3">
+                                    <p class="text-danger m-0 fw-bold">Employees by Department</p>
+                                </div>
+                                <div class="card-body text-center">
+                                    <!-- FusionCharts draws the chart inside this empty div -->
+                                    <div id="chart-container"></div>
+                                    <p class="text-muted mt-3 mb-0">Only Active accounts are counted (BR6).</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="card shadow mb-4">
+                                <div class="card-header py-3">
+                                    <p class="text-danger m-0 fw-bold">Active Employees by Clearance Level</p>
+                                </div>
+                                <div class="card-body text-center">
+                                    <!-- FusionCharts draws the doughnut chart inside this empty div -->
+                                    <div id="clearance-chart-container"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Small cards with the totals -->
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card shadow mb-4">
+                                <div class="card-body text-center">
+                                    <p class="text-muted mb-1">Total Employees</p>
+                                    <h3 class="text-dark mb-0">9</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card shadow mb-4">
+                                <div class="card-body text-center">
+                                    <p class="text-muted mb-1">Active Employees</p>
+                                    <h3 class="text-success mb-0">8</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card shadow mb-4">
+                                <div class="card-body text-center">
+                                    <p class="text-muted mb-1">Inactive Employees</p>
+                                    <h3 class="text-secondary mb-0">1</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer class="bg-white sticky-footer">
+                <div class="container my-auto">
+                    <div class="text-center my-auto copyright"><span>Copyright © ReadIn 2026</span></div>
+                </div>
+            </footer>
+        </div><a class="border rounded d-inline scroll-to-top" href="#page-top"><i class="fas fa-angle-up"></i></a>
+    </div>
+    <script src="/readin-demo/static/assets/bootstrap/js/bootstrap.min.js"></script>
+    <script src="/readin-demo/static/assets/js/theme.js"></script>
+
+    <!-- Load FusionCharts and its "fusion" theme from the FusionCharts CDN -->
+    <script src="https://cdn.fusioncharts.com/fusioncharts/latest/fusioncharts.js"></script>
+    <script src="https://cdn.fusioncharts.com/fusioncharts/latest/themes/fusioncharts.theme.fusion.js"></script>
+    <script>
+        // Data from Flask. tojson turns the Python list into JavaScript,
+        // e.g. [{"label": "HR", "value": 3}, {"label": "Engineering", "value": 5}]
+        const chartData = [{"label": "Contracts", "link": "/readin-demo/employee-directory/department-4/", "value": 2}, {"label": "Cybersecurity", "link": "/readin-demo/employee-directory/department-1/", "value": 2}, {"label": "Engineering", "link": "/readin-demo/employee-directory/department-2/", "value": 3}, {"label": "HR", "link": "/readin-demo/employee-directory/department-5/", "value": 1}, {"label": "Program Management", "link": "/readin-demo/employee-directory/department-3/", "value": 0}];
+        // Same idea for the clearance chart, e.g. [{"label": "Secret", "value": 4}, ...]
+        const clearanceData = [{"color": "#858796", "label": "None", "value": 1}, {"color": "#4E73DF", "label": "Confidential", "value": 2}, {"color": "#F6C23E", "label": "Secret", "value": 3}, {"color": "#E74A3B", "label": "Top Secret", "value": 2}];
+
+        // Draw the chart once FusionCharts has loaded
+        FusionCharts.ready(function () {
+            new FusionCharts({
+                type: 'column2d',              // a simple column chart
+                renderAt: 'chart-container',   // the id of the div above
+                width: '100%',
+                height: '400',
+                dataFormat: 'json',
+                dataSource: {
+                    chart: {
+                        caption: 'Employees by Department',
+                        xAxisName: 'Department',
+                        yAxisName: 'Employees',
+                        paletteColors: '#E74A3B',   // every bar in ReadIn red
+                        theme: 'fusion'
+                    },
+                    data: chartData
+                }
+            }).render();
+
+            // Second chart: a doughnut of Active employees by clearance level
+            new FusionCharts({
+                type: 'doughnut2d',
+                renderAt: 'clearance-chart-container',
+                width: '100%',
+                height: '400',
+                dataFormat: 'json',
+                dataSource: {
+                    chart: {
+                        caption: 'Active Employees by Clearance Level',
+                        showPercentValues: '0',     // show the count, not the percent
+                        showValues: '1',
+                        labelSepChar: ': ',         // label looks like "Secret: 3"
+                        defaultCenterLabel: '8 Active',   // total in the middle
+                        showLegend: '0',            // no legend under the chart
+                        plotToolText: '$label: $value employees',    // text when you hover a slice
+                        theme: 'fusion'
+                    },
+                    data: clearanceData
+                }
+            }).render();
+        });
+    </script>
+<script src="/readin-demo/static/js/demo.js"></script>
+</body>
+
+</html>

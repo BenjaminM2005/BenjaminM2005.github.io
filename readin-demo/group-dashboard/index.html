@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html data-bs-theme="light" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Home - ReadIn</title>
+    <link rel="stylesheet" href="/readin-demo/static/assets/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i&amp;display=swap">
+    <link rel="stylesheet" href="/readin-demo/static/assets/fonts/fontawesome-all.min.css">
+    <link rel="stylesheet" href="/readin-demo/static/assets/fonts/font-awesome.min.css">
+    <link rel="stylesheet" href="/readin-demo/static/assets/fonts/fontawesome5-overrides.min.css">
+</head>
+
+<body id="page-top"><div style="background:#1f2430;color:#e9e6e1;font:13px Arial,sans-serif;text-align:center;padding:8px 14px;position:relative;z-index:2000">Live demo of ReadIn with sample data. You're signed in as Valerie Luna (Security Admin). Saving is turned off. <a href="/#projects" style="color:#ffb27a;font-weight:600;margin-left:8px">&larr; Back to Ben Muya's portfolio</a></div>
+    <div id="wrapper">
+        <nav class="navbar align-items-start p-0 sidebar sidebar-dark bg-danger navbar-dark" style="min-width:220px;min-height:100vh;align-self:stretch;"><div class="container-fluid d-flex flex-column align-items-stretch p-0"><a class="navbar-brand text-white px-3 py-3" href="/readin-demo/">🔒 ReadIn</a><div class="nav flex-column">
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/">Home</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/employee-directory/">Employees</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/workforce-dashboard/">Workforce Dashboard</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/group-directory/">Groups</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 active-link fw-bold" href="/readin-demo/group-dashboard/">Group Dashboard</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/messages/">Group Chat</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/message-search/">Message Search</a>
+
+
+
+
+
+
+<a class="nav-link text-white px-3 py-2" href="/readin-demo/login/">Logout</a></div></div></nav>
+        <div class="d-flex flex-column" id="content-wrapper">
+            <div id="content">
+                <header class="bg-white shadow-sm text-end p-3 mb-4">Valerie · vluna@readin.com · SecurityAdmin | ReadIn</header>
+                <div class="container-fluid">
+                    <h1>Group Dashboard</h1>
+                    <p>Number of groups by department.</p><a class="mb-4" href="/readin-demo/group-directory/">Back to Groups</a>
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title">Groups by Department</h4>
+                            
+<div id="groups-chart" style="min-height: 400px;"></div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer class="bg-white sticky-footer">
+                <div class="container my-auto">
+                    <div class="text-center my-auto copyright"><span>Copyright © ReadIn 2026</span></div>
+                </div>
+            </footer>
+        </div><a class="border rounded d-inline scroll-to-top" href="#page-top"><i class="fas fa-angle-up"></i></a>
+    </div>
+    <script src="/readin-demo/static/assets/bootstrap/js/bootstrap.min.js"></script>
+    <script src="/readin-demo/static/assets/js/theme.js"></script>
+    <script src="https://cdn.fusioncharts.com/fusioncharts/latest/fusioncharts.js"></script>
+<script src="https://cdn.fusioncharts.com/fusioncharts/latest/themes/fusioncharts.theme.fusion.js"></script>
+
+
+<script>
+    FusionCharts.ready(function () {
+        new FusionCharts({
+            type: "column2d",
+            renderAt: "groups-chart",
+            width: "100%",
+            height: "400",
+            dataFormat: "json",
+            dataSource: {
+                chart: {
+                    caption: "Groups by Department",
+                    xAxisName: "Department",
+                    yAxisName: "Number of Groups",
+                    theme: "fusion",
+                    paletteColors: "#e74a3b",
+                    showValues: "1",
+                    decimals: "0",
+                    forceDecimals: "0",
+                    formatNumberScale: "0",
+                    yAxisMinValue: "0"
+                },
+                data: [{"label": "Contracts", "value": 0}, {"label": "Cybersecurity", "value": 1}, {"label": "Engineering", "value": 1}, {"label": "HR", "value": 0}, {"label": "Program Management", "value": 1}]
+            }
+        }).render();
+    });
+</script>
+
+<script src="/readin-demo/static/js/demo.js"></script>
+</body>
+
+</html>

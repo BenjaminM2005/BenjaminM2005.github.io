@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+ReadIn - Group Chat
+</title>
+
+    <!-- Bootstrap CSS from the original Flask template -->
+    <link href="/readin-demo/static/css/styles.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f5f8;
+            font-family: Arial, sans-serif;
+        }
+
+        .sidebar {
+            background-color: #e74a3b;
+            min-height: 100vh;
+            color: white;
+        }
+
+        .sidebar .nav-link {
+            color: white;
+            padding: 12px;
+        }
+
+        .sidebar .nav-link:hover,
+        .sidebar .active-link {
+            background-color: #c0392b;
+        }
+
+        .topbar {
+            background-color: white;
+            padding: 15px;
+        }
+
+        .chat-area {
+            min-height: 300px;
+            max-height: 500px;
+            overflow-y: auto;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+        }
+
+        .selected-group {
+            background-color: #e74a3b;
+            color: white;
+        }
+
+        .message-text {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .own-message {
+            background-color: #fff4f3;
+        }
+
+        .stat-card {
+            border-left: 4px solid #e74a3b;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #e74a3b;
+        }
+
+        footer {
+            background-color: white;
+            padding: 20px;
+            text-align: center;
+        }
+    </style>
+
+    
+    
+
+</head>
+
+<body><div style="background:#1f2430;color:#e9e6e1;font:13px Arial,sans-serif;text-align:center;padding:8px 14px;position:relative;z-index:2000">Live demo of ReadIn with sample data. You're signed in as Valerie Luna (Security Admin). Saving is turned off. <a href="/#projects" style="color:#ffb27a;font-weight:600;margin-left:8px">&larr; Back to Ben Muya's portfolio</a></div>
+
+    <div class="container-fluid">
+        <div class="row">
+
+            <!-- Shared sidebar -->
+            <aside class="col-md-2 sidebar p-3">
+
+                <h4 class="mb-4">🔒 ReadIn</h4>
+
+                <nav class="nav flex-column">
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/">Home</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/employee-directory/">Employees</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/workforce-dashboard/">Workforce Dashboard</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/group-directory/">Groups</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/group-dashboard/">Group Dashboard</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 active-link fw-bold" href="/readin-demo/messages/">Group Chat</a>
+
+
+
+<a class="nav-link text-white px-3 py-2 " href="/readin-demo/message-search/">Message Search</a>
+
+
+
+
+
+
+<a class="nav-link text-white px-3 py-2" href="/readin-demo/login/">Logout</a></nav>
+
+            </aside>
+
+            <!-- Main content -->
+            <div class="col-md-10 p-0 d-flex flex-column">
+
+                <!-- Shared header -->
+                <header class="bg-white shadow-sm text-end p-3 mb-4">Valerie · vluna@readin.com · SecurityAdmin | ReadIn</header>
+
+                <main class="container-fluid p-4 flex-grow-1">
+
+                    <!-- Feedback messages -->
+                    
+
+                    <!-- Individual page content -->
+                    
+
+<h2>Group Chat</h2>
+
+<p class="text-muted">
+    Send and view secure messages within your groups.
+</p>
+
+<div class="row">
+
+    <!-- Group list -->
+    <div class="col-md-4">
+
+        <div class="card">
+
+            <div class="card-header">
+                Your Groups
+            </div>
+
+            <div class="list-group list-group-flush">
+
+                
+
+                <a href="/readin-demo/messages/group-2/"
+                   class="list-group-item list-group-item-action
+                   
+                   selected-group
+                   ">
+
+                    Cybersecurity Team
+
+                </a>
+
+                
+
+                <a href="/readin-demo/messages/group-1/"
+                   class="list-group-item list-group-item-action
+                   ">
+
+                    Engineering Team
+
+                </a>
+
+                
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Messaging area -->
+    <div class="col-md-8">
+
+        <div class="card">
+
+            <div class="card-header">
+
+                
+                    Cybersecurity Team
+                
+
+            </div>
+
+            <div class="card-body">
+
+                <!-- Existing messages -->
+                <div class="chat-area mb-3" id="chatArea">
+
+                    
+
+                        
+
+                        <div class="border rounded p-3 mb-2
+                            ">
+
+                            <strong>
+                                Sarah
+                                Williams
+                            </strong>
+
+                            
+
+                            <!-- Handling labels -->
+                            
+
+                                <span class="badge bg-primary">
+                                    CUI
+                                </span>
+
+                            
+
+                            <p class="mt-2 mb-1 message-text">Legacy audit findings from the 2022 review.</p>
+
+                            <small class="text-muted">
+
+                                2022-10-12 12:00:00
+
+                                
+
+                            </small>
+
+                            <br>
+
+                            <small class="text-muted">
+                                Keep until:
+                                2025-10-12
+                            </small>
+
+                            <!-- UC 13 - Edit Message -->
+                            
+
+                        </div>
+
+                        
+
+                        <div class="border rounded p-3 mb-2
+                            ">
+
+                            <strong>
+                                Sarah
+                                Williams
+                            </strong>
+
+                            
+
+                            <!-- Handling labels -->
+                            
+
+                                <span class="badge bg-primary">
+                                    CUI
+                                </span>
+
+                            
+
+                            <p class="mt-2 mb-1 message-text">Patch window approved for this weekend.</p>
+
+                            <small class="text-muted">
+
+                                2026-03-05 16:45:00
+
+                                
+
+                            </small>
+
+                            <br>
+
+                            <small class="text-muted">
+                                Keep until:
+                                2029-03-05
+                            </small>
+
+                            <!-- UC 13 - Edit Message -->
+                            
+
+                        </div>
+
+                        
+
+                        <div class="border rounded p-3 mb-2
+                            
+                            own-message
+                            ">
+
+                            <strong>
+                                Valerie
+                                Luna
+                            </strong>
+
+                            
+                                <small class="text-muted">(You)</small>
+                            
+
+                            <!-- Handling labels -->
+                            
+
+                                <span class="badge bg-secondary">
+                                    Unclassified
+                                </span>
+
+                            
+
+                            <p class="mt-2 mb-1 message-text">Reminder: annual security training is due Friday.</p>
+
+                            <small class="text-muted">
+
+                                2026-03-18 08:00:00
+
+                                
+
+                            </small>
+
+                            <br>
+
+                            <small class="text-muted">
+                                Keep until:
+                                2027-03-18
+                            </small>
+
+                            <!-- UC 13 - Edit Message -->
+                            
+
+                            <div class="mt-2">
+
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-secondary"
+                                        onclick="toggleEdit(7)">
+                                    Edit
+                                </button>
+
+                            </div>
+
+                            <form method="POST"
+                                  id="edit-7"
+                                  class="mt-3 d-none"
+                                  action="#">
+
+                                <input type="hidden"
+                                       name="csrf_token"
+                                       value="2e2e6202f629264a52f2a1eba947371e52a1c48ecc846a27fc779d49a6ee9a31">
+
+                                <input type="hidden"
+                                       name="action"
+                                       value="edit">
+
+                                <input type="hidden"
+                                       name="messageid"
+                                       value="7">
+
+                                <label for="edit-body-7"
+                                       class="form-label">
+                                    Edit Message
+                                </label>
+
+                                <textarea id="edit-body-7"
+                                          name="messagebody"
+                                          class="form-control mb-2"
+                                          rows="3"
+                                          maxlength="2000"
+                                          required>Reminder: annual security training is due Friday.</textarea>
+
+                                <button type="submit"
+                                        class="btn btn-sm btn-danger">
+                                    Save
+                                </button>
+
+                                <button type="button"
+                                        class="btn btn-sm btn-secondary"
+                                        onclick="cancelEdit(7)">
+                                    Cancel
+                                </button>
+
+                            </form>
+
+                            
+
+                        </div>
+
+                        
+
+                        <div class="border rounded p-3 mb-2
+                            ">
+
+                            <strong>
+                                Sarah
+                                Williams
+                            </strong>
+
+                            
+
+                            <!-- Handling labels -->
+                            
+
+                                <span class="badge bg-primary">
+                                    CUI
+                                </span>
+
+                            
+
+                            <p class="mt-2 mb-1 message-text">Firewall rule review complete, no findings.</p>
+
+                            <small class="text-muted">
+
+                                2026-06-02 09:40:00
+
+                                
+
+                            </small>
+
+                            <br>
+
+                            <small class="text-muted">
+                                Keep until:
+                                2029-06-02
+                            </small>
+
+                            <!-- UC 13 - Edit Message -->
+                            
+
+                        </div>
+
+                        
+
+                        <div class="border rounded p-3 mb-2
+                            ">
+
+                            <strong>
+                                Sarah
+                                Williams
+                            </strong>
+
+                            
+
+                            <!-- Handling labels -->
+                            
+
+                                <span class="badge bg-primary">
+                                    CUI
+                                </span>
+
+                            
+
+                            <p class="mt-2 mb-1 message-text">The security review is almost complete.</p>
+
+                            <small class="text-muted">
+
+                                2026-10-15 09:05:00
+
+                                
+
+                            </small>
+
+                            <br>
+
+                            <small class="text-muted">
+                                Keep until:
+                                2029-10-15
+                            </small>
+
+                            <!-- UC 13 - Edit Message -->
+                            
+
+                        </div>
+
+                        
+
+                    
+
+                </div>
+
+                <!-- UC 12 - Send Message -->
+                
+
+                <form method="POST"
+                      action="#">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="2e2e6202f629264a52f2a1eba947371e52a1c48ecc846a27fc779d49a6ee9a31">
+
+                    <input type="hidden"
+                           name="action"
+                           value="send">
+
+                    <label for="messagebody" class="form-label">
+                        Message
+                    </label>
+
+                    <textarea class="form-control mb-3"
+                              id="messagebody"
+                              name="messagebody"
+                              rows="3"
+                              maxlength="2000"
+                              placeholder="Type your message..."
+                              required></textarea>
+
+                    <div class="row">
+
+                        <div class="col-md-8">
+
+                            <label for="handlinglabel"
+                                   class="visually-hidden">
+                                Handling Label
+                            </label>
+
+                            <select class="form-select"
+                                    id="handlinglabel"
+                                    name="handlinglabel">
+
+                                <option value="Unclassified">
+                                    Unclassified
+                                </option>
+
+                                <option value="CUI">
+                                    CUI
+                                </option>
+
+                                <option value="ITAR">
+                                    ITAR
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-4">
+
+                            <button type="submit"
+                                    class="btn btn-danger w-100">
+                                Send
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+                
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+                </main>
+
+                <!-- Shared footer -->
+                <footer class="text-muted">
+                    Copyright &copy; ReadIn 2026
+                </footer>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    
+
+<script>
+
+    // Show or hide the edit form
+    function toggleEdit(messageid) {
+
+        document.getElementById(
+            'edit-' + messageid
+        ).classList.toggle('d-none');
+
+    }
+
+    // Cancel editing and restore original message
+    function cancelEdit(messageid) {
+
+        const form = document.getElementById(
+            'edit-' + messageid
+        );
+
+        form.reset();
+        form.classList.add('d-none');
+
+    }
+
+    // Scroll to the newest message
+    const chatArea = document.getElementById('chatArea');
+
+    chatArea.scrollTop = chatArea.scrollHeight;
+
+</script>
+
+
+
+<script src="/readin-demo/static/js/demo.js"></script>
+</body>
+
+</html>

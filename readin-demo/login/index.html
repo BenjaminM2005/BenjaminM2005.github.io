@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html data-bs-theme="light" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Login - ReadIn</title>
+    <link rel="stylesheet" href="/readin-demo/static/assets/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i&amp;display=swap">
+</head>
+
+<body class="bg-danger"><div style="background:#1f2430;color:#e9e6e1;font:13px Arial,sans-serif;text-align:center;padding:8px 14px;position:relative;z-index:2000">Live demo of ReadIn with sample data. Just click <b>Login</b> to enter as a Security Admin. <a href="/#projects" style="color:#ffb27a;font-weight:600;margin-left:8px">&larr; Back to Ben Muya's portfolio</a></div>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-9 col-lg-12 col-xl-10 col-xxl-8">
+                <div class="card shadow-lg my-5 o-hidden border-0">
+                    <div class="card-body p-0">
+                        <div class="row">
+                            <div class="col-lg-8 col-xl-8 col-xxl-9 offset-lg-2 offset-xl-2 offset-xxl-1 text-center ps-5 pe-5">
+                                <div class="d-block p-5"><img class="img-fluid rounded d-block ms-auto me-auto me-3" src="/readin-demo/static/assets/img/Logo.webp" alt="ReadIn logo" width="65" height="75" style="width: 53px;">
+                                    <div class="text-center d-flex align-items-center justify-content-center mb-4">
+                                        <h4 class="text-dark mb-0">Sign in to ReadIn</h4>
+                                    </div>
+                                    <!-- Show any message from Flask (e.g. wrong password) -->
+                                    <!-- alert-dismissible + the btn-close button let the user close the message (Bootstrap JS does the work) -->
+                                    
+                                    <!-- method="post" sends the email and password to the /login route -->
+                                    <form class="user" method="post" action="#"><input type="hidden" name="csrf_token" value="a720c2b976efebfd1be7d6f6f1334e5a42be797c1b4df9baf426c2600348cc4b">
+                                        <div class="mb-3"><input class="form-control form-control-user" type="email" id="exampleInputEmail" aria-describedby="emailHelp" placeholder="Work email" name="email"></div>
+                                        <div class="mb-3"><input class="form-control form-control-user" type="password" id="exampleInputPassword" placeholder="Password" name="password"></div><button class="btn btn-danger d-block w-100 btn-user" type="submit">Sign In</button>
+                                    </form>
+                                    <!-- Notice shown under the Sign In button -->
+                                    <p class="text-muted small mt-3 mb-0">This is a ReadIn system for authorized users only. Activity may be monitored and recorded.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/readin-demo/static/assets/bootstrap/js/bootstrap.min.js"></script>
+    <script src="/readin-demo/static/assets/js/theme.js"></script>
+<script src="/readin-demo/static/js/demo.js"></script>
+</body>
+
+</html>

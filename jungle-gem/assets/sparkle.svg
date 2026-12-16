@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Sparkle from the Jungle Gem logo (redrawn as vector): one large
+       four-point star and a small one, used as a CSS mask in the Home
+       hero's spinning badge. -->
+  <path fill="#fff" d="M58 6 C61 30 66 35 90 38 C66 41 61 46 58 70 C55 46 50 41 26 38 C50 35 55 30 58 6 Z"/>
+  <path fill="#fff" d="M27 62 C28.5 73 30.5 75 41 76.5 C30.5 78 28.5 80 27 91 C25.5 80 23.5 78 13 76.5 C23.5 75 25.5 73 27 62 Z"/>
+</svg>
