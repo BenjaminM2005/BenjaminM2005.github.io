@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content="Pickup basketball stats for Virginia Tech area courts in Blacksburg, VA." />
+        <title>Players | Pickup Stats</title>
+        <link rel="icon" type="image/svg+xml" href="/pickup-demo/static/img/ball.svg" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+        <link href="/pickup-demo/static/css/app.css" rel="stylesheet" />
+		
+    </head>
+    <body>
+        <div class="demo-bar">Live demo of Pickup Stats with sample data. Saving is turned off. <a href="/#projects">&larr; Back to Ben Muya's portfolio</a></div>
+        <!-- Top bar -->
+        <header class="topbar">
+            <div class="topbar-inner">
+                <a class="brand" href="/pickup-demo/">
+                    <img src="/pickup-demo/static/img/ball.svg" alt="" class="brand-ball" />
+                    <span>
+                        <span class="brand-name">Pickup Stats</span>
+                        <span class="brand-sub">Blacksburg, VA</span>
+                    </span>
+                </a>
+                <button class="menu-toggle" type="button" aria-label="Open menu" data-menu-toggle>
+                    <span></span><span></span><span></span>
+                </button>
+                <nav class="main-nav" data-menu>
+                    <a class="" href="/pickup-demo/">Home</a>
+                    <a class="" href="/pickup-demo/games/">Games</a>
+                    <a class="active" href="/pickup-demo/players/">Players</a>
+                    <a class="" href="/pickup-demo/courts/">Courts</a>
+                    <a class="nav-cta" href="/pickup-demo/games/new/">+ Log a Game</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="page">
+			
+<div class="container">
+    <div class="page-head">
+        <div>
+            <p class="kicker">The regulars</p>
+            <h1>Players</h1>
+        </div>
+        <a class="btn btn-primary" href="/pickup-demo/players/new/">New Player</a>
+    </div>
+
+    
+    <div class="card-head">
+        <label class="search">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <input class="form-control" type="search" placeholder="Search players" data-filter="#player-tiles" data-empty="#player-none">
+        </label>
+        <span class="float-end">Averages are per game</span>
+    </div>
+    <div class="grid-cards" id="player-tiles">
+        
+        
+        <div class="tile" data-item>
+            <div class="tile-top">
+                <span class="avatar">AW</span>
+                <a href="/pickup-demo/players/3/"><strong>Andre Wilson</strong></a>
+            </div>
+            
+            <div class="mini-stats">
+                <div><strong>Games Played:</strong> 6</div>
+                <div><strong>Points:</strong> 12</div>
+                <div><strong>Rebounds:</strong> 6.5</div>
+                <div><strong>Assists:</strong> 3.67</div>
+            </div>
+        </div>
+        
+        
+        <div class="tile" data-item>
+            <div class="tile-top">
+                <span class="avatar">DP</span>
+                <a href="/pickup-demo/players/1/"><strong>Demo Player</strong></a>
+            </div>
+            <p class="tile-note">A regular at McComas.</p>
+            <div class="mini-stats">
+                <div><strong>Games Played:</strong> 7</div>
+                <div><strong>Points:</strong> 9.71</div>
+                <div><strong>Rebounds:</strong> 4.86</div>
+                <div><strong>Assists:</strong> 3.86</div>
+            </div>
+        </div>
+        
+        
+        <div class="tile" data-item>
+            <div class="tile-top">
+                <span class="avatar">EM</span>
+                <a href="/pickup-demo/players/7/"><strong>Eli Morgan</strong></a>
+            </div>
+            <p class="tile-note">Played one demo Game.</p>
+            <div class="mini-stats">
+                <div><strong>Games Played:</strong> 1</div>
+                <div><strong>Points:</strong> 5</div>
+                <div><strong>Rebounds:</strong> 2</div>
+                <div><strong>Assists:</strong> 1</div>
+            </div>
+        </div>
+        
+        
+        <div class="tile" data-item>
+            <div class="tile-top">
+                <span class="avatar">MC</span>
+                <a href="/pickup-demo/players/2/"><strong>Maya Chen</strong></a>
+            </div>
+            <p class="tile-note">Shoots left-handed.</p>
+            <div class="mini-stats">
+                <div><strong>Games Played:</strong> 6</div>
+                <div><strong>Points:</strong> 13.17</div>
+                <div><strong>Rebounds:</strong> 4.83</div>
+                <div><strong>Assists:</strong> 4.33</div>
+            </div>
+        </div>
+        
+        
+        <div class="tile" data-item>
+            <div class="tile-top">
+                <span class="avatar">NB</span>
+                <a href="/pickup-demo/players/5/"><strong>Noah Brooks</strong></a>
+            </div>
+            
+            <div class="mini-stats">
+                <div><strong>Games Played:</strong> 6</div>
+                <div><strong>Points:</strong> 10</div>
+                <div><strong>Rebounds:</strong> 7</div>
+                <div><strong>Assists:</strong> 2.83</div>
+            </div>
+        </div>
+        
+        
+        <div class="tile" data-item>
+            <div class="tile-top">
+                <span class="avatar">PS</span>
+                <a href="/pickup-demo/players/6/"><strong>Priya Shah</strong></a>
+            </div>
+            
+            <div class="mini-stats">
+                <div><strong>Games Played:</strong> 5</div>
+                <div><strong>Points:</strong> 10.2</div>
+                <div><strong>Rebounds:</strong> 7</div>
+                <div><strong>Assists:</strong> 3.2</div>
+            </div>
+        </div>
+        
+        
+        <div class="tile" data-item>
+            <div class="tile-top">
+                <span class="avatar">RP</span>
+                <a href="/pickup-demo/players/8/"><strong>Robin Patel</strong></a>
+            </div>
+            <p class="tile-note">Has not played yet.</p>
+            <div class="mini-stats">
+                <div><strong>Games Played:</strong> 0</div>
+                <div><strong>Points:</strong> -</div>
+                <div><strong>Rebounds:</strong> -</div>
+                <div><strong>Assists:</strong> -</div>
+            </div>
+        </div>
+        
+        
+        <div class="tile" data-item>
+            <div class="tile-top">
+                <span class="avatar">SG</span>
+                <a href="/pickup-demo/players/4/"><strong>Sofia Garcia</strong></a>
+            </div>
+            
+            <div class="mini-stats">
+                <div><strong>Games Played:</strong> 6</div>
+                <div><strong>Points:</strong> 10.67</div>
+                <div><strong>Rebounds:</strong> 5.5</div>
+                <div><strong>Assists:</strong> 3.17</div>
+            </div>
+        </div>
+        
+    </div>
+    <p class="no-results" id="player-none">No players match your search.</p>
+    
+</div>
+
+		</main>
+
+        <footer class="site-footer">
+            <p>Pickup Stats tracks pickup basketball at Virginia Tech area courts in Blacksburg, VA.</p>
+            <p class="footer-small">Built by Benjamin Muya with Flask and MySQL.</p>
+        </footer>
+
+        <script src="/pickup-demo/static/js/app.js"></script>
+        <script src="/pickup-demo/static/js/demo.js"></script>
+    </body>
+</html>

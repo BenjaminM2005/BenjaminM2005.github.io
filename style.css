@@ -236,6 +236,7 @@ a { color: inherit; }
 }
 
 .card-media {
+  display: block;
   margin: -26px -26px 20px;
   aspect-ratio: 16 / 9;
   overflow: hidden;

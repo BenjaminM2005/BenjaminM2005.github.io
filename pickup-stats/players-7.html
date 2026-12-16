@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content="Pickup basketball stats for Virginia Tech area courts in Blacksburg, VA." />
+        <title>Eli Morgan | Pickup Stats</title>
+        <link rel="icon" type="image/svg+xml" href="static/img/ball.svg" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+        <link href="static/css/app.css" rel="stylesheet" />
+		
+
+<script src="https://cdn.jsdelivr.net/npm/fusioncharts@3.23.0/fusioncharts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fusioncharts@3.23.0/fusioncharts.charts.js"></script>
+
+
+    </head>
+    <body>
+        <!-- Top bar -->
+        <div class="demo-bar">
+    <span><b>Live demo</b> with sample data. Browsing, search, sorting, and charts all work; saving is turned off here.</span>
+    <a class="demo-bar-link" href="../index.html#projects">&larr; Back to Ben's portfolio</a>
+</div>
+        <header class="topbar">
+            <div class="topbar-inner">
+                <a class="brand" href="index.html">
+                    <img src="static/img/ball.svg" alt="" class="brand-ball" />
+                    <span>
+                        <span class="brand-name">Pickup Stats</span>
+                        <span class="brand-sub">Blacksburg, VA</span>
+                    </span>
+                </a>
+                <button class="menu-toggle" type="button" aria-label="Open menu" data-menu-toggle>
+                    <span></span><span></span><span></span>
+                </button>
+                <nav class="main-nav" data-menu>
+                    <a class="" href="index.html">Home</a>
+                    <a class="" href="games.html">Games</a>
+                    <a class="active" href="players.html">Players</a>
+                    <a class="" href="courts.html">Courts</a>
+                    <a class="nav-cta" href="games-new.html">+ Log a Game</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="page">
+			
+
+<div class="container">
+    <div class="page-head">
+        <div class="tile-top" style="margin:0">
+            <span class="avatar big">EM</span>
+            <div>
+                <p class="kicker">Player</p>
+                <h1>Eli Morgan</h1>
+            </div>
+        </div>
+        <div class="btn-row">
+            <a class="btn btn-secondary" href="players-7-edit.html">Edit Player</a>
+            <a class="btn btn-danger" href="players-7-delete.html">Delete Player</a>
+        </div>
+    </div>
+    <div class="chips"><p><strong>Note:</strong> Played one demo Game.</p></div>
+
+    <h2>Game Averages</h2>
+    <div class="stat-row">
+        <p class="stat accent"><strong>Games Played:</strong> 1</p>
+        <p class="stat"><strong>Points:</strong> 5</p>
+        <p class="stat"><strong>Rebounds:</strong> 2</p>
+        <p class="stat"><strong>Assists:</strong> 1</p>
+    </div>
+
+    <div class="card">
+    <h2>Trend</h2>
+    
+
+    
+    <div id="player-trend-chart" class="chart-box"></div>
+    <div class="table-wrap">
+    <table>
+        <thead>
+            <tr><th>Date</th><th>Court</th><th>Points</th><th>Rebounds</th><th>Assists</th></tr>
+        </thead>
+        <tbody>
+            
+            <tr>
+                <td>2026-11-22<br>18:30</td>
+                <td>Nellies Cave Park</td><td>5</td><td>2</td><td>1</td>
+            </tr>
+            
+        </tbody>
+    </table>
+    </div>
+    <script>
+        // Chart colors match the site: maroon, orange, and gray
+        var chartLook = {
+            paletteColors: "#861F41,#E5751F,#6B7180",
+            bgColor: "#ffffff", showBorder: "0", canvasBorderAlpha: "0",
+            divLineColor: "#E5E1DC", anchorRadius: "5", lineThickness: "3",
+            baseFont: "Inter", captionFontSize: "16", legendPosition: "bottom"
+        };
+        var trendData = {"chart": {"caption": "Player Game Trend", "xAxisName": "Date", "yAxisName": "Stat"}, "categories": [{"category": [{"label": "2026-11-22 18:30"}]}], "dataset": [{"seriesname": "Points", "data": [{"value": "5"}]}, {"seriesname": "Rebounds", "data": [{"value": "2"}]}, {"seriesname": "Assists", "data": [{"value": "1"}]}]};
+        trendData.chart = Object.assign(trendData.chart, chartLook);
+        FusionCharts.ready(function () {
+            new FusionCharts({
+                type: "msline",
+                renderAt: "player-trend-chart",
+                width: "100%",
+                height: "400",
+                dataFormat: "json",
+                dataSource: trendData
+            }).render();
+        });
+    </script>
+    
+    </div>
+
+    
+    <div class="card">
+    <h2>Averages Chart</h2>
+    <div id="player-averages-chart"></div>
+    <div class="table-wrap">
+    <table>
+        <thead>
+            <tr><th>Stat</th><th>All-Time Game Average</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Points</td><td>5</td></tr>
+            <tr><td>Rebounds</td><td>2</td></tr>
+            <tr><td>Assists</td><td>1</td></tr>
+        </tbody>
+    </table>
+    </div>
+    <script>
+        FusionCharts.ready(function () {
+            new FusionCharts({
+                type: "bar2d",
+                renderAt: "player-averages-chart",
+                width: "100%",
+                height: "300",
+                dataFormat: "json",
+                dataSource: {
+                    chart: Object.assign({
+                        caption: "All-Time Game Averages",
+                        xAxisName: "Stat",
+                        yAxisName: "Game Average"
+                    }, chartLook),
+                    data: [{"label": "Points", "value": 5}, {"label": "Rebounds", "value": 2}, {"label": "Assists", "value": 1}]
+                }
+            }).render();
+        });
+    </script>
+    </div>
+    
+</div>
+
+		</main>
+
+        <footer class="site-footer">
+            <p>Pickup Stats tracks pickup basketball at Virginia Tech area courts in Blacksburg, VA.</p>
+            <p class="footer-small">Built by Benjamin Muya with Flask and MySQL.</p>
+        </footer>
+
+        <script src="static/js/app.js"></script>
+<script>
+// Demo mode: forms don't save on the static demo, so explain instead of submitting.
+document.querySelectorAll("form[method='post']").forEach(function (form) {
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var note = form.querySelector(".demo-note");
+        if (!note) {
+            note = document.createElement("p");
+            note.className = "demo-note";
+            note.textContent = "Saving is turned off in this online demo. Download the code from Ben's portfolio to run the full app with MySQL.";
+            form.appendChild(note);
+        }
+    });
+});
+</script>
+    </body>
+</html>

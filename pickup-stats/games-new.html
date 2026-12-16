@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content="Pickup basketball stats for Virginia Tech area courts in Blacksburg, VA." />
+        <title>Log a Game | Pickup Stats</title>
+        <link rel="icon" type="image/svg+xml" href="static/img/ball.svg" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+        <link href="static/css/app.css" rel="stylesheet" />
+		
+    </head>
+    <body>
+        <!-- Top bar -->
+        <div class="demo-bar">
+    <span><b>Live demo</b> with sample data. Browsing, search, sorting, and charts all work; saving is turned off here.</span>
+    <a class="demo-bar-link" href="../index.html#projects">&larr; Back to Ben's portfolio</a>
+</div>
+        <header class="topbar">
+            <div class="topbar-inner">
+                <a class="brand" href="index.html">
+                    <img src="static/img/ball.svg" alt="" class="brand-ball" />
+                    <span>
+                        <span class="brand-name">Pickup Stats</span>
+                        <span class="brand-sub">Blacksburg, VA</span>
+                    </span>
+                </a>
+                <button class="menu-toggle" type="button" aria-label="Open menu" data-menu-toggle>
+                    <span></span><span></span><span></span>
+                </button>
+                <nav class="main-nav" data-menu>
+                    <a class="" href="index.html">Home</a>
+                    <a class="active" href="games.html">Games</a>
+                    <a class="" href="players.html">Players</a>
+                    <a class="" href="courts.html">Courts</a>
+                    <a class="nav-cta" href="games-new.html">+ Log a Game</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="page">
+			
+<div class="container">
+    <div class="page-head">
+        <div>
+            <p class="kicker">New game</p>
+            <h1>Log a Game</h1>
+            <p>Pick the court and date, then add everyone who played.</p>
+        </div>
+    </div>
+    <form method="post" action="#" class="form-card">
+        <div class="card">
+        <h2>Game Details</h2>
+        <div class="row three">
+        <div class="mb-3">
+            <label for="played_on" class="form-label">Date</label>
+            <input id="played_on" name="played_on" class="form-control" type="date" value="">
+            
+        </div>
+        <div class="mb-3">
+            <label for="started_at" class="form-label">Start time (optional)</label>
+            <input id="started_at" name="started_at" class="form-control" type="time" value="">
+            
+        </div>
+        <div class="mb-3">
+            <label for="court_id" class="form-label">Court</label>
+            <select id="court_id" name="court_id" class="form-control">
+                <option value="">Select a Court</option>
+                
+                <option value="1" >McComas Hall</option>
+                
+                <option value="3" >Nellies Cave Park</option>
+                
+                <option value="2" >War Memorial Hall</option>
+                
+            </select>
+            
+        </div>
+        </div>
+        </div>
+
+        <h2>Participants</h2>
+        
+        
+        
+        
+        <fieldset class="player-slot">
+            <legend>Player 1</legend>
+            <div class="row two">
+                <div class="mb-3">
+                    <label class="form-label" for="participant_0_player_id">Existing Player</label>
+                    <select id="participant_0_player_id" name="participant_0_player_id" class="form-control">
+                        <option value="">Select a Player</option>
+                        
+                        <option value="3" >Andre Wilson</option>
+                        
+                        <option value="1" >Demo Player</option>
+                        
+                        <option value="7" >Eli Morgan</option>
+                        
+                        <option value="2" >Maya Chen</option>
+                        
+                        <option value="5" >Noah Brooks</option>
+                        
+                        <option value="6" >Priya Shah</option>
+                        
+                        <option value="8" >Robin Patel</option>
+                        
+                        <option value="4" >Sofia Garcia</option>
+                        
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="participant_0_new_name">Or create new Player</label>
+                    <input id="participant_0_new_name" name="participant_0_new_name" class="form-control" type="text" value="">
+                </div>
+            </div>
+            
+            <div class="row three">
+                
+                <div class="mb-3">
+                    <label class="form-label" for="participant_0_points">Points</label>
+                    <input id="participant_0_points" name="participant_0_points" class="form-control" type="text" value="">
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label" for="participant_0_rebounds">Rebounds</label>
+                    <input id="participant_0_rebounds" name="participant_0_rebounds" class="form-control" type="text" value="">
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label" for="participant_0_assists">Assists</label>
+                    <input id="participant_0_assists" name="participant_0_assists" class="form-control" type="text" value="">
+                    
+                </div>
+                
+            </div>
+        </fieldset>
+        
+        
+        <fieldset class="player-slot">
+            <legend>Player 2</legend>
+            <div class="row two">
+                <div class="mb-3">
+                    <label class="form-label" for="participant_1_player_id">Existing Player</label>
+                    <select id="participant_1_player_id" name="participant_1_player_id" class="form-control">
+                        <option value="">Select a Player</option>
+                        
+                        <option value="3" >Andre Wilson</option>
+                        
+                        <option value="1" >Demo Player</option>
+                        
+                        <option value="7" >Eli Morgan</option>
+                        
+                        <option value="2" >Maya Chen</option>
+                        
+                        <option value="5" >Noah Brooks</option>
+                        
+                        <option value="6" >Priya Shah</option>
+                        
+                        <option value="8" >Robin Patel</option>
+                        
+                        <option value="4" >Sofia Garcia</option>
+                        
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="participant_1_new_name">Or create new Player</label>
+                    <input id="participant_1_new_name" name="participant_1_new_name" class="form-control" type="text" value="">
+                </div>
+            </div>
+            
+            <div class="row three">
+                
+                <div class="mb-3">
+                    <label class="form-label" for="participant_1_points">Points</label>
+                    <input id="participant_1_points" name="participant_1_points" class="form-control" type="text" value="">
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label" for="participant_1_rebounds">Rebounds</label>
+                    <input id="participant_1_rebounds" name="participant_1_rebounds" class="form-control" type="text" value="">
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label" for="participant_1_assists">Assists</label>
+                    <input id="participant_1_assists" name="participant_1_assists" class="form-control" type="text" value="">
+                    
+                </div>
+                
+            </div>
+        </fieldset>
+        
+        
+        <fieldset class="player-slot">
+            <legend>Player 3</legend>
+            <div class="row two">
+                <div class="mb-3">
+                    <label class="form-label" for="participant_2_player_id">Existing Player</label>
+                    <select id="participant_2_player_id" name="participant_2_player_id" class="form-control">
+                        <option value="">Select a Player</option>
+                        
+                        <option value="3" >Andre Wilson</option>
+                        
+                        <option value="1" >Demo Player</option>
+                        
+                        <option value="7" >Eli Morgan</option>
+                        
+                        <option value="2" >Maya Chen</option>
+                        
+                        <option value="5" >Noah Brooks</option>
+                        
+                        <option value="6" >Priya Shah</option>
+                        
+                        <option value="8" >Robin Patel</option>
+                        
+                        <option value="4" >Sofia Garcia</option>
+                        
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="participant_2_new_name">Or create new Player</label>
+                    <input id="participant_2_new_name" name="participant_2_new_name" class="form-control" type="text" value="">
+                </div>
+            </div>
+            
+            <div class="row three">
+                
+                <div class="mb-3">
+                    <label class="form-label" for="participant_2_points">Points</label>
+                    <input id="participant_2_points" name="participant_2_points" class="form-control" type="text" value="">
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label" for="participant_2_rebounds">Rebounds</label>
+                    <input id="participant_2_rebounds" name="participant_2_rebounds" class="form-control" type="text" value="">
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label" for="participant_2_assists">Assists</label>
+                    <input id="participant_2_assists" name="participant_2_assists" class="form-control" type="text" value="">
+                    
+                </div>
+                
+            </div>
+        </fieldset>
+        
+        
+        <fieldset class="player-slot">
+            <legend>Player 4</legend>
+            <div class="row two">
+                <div class="mb-3">
+                    <label class="form-label" for="participant_3_player_id">Existing Player</label>
+                    <select id="participant_3_player_id" name="participant_3_player_id" class="form-control">
+                        <option value="">Select a Player</option>
+                        
+                        <option value="3" >Andre Wilson</option>
+                        
+                        <option value="1" >Demo Player</option>
+                        
+                        <option value="7" >Eli Morgan</option>
+                        
+                        <option value="2" >Maya Chen</option>
+                        
+                        <option value="5" >Noah Brooks</option>
+                        
+                        <option value="6" >Priya Shah</option>
+                        
+                        <option value="8" >Robin Patel</option>
+                        
+                        <option value="4" >Sofia Garcia</option>
+                        
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="participant_3_new_name">Or create new Player</label>
+                    <input id="participant_3_new_name" name="participant_3_new_name" class="form-control" type="text" value="">
+                </div>
+            </div>
+            
+            <div class="row three">
+                
+                <div class="mb-3">
+                    <label class="form-label" for="participant_3_points">Points</label>
+                    <input id="participant_3_points" name="participant_3_points" class="form-control" type="text" value="">
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label" for="participant_3_rebounds">Rebounds</label>
+                    <input id="participant_3_rebounds" name="participant_3_rebounds" class="form-control" type="text" value="">
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label" for="participant_3_assists">Assists</label>
+                    <input id="participant_3_assists" name="participant_3_assists" class="form-control" type="text" value="">
+                    
+                </div>
+                
+            </div>
+        </fieldset>
+        
+        
+        <fieldset class="player-slot">
+            <legend>Player 5</legend>
+            <div class="row two">
+                <div class="mb-3">
+                    <label class="form-label" for="participant_4_player_id">Existing Player</label>
+                    <select id="participant_4_player_id" name="participant_4_player_id" class="form-control">
+                        <option value="">Select a Player</option>
+                        
+                        <option value="3" >Andre Wilson</option>
+                        
+                        <option value="1" >Demo Player</option>
+                        
+                        <option value="7" >Eli Morgan</option>
+                        
+                        <option value="2" >Maya Chen</option>
+                        
+                        <option value="5" >Noah Brooks</option>
+                        
+                        <option value="6" >Priya Shah</option>
+                        
+                        <option value="8" >Robin Patel</option>
+                        
+                        <option value="4" >Sofia Garcia</option>
+                        
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="participant_4_new_name">Or create new Player</label>
+                    <input id="participant_4_new_name" name="participant_4_new_name" class="form-control" type="text" value="">
+                </div>
+            </div>
+            
+            <div class="row three">
+                
+                <div class="mb-3">
+                    <label class="form-label" for="participant_4_points">Points</label>
+                    <input id="participant_4_points" name="participant_4_points" class="form-control" type="text" value="">
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label" for="participant_4_rebounds">Rebounds</label>
+                    <input id="participant_4_rebounds" name="participant_4_rebounds" class="form-control" type="text" value="">
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label" for="participant_4_assists">Assists</label>
+                    <input id="participant_4_assists" name="participant_4_assists" class="form-control" type="text" value="">
+                    
+                </div>
+                
+            </div>
+        </fieldset>
+        
+        
+        <fieldset class="player-slot">
+            <legend>Player 6</legend>
+            <div class="row two">
+                <div class="mb-3">
+                    <label class="form-label" for="participant_5_player_id">Existing Player</label>
+                    <select id="participant_5_player_id" name="participant_5_player_id" class="form-control">
+                        <option value="">Select a Player</option>
+                        
+                        <option value="3" >Andre Wilson</option>
+                        
+                        <option value="1" >Demo Player</option>
+                        
+                        <option value="7" >Eli Morgan</option>
+                        
+                        <option value="2" >Maya Chen</option>
+                        
+                        <option value="5" >Noah Brooks</option>
+                        
+                        <option value="6" >Priya Shah</option>
+                        
+                        <option value="8" >Robin Patel</option>
+                        
+                        <option value="4" >Sofia Garcia</option>
+                        
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="participant_5_new_name">Or create new Player</label>
+                    <input id="participant_5_new_name" name="participant_5_new_name" class="form-control" type="text" value="">
+                </div>
+            </div>
+            
+            <div class="row three">
+                
+                <div class="mb-3">
+                    <label class="form-label" for="participant_5_points">Points</label>
+                    <input id="participant_5_points" name="participant_5_points" class="form-control" type="text" value="">
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label" for="participant_5_rebounds">Rebounds</label>
+                    <input id="participant_5_rebounds" name="participant_5_rebounds" class="form-control" type="text" value="">
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label" for="participant_5_assists">Assists</label>
+                    <input id="participant_5_assists" name="participant_5_assists" class="form-control" type="text" value="">
+                    
+                </div>
+                
+            </div>
+        </fieldset>
+        
+        
+        <fieldset class="player-slot">
+            <legend>Player 7</legend>
+            <div class="row two">
+                <div class="mb-3">
+                    <label class="form-label" for="participant_6_player_id">Existing Player</label>
+                    <select id="participant_6_player_id" name="participant_6_player_id" class="form-control">
+                        <option value="">Select a Player</option>
+                        
+                        <option value="3" >Andre Wilson</option>
+                        
+                        <option value="1" >Demo Player</option>
+                        
+                        <option value="7" >Eli Morgan</option>
+                        
+                        <option value="2" >Maya Chen</option>
+                        
+                        <option value="5" >Noah Brooks</option>
+                        
+                        <option value="6" >Priya Shah</option>
+                        
+                        <option value="8" >Robin Patel</option>
+                        
+                        <option value="4" >Sofia Garcia</option>
+                        
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="participant_6_new_name">Or create new Player</label>
+                    <input id="participant_6_new_name" name="participant_6_new_name" class="form-control" type="text" value="">
+                </div>
+            </div>
+            
+            <div class="row three">
+                
+                <div class="mb-3">
+                    <label class="form-label" for="participant_6_points">Points</label>
+                    <input id="participant_6_points" name="participant_6_points" class="form-control" type="text" value="">
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label" for="participant_6_rebounds">Rebounds</label>
+                    <input id="participant_6_rebounds" name="participant_6_rebounds" class="form-control" type="text" value="">
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label" for="participant_6_assists">Assists</label>
+                    <input id="participant_6_assists" name="participant_6_assists" class="form-control" type="text" value="">
+                    
+                </div>
+                
+            </div>
+        </fieldset>
+        
+        
+        <fieldset class="player-slot">
+            <legend>Player 8</legend>
+            <div class="row two">
+                <div class="mb-3">
+                    <label class="form-label" for="participant_7_player_id">Existing Player</label>
+                    <select id="participant_7_player_id" name="participant_7_player_id" class="form-control">
+                        <option value="">Select a Player</option>
+                        
+                        <option value="3" >Andre Wilson</option>
+                        
+                        <option value="1" >Demo Player</option>
+                        
+                        <option value="7" >Eli Morgan</option>
+                        
+                        <option value="2" >Maya Chen</option>
+                        
+                        <option value="5" >Noah Brooks</option>
+                        
+                        <option value="6" >Priya Shah</option>
+                        
+                        <option value="8" >Robin Patel</option>
+                        
+                        <option value="4" >Sofia Garcia</option>
+                        
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="participant_7_new_name">Or create new Player</label>
+                    <input id="participant_7_new_name" name="participant_7_new_name" class="form-control" type="text" value="">
+                </div>
+            </div>
+            
+            <div class="row three">
+                
+                <div class="mb-3">
+                    <label class="form-label" for="participant_7_points">Points</label>
+                    <input id="participant_7_points" name="participant_7_points" class="form-control" type="text" value="">
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label" for="participant_7_rebounds">Rebounds</label>
+                    <input id="participant_7_rebounds" name="participant_7_rebounds" class="form-control" type="text" value="">
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label" for="participant_7_assists">Assists</label>
+                    <input id="participant_7_assists" name="participant_7_assists" class="form-control" type="text" value="">
+                    
+                </div>
+                
+            </div>
+        </fieldset>
+        
+        
+        <fieldset class="player-slot">
+            <legend>Player 9</legend>
+            <div class="row two">
+                <div class="mb-3">
+                    <label class="form-label" for="participant_8_player_id">Existing Player</label>
+                    <select id="participant_8_player_id" name="participant_8_player_id" class="form-control">
+                        <option value="">Select a Player</option>
+                        
+                        <option value="3" >Andre Wilson</option>
+                        
+                        <option value="1" >Demo Player</option>
+                        
+                        <option value="7" >Eli Morgan</option>
+                        
+                        <option value="2" >Maya Chen</option>
+                        
+                        <option value="5" >Noah Brooks</option>
+                        
+                        <option value="6" >Priya Shah</option>
+                        
+                        <option value="8" >Robin Patel</option>
+                        
+                        <option value="4" >Sofia Garcia</option>
+                        
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="participant_8_new_name">Or create new Player</label>
+                    <input id="participant_8_new_name" name="participant_8_new_name" class="form-control" type="text" value="">
+                </div>
+            </div>
+            
+            <div class="row three">
+                
+                <div class="mb-3">
+                    <label class="form-label" for="participant_8_points">Points</label>
+                    <input id="participant_8_points" name="participant_8_points" class="form-control" type="text" value="">
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label" for="participant_8_rebounds">Rebounds</label>
+                    <input id="participant_8_rebounds" name="participant_8_rebounds" class="form-control" type="text" value="">
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label" for="participant_8_assists">Assists</label>
+                    <input id="participant_8_assists" name="participant_8_assists" class="form-control" type="text" value="">
+                    
+                </div>
+                
+            </div>
+        </fieldset>
+        
+        
+        <fieldset class="player-slot">
+            <legend>Player 10</legend>
+            <div class="row two">
+                <div class="mb-3">
+                    <label class="form-label" for="participant_9_player_id">Existing Player</label>
+                    <select id="participant_9_player_id" name="participant_9_player_id" class="form-control">
+                        <option value="">Select a Player</option>
+                        
+                        <option value="3" >Andre Wilson</option>
+                        
+                        <option value="1" >Demo Player</option>
+                        
+                        <option value="7" >Eli Morgan</option>
+                        
+                        <option value="2" >Maya Chen</option>
+                        
+                        <option value="5" >Noah Brooks</option>
+                        
+                        <option value="6" >Priya Shah</option>
+                        
+                        <option value="8" >Robin Patel</option>
+                        
+                        <option value="4" >Sofia Garcia</option>
+                        
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="participant_9_new_name">Or create new Player</label>
+                    <input id="participant_9_new_name" name="participant_9_new_name" class="form-control" type="text" value="">
+                </div>
+            </div>
+            
+            <div class="row three">
+                
+                <div class="mb-3">
+                    <label class="form-label" for="participant_9_points">Points</label>
+                    <input id="participant_9_points" name="participant_9_points" class="form-control" type="text" value="">
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label" for="participant_9_rebounds">Rebounds</label>
+                    <input id="participant_9_rebounds" name="participant_9_rebounds" class="form-control" type="text" value="">
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label" for="participant_9_assists">Assists</label>
+                    <input id="participant_9_assists" name="participant_9_assists" class="form-control" type="text" value="">
+                    
+                </div>
+                
+            </div>
+        </fieldset>
+        
+
+        <p class="add-slot"><button class="btn btn-secondary btn-sm" type="button" data-add-slot>+ Add another player</button></p>
+
+        <div class="btn-row">
+            <button class="btn btn-primary" type="submit">Save Game</button>
+            <a class="btn btn-secondary" href="games.html">Cancel</a>
+        </div>
+    </form>
+</div>
+
+		</main>
+
+        <footer class="site-footer">
+            <p>Pickup Stats tracks pickup basketball at Virginia Tech area courts in Blacksburg, VA.</p>
+            <p class="footer-small">Built by Benjamin Muya with Flask and MySQL.</p>
+        </footer>
+
+        <script src="static/js/app.js"></script>
+<script>
+// Demo mode: forms don't save on the static demo, so explain instead of submitting.
+document.querySelectorAll("form[method='post']").forEach(function (form) {
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var note = form.querySelector(".demo-note");
+        if (!note) {
+            note = document.createElement("p");
+            note.className = "demo-note";
+            note.textContent = "Saving is turned off in this online demo. Download the code from Ben's portfolio to run the full app with MySQL.";
+            form.appendChild(note);
+        }
+    });
+});
+</script>
+    </body>
+</html>

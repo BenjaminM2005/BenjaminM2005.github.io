@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content="Pickup basketball stats for Virginia Tech area courts in Blacksburg, VA." />
+        <title>Game | Pickup Stats</title>
+        <link rel="icon" type="image/svg+xml" href="/pickup-demo/static/img/ball.svg" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+        <link href="/pickup-demo/static/css/app.css" rel="stylesheet" />
+		
+    </head>
+    <body>
+        <div class="demo-bar">Live demo of Pickup Stats with sample data. Saving is turned off. <a href="/#projects">&larr; Back to Ben Muya's portfolio</a></div>
+        <!-- Top bar -->
+        <header class="topbar">
+            <div class="topbar-inner">
+                <a class="brand" href="/pickup-demo/">
+                    <img src="/pickup-demo/static/img/ball.svg" alt="" class="brand-ball" />
+                    <span>
+                        <span class="brand-name">Pickup Stats</span>
+                        <span class="brand-sub">Blacksburg, VA</span>
+                    </span>
+                </a>
+                <button class="menu-toggle" type="button" aria-label="Open menu" data-menu-toggle>
+                    <span></span><span></span><span></span>
+                </button>
+                <nav class="main-nav" data-menu>
+                    <a class="" href="/pickup-demo/">Home</a>
+                    <a class="active" href="/pickup-demo/games/">Games</a>
+                    <a class="" href="/pickup-demo/players/">Players</a>
+                    <a class="" href="/pickup-demo/courts/">Courts</a>
+                    <a class="nav-cta" href="/pickup-demo/games/new/">+ Log a Game</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="page">
+			
+<div class="container">
+    <div class="page-head">
+        <div>
+            <p class="kicker">Box score</p>
+            <h1>Game</h1>
+        </div>
+        <div class="btn-row">
+            <a class="btn btn-secondary" href="/pickup-demo/games/5/edit/">Edit Game</a>
+            <a class="btn btn-danger" href="/pickup-demo/games/5/delete/">Delete Game</a>
+        </div>
+    </div>
+
+    <div class="chips">
+        <p><strong>Date:</strong> 2026-11-18</p>
+        
+        <p><strong>Start Time:</strong> Not recorded</p>
+        
+        <p><strong>Court:</strong> War Memorial Hall</p>
+    </div>
+
+    <div class="card">
+        <div class="card-head">
+            <h2>Box Score</h2>
+            <span class="float-end">Click a column to sort</span>
+        </div>
+        
+        
+        <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th data-sort="text">Player</th>
+                    <th data-sort="number">Points</th>
+                    <th data-sort="number">Rebounds</th>
+                    <th data-sort="number">Assists</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                <tr>
+                    <td>Andre Wilson</td>
+                    <td class="num">
+                        <span>17</span>
+                    </td>
+                    <td class="num">
+                        <span>4</span>
+                    </td>
+                    <td class="num">
+                        <span>4</span>
+                    </td>
+                    <td>
+                        <details class="edit-line" >
+                            <summary>Edit</summary>
+                            <div class="edit-panel">
+                                <form method="post" action="/pickup-demo/games/5/stat-lines/3/edit/">
+                                    <label class="form-label">Points</label>
+                                    <input class="form-control form-control-sm" name="points" type="text" value="17">
+                                    
+                                    <label class="form-label">Rebounds</label>
+                                    <input class="form-control form-control-sm" name="rebounds" type="text" value="4">
+                                    
+                                    <label class="form-label">Assists</label>
+                                    <input class="form-control form-control-sm" name="assists" type="text" value="4">
+                                    
+                                    <button class="btn btn-sm btn-primary" type="submit" style="margin-top:8px">Save</button>
+                                </form>
+                                <form method="post" action="/pickup-demo/games/5/stat-lines/3/reassign/">
+                                    <select class="form-control form-control-sm" name="new_player_id">
+                                        <option value="">Move to Player</option>
+                                        
+                                        
+                                        
+                                        
+                                        <option value="1">Demo Player</option>
+                                        
+                                        
+                                        
+                                        <option value="7">Eli Morgan</option>
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        <option value="5">Noah Brooks</option>
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        <option value="8">Robin Patel</option>
+                                        
+                                        
+                                        
+                                        <option value="4">Sofia Garcia</option>
+                                        
+                                        
+                                    </select>
+                                    <button class="btn btn-sm btn-secondary" type="submit" style="margin-top:6px">Reassign</button>
+                                </form>
+                                <form method="post" action="/pickup-demo/games/5/stat-lines/3/remove/">
+                                    <button class="btn btn-sm btn-danger" type="submit">Remove</button>
+                                </form>
+                            </div>
+                        </details>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>Maya Chen</td>
+                    <td class="num">
+                        <span>9</span>
+                    </td>
+                    <td class="num">
+                        <span>7</span>
+                    </td>
+                    <td class="num">
+                        <span>6</span>
+                    </td>
+                    <td>
+                        <details class="edit-line" >
+                            <summary>Edit</summary>
+                            <div class="edit-panel">
+                                <form method="post" action="/pickup-demo/games/5/stat-lines/2/edit/">
+                                    <label class="form-label">Points</label>
+                                    <input class="form-control form-control-sm" name="points" type="text" value="9">
+                                    
+                                    <label class="form-label">Rebounds</label>
+                                    <input class="form-control form-control-sm" name="rebounds" type="text" value="7">
+                                    
+                                    <label class="form-label">Assists</label>
+                                    <input class="form-control form-control-sm" name="assists" type="text" value="6">
+                                    
+                                    <button class="btn btn-sm btn-primary" type="submit" style="margin-top:8px">Save</button>
+                                </form>
+                                <form method="post" action="/pickup-demo/games/5/stat-lines/2/reassign/">
+                                    <select class="form-control form-control-sm" name="new_player_id">
+                                        <option value="">Move to Player</option>
+                                        
+                                        
+                                        
+                                        
+                                        <option value="1">Demo Player</option>
+                                        
+                                        
+                                        
+                                        <option value="7">Eli Morgan</option>
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        <option value="5">Noah Brooks</option>
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        <option value="8">Robin Patel</option>
+                                        
+                                        
+                                        
+                                        <option value="4">Sofia Garcia</option>
+                                        
+                                        
+                                    </select>
+                                    <button class="btn btn-sm btn-secondary" type="submit" style="margin-top:6px">Reassign</button>
+                                </form>
+                                <form method="post" action="/pickup-demo/games/5/stat-lines/2/remove/">
+                                    <button class="btn btn-sm btn-danger" type="submit">Remove</button>
+                                </form>
+                            </div>
+                        </details>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>Priya Shah</td>
+                    <td class="num">
+                        <span>11</span>
+                    </td>
+                    <td class="num">
+                        <span>6</span>
+                    </td>
+                    <td class="num">
+                        <span>3</span>
+                    </td>
+                    <td>
+                        <details class="edit-line" >
+                            <summary>Edit</summary>
+                            <div class="edit-panel">
+                                <form method="post" action="/pickup-demo/games/5/stat-lines/6/edit/">
+                                    <label class="form-label">Points</label>
+                                    <input class="form-control form-control-sm" name="points" type="text" value="11">
+                                    
+                                    <label class="form-label">Rebounds</label>
+                                    <input class="form-control form-control-sm" name="rebounds" type="text" value="6">
+                                    
+                                    <label class="form-label">Assists</label>
+                                    <input class="form-control form-control-sm" name="assists" type="text" value="3">
+                                    
+                                    <button class="btn btn-sm btn-primary" type="submit" style="margin-top:8px">Save</button>
+                                </form>
+                                <form method="post" action="/pickup-demo/games/5/stat-lines/6/reassign/">
+                                    <select class="form-control form-control-sm" name="new_player_id">
+                                        <option value="">Move to Player</option>
+                                        
+                                        
+                                        
+                                        
+                                        <option value="1">Demo Player</option>
+                                        
+                                        
+                                        
+                                        <option value="7">Eli Morgan</option>
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        <option value="5">Noah Brooks</option>
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        <option value="8">Robin Patel</option>
+                                        
+                                        
+                                        
+                                        <option value="4">Sofia Garcia</option>
+                                        
+                                        
+                                    </select>
+                                    <button class="btn btn-sm btn-secondary" type="submit" style="margin-top:6px">Reassign</button>
+                                </form>
+                                <form method="post" action="/pickup-demo/games/5/stat-lines/6/remove/">
+                                    <button class="btn btn-sm btn-danger" type="submit">Remove</button>
+                                </form>
+                            </div>
+                        </details>
+                    </td>
+                </tr>
+                
+            </tbody>
+        </table>
+        </div>
+        
+    </div>
+</div>
+
+		</main>
+
+        <footer class="site-footer">
+            <p>Pickup Stats tracks pickup basketball at Virginia Tech area courts in Blacksburg, VA.</p>
+            <p class="footer-small">Built by Benjamin Muya with Flask and MySQL.</p>
+        </footer>
+
+        <script src="/pickup-demo/static/js/app.js"></script>
+        <script src="/pickup-demo/static/js/demo.js"></script>
+    </body>
+</html>

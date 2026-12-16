@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content="Pickup basketball stats for Virginia Tech area courts in Blacksburg, VA." />
+        <title>Edit Player | Pickup Stats</title>
+        <link rel="icon" type="image/svg+xml" href="static/img/ball.svg" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+        <link href="static/css/app.css" rel="stylesheet" />
+		
+    </head>
+    <body>
+        <!-- Top bar -->
+        <div class="demo-bar">
+    <span><b>Live demo</b> with sample data. Browsing, search, sorting, and charts all work; saving is turned off here.</span>
+    <a class="demo-bar-link" href="../index.html#projects">&larr; Back to Ben's portfolio</a>
+</div>
+        <header class="topbar">
+            <div class="topbar-inner">
+                <a class="brand" href="index.html">
+                    <img src="static/img/ball.svg" alt="" class="brand-ball" />
+                    <span>
+                        <span class="brand-name">Pickup Stats</span>
+                        <span class="brand-sub">Blacksburg, VA</span>
+                    </span>
+                </a>
+                <button class="menu-toggle" type="button" aria-label="Open menu" data-menu-toggle>
+                    <span></span><span></span><span></span>
+                </button>
+                <nav class="main-nav" data-menu>
+                    <a class="" href="index.html">Home</a>
+                    <a class="" href="games.html">Games</a>
+                    <a class="active" href="players.html">Players</a>
+                    <a class="" href="courts.html">Courts</a>
+                    <a class="nav-cta" href="games-new.html">+ Log a Game</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="page">
+			
+<div class="container">
+    <div class="page-head"><div><p class="kicker">Player</p><h1>Edit Player</h1></div></div>
+    <form method="post" action="#" class="card form-card">
+        <div class="mb-3">
+            <label for="display_name" class="form-label">Display name</label>
+            <input id="display_name" name="display_name" class="form-control" type="text" value="Demo Player" required>
+            
+        </div>
+        <div class="mb-3">
+            <label for="note" class="form-label">Note</label>
+            <textarea id="note" name="note" class="form-control">A regular at McComas.</textarea>
+        </div>
+        <div class="btn-row">
+            <button class="btn btn-primary" type="submit">Save Player</button>
+            <a class="btn btn-secondary" href="players.html">Cancel</a>
+        </div>
+    </form>
+</div>
+
+		</main>
+
+        <footer class="site-footer">
+            <p>Pickup Stats tracks pickup basketball at Virginia Tech area courts in Blacksburg, VA.</p>
+            <p class="footer-small">Built by Benjamin Muya with Flask and MySQL.</p>
+        </footer>
+
+        <script src="static/js/app.js"></script>
+<script>
+// Demo mode: forms don't save on the static demo, so explain instead of submitting.
+document.querySelectorAll("form[method='post']").forEach(function (form) {
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var note = form.querySelector(".demo-note");
+        if (!note) {
+            note = document.createElement("p");
+            note.className = "demo-note";
+            note.textContent = "Saving is turned off in this online demo. Download the code from Ben's portfolio to run the full app with MySQL.";
+            form.appendChild(note);
+        }
+    });
+});
+</script>
+    </body>
+</html>
