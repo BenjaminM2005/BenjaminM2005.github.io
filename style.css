@@ -222,6 +222,7 @@ a { color: inherit; }
 .card {
   display: flex;
   flex-direction: column;
+  overflow: hidden;
   background: #fff;
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -233,6 +234,46 @@ a { color: inherit; }
   transform: translateY(-4px);
   box-shadow: 0 14px 30px rgba(19, 33, 58, 0.1);
 }
+
+.card-media {
+  margin: -26px -26px 20px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 14px 14px 0 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-tint);
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.3s;
+}
+
+.card:hover .card-media img { transform: scale(1.03); }
+
+.card-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-banner svg {
+  width: 90px;
+  height: 90px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.9;
+}
+
+.banner-orange { background: linear-gradient(135deg, #fdf0e5, #f7d6b9); color: var(--orange); }
+.banner-green  { background: linear-gradient(135deg, #e7f1ec, #c4dfd1); color: var(--green); }
 
 .card-top {
   display: flex;
