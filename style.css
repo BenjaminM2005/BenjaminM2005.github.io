@@ -255,7 +255,7 @@ button { font: inherit; }
 .btn-ghost { border-color: rgba(255, 255, 255, 0.35); color: #fff; }
 .btn-ghost:hover { background: rgba(255, 255, 255, 0.1); }
 
-/* photo with a spinning gradient ring */
+/* photo with a gradient ring (no movement) */
 .hero-visual { position: relative; flex-shrink: 0; }
 
 .photo-ring {
@@ -265,7 +265,6 @@ button { font: inherit; }
   border-radius: 50%;
   padding: 7px;
   background: conic-gradient(from 0deg, var(--orange), var(--maroon), #3b5bdb, var(--orange));
-  animation: spin 9s linear infinite;
 }
 
 .hero-photo {
@@ -275,10 +274,8 @@ button { font: inherit; }
   object-fit: cover;
   display: block;
   border: 6px solid var(--navy);
-  animation: spin 9s linear infinite reverse;
 }
 
-@keyframes spin { to { transform: rotate(360deg); } }
 
 .float-chip {
   position: absolute;
