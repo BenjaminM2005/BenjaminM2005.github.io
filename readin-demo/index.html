@@ -1,24 +1,26 @@
 <!DOCTYPE html>
-<html data-bs-theme="light" lang="en">
-
+<html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <meta name="robots" content="noindex">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home - ReadIn</title>
+    <link rel="icon" href="/readin-demo/static/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/readin-demo/static/assets/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="/readin-demo/static/assets/fonts/fontawesome-all.min.css">
-    <link rel="stylesheet" href="/readin-demo/static/assets/fonts/font-awesome.min.css">
-    <link rel="stylesheet" href="/readin-demo/static/assets/fonts/fontawesome5-overrides.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
     <link rel="stylesheet" href="/readin-demo/static/css/readin.css">
+    
+    <link rel="stylesheet" href="/readin-demo/static/css/demo.css">
 </head>
 
-<body id="page-top"><div style="background:#1f2430;color:#e9e6e1;font:13px Arial,sans-serif;text-align:center;padding:8px 14px;position:relative;z-index:2000">Live demo of ReadIn with sample data. You're signed in as Valerie Luna (Security Admin). Saving is turned off. <a href="/#projects" style="color:#ffb27a;font-weight:600;margin-left:8px">&larr; Back to Ben Muya's portfolio</a></div>
+<!-- data-today is the server's date. readin.js uses it to work out days left. -->
+<body data-today="2026-12-22">
+<div class="demo-bar" data-initials="VL"><div class="demo-people"><span class="demo-say">Live demo. View as</span><a class="on" aria-current="true" href="/readin-demo/" title="Manages employees, groups, and clearances"><span class="clr-dot dot-3"></span>Valerie <small>Security Admin</small></a><a href="/readin-demo/jordan/" title="Reads every message and reviews what has expired"><span class="clr-dot dot-2"></span>Jordan <small>Compliance Officer</small></a><a href="/readin-demo/marcus/" title="Owns the Engineering group"><span class="clr-dot dot-2"></span>Marcus <small>Employee</small></a><a href="/readin-demo/chris/" title="Clearance was lowered, so a group is locked"><span class="clr-dot dot-1"></span>Chris <small>Employee</small></a></div><a href="/#projects">Back to Ben Muya's portfolio</a></div>
     <div id="wrapper">
         <!-- Shared navy sidebar -->
-<nav class="ri-sidebar" id="ri-sidebar">
+<nav class="ri-sidebar" id="ri-sidebar" aria-label="Main menu">
     <a class="ri-brand" href="/readin-demo/"><span class="ri-brand-icon"><i class="fas fa-shield-alt"></i></span>ReadIn</a>
-    <p class="ri-nav-label">Workspace</p>
     <div class="nav flex-column">
 
 
@@ -55,71 +57,203 @@
 
 
 <a class="nav-link" href="/readin-demo/login/"><i class="fas fa-sign-out-alt"></i>Logout</a></div>
-    <div class="ri-sidebar-foot">Unclassified / CUI only</div>
-</nav>
-        <div class="d-flex flex-column" id="content-wrapper">
-            <div id="content">
-                <!-- Shared top bar: menu button (phones), page context, signed-in user -->
-<header class="ri-topbar">
-    <div class="d-flex align-items-center gap-3">
-        <button class="ri-menu-btn" type="button" onclick="document.body.classList.toggle('ri-nav-open')" aria-label="Open menu"><i class="fas fa-bars"></i></button>
-        <span class="ri-topbar-title"><strong>ReadIn</strong> &middot; Secure messaging workspace</span>
+    <div class="ri-sidebar-foot">
+        <span class="clr-dot dot-3"></span>
+        You're cleared to Top Secret
     </div>
+</nav>
+<div class="ri-backdrop" onclick="document.body.classList.remove('ri-nav-open')"></div>
+
+        <div id="content-wrapper">
+            <!-- Shared top bar: menu button (phones), quick jump, signed-in user -->
+<header class="ri-topbar">
+    <button class="ri-menu-btn" type="button" onclick="document.body.classList.toggle('ri-nav-open')" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+    <button class="ri-jump-btn" type="button" id="jump-open"><i class="fas fa-search"></i><span>Jump to a page</span><kbd>Ctrl K</kbd></button>
     <div class="ri-user">
-        <span class="ri-role">SecurityAdmin</span>
+        <span class="ri-role">Security Admin</span>
         <span class="ri-avatar">V</span>
-        <span>
-            <span class="ri-user-name d-block">Valerie</span>
-            <span class="ri-user-email d-block">vluna@readin.com</span>
+        <span class="ri-user-text">
+            <span class="ri-user-name">Valerie</span>
+            <span class="ri-user-email">vluna@readin.com</span>
         </span>
     </div>
 </header>
-                <div class="container-fluid">
-                    <div class="d-sm-flex justify-content-between align-items-center mb-1">
-                        <h3 class="text-dark mb-0">Welcome back, Valerie</h3>
-                    </div>
-                    <p class="text-muted mb-4">Signed in as SecurityAdmin</p>
-                    <div class="row mb-3">
-                        <!-- Employees card: only Security Admins see it -->
-                        
-                        <div class="col-lg-4">
-                            <div class="card mb-4 shadow border-0 h-100">
-                                <div class="card-body text-center p-4"><i class="fas fa-user text-primary mb-3 fa-3x"></i>
-                                    <h5 class="text-dark mb-2">Employees</h5>
-                                    <p class="text-muted mb-3">Add, update, and search employee accounts.</p><a class="btn btn-primary" href="/readin-demo/employee-directory/">Open Employees</a>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="col-lg-4">
-                            <div class="card mb-4 shadow border-0 h-100">
-                                <div class="card-body text-center p-4"><i class="fa fa-group text-primary mb-3 fa-3x"></i>
-                                    <h5 class="text-dark mb-2">Groups</h5>
-                                    <p class="text-muted mb-3">Create groups and manage who has access.</p><a class="btn btn-primary" href="/readin-demo/group-directory/">Open Groups</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4">
-                            <div class="card mb-4 shadow border-0 h-100">
-                                <div class="card-body text-center p-4"><i class="far fa-comments text-primary mb-3 fa-3x"></i>
-                                    <h5 class="text-dark mb-2">Messages</h5>
-                                    <p class="text-muted mb-3">Send and search messages in your groups.</p><a class="btn btn-primary" href="/readin-demo/messages/">Open Messages</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <footer class="bg-white sticky-footer">
-                <div class="container my-auto">
-                    <div class="text-center my-auto copyright"><span>Copyright © ReadIn 2026</span></div>
-                </div>
-            </footer>
-        </div><a class="border rounded d-inline scroll-to-top" href="#page-top"><i class="fas fa-angle-up"></i></a>
-    </div>
-    <script src="/readin-demo/static/assets/bootstrap/js/bootstrap.min.js"></script>
-    <script src="/readin-demo/static/assets/js/theme.js"></script>
-<script src="/readin-demo/static/js/demo.js"></script>
-</body>
 
+            <!-- Page marking. Starts at CUI (the safe choice), then readin.js sets it
+                 to the highest handling label that is showing on the page. -->
+            <div class="ri-marking" id="page-marking" data-label="CUI">
+                <strong>CUI</strong><span>Highest label on this page</span>
+            </div>
+
+            <main class="ri-main">
+                <!-- Messages from Flask. The category picks the color. -->
+                
+
+                
+<div class="home-top">
+
+    <!-- ID badge. Clicking it flips it over to show what the clearance opens. -->
+    <div class="id-wrap">
+        <span class="id-lanyard"></span>
+        <button class="id-card" id="id-card" type="button" data-level="3" aria-label="Flip your ID badge">
+            <span class="id-side id-front">
+<div class="id-stripe" data-id="stripe">Top Secret</div>
+<div class="id-body">
+    <div class="id-photo" data-id="initials">VL</div>
+    <div class="id-name" data-id="name">Valerie Luna</div>
+    <div class="id-title" data-id="title">Security Administrator</div>
+    <dl class="id-facts">
+        <div><dt>Department</dt><dd data-id="dept">Cybersecurity</dd></div>
+        <div><dt>Role</dt><dd data-id="role">Security Admin</dd></div>
+    </dl>
+</div>
+</span>
+            <span class="id-side id-back">
+                <strong>What this badge opens</strong>
+                
+                <span class="id-rung open">
+                    <i class="fas fa-check"></i>
+                    Top Secret
+                </span>
+                
+                <span class="id-rung open">
+                    <i class="fas fa-check"></i>
+                    Secret
+                </span>
+                
+                <span class="id-rung open">
+                    <i class="fas fa-check"></i>
+                    Confidential
+                </span>
+                
+                <span class="id-rung open">
+                    <i class="fas fa-check"></i>
+                    No clearance needed
+                </span>
+                
+                <small>You also have to be in the group. Clearance alone isn't enough.</small>
+            </span>
+        </button>
+        <p class="id-hint">Click the badge to flip it</p>
+    </div>
+
+    <div class="home-main">
+        <h1>Welcome back, Valerie</h1>
+        <p class="lead-text">
+            You can read 12 messages
+            across 2 groups.
+            The next one expires Jan 12, 2027.
+        </p>
+
+        <!-- Things that need someone to act. The list depends on the person's role. -->
+        <section class="card">
+            <h2 class="card-header">Needs attention</h2>
+            <ul class="attention">
+                
+                <li>
+                    <i class="fas fa-lock"></i>
+                    <span>Chris Nguyen is locked out of Engineering Team. It needs Secret and they have Confidential.</span>
+                    <a href="/readin-demo/group-settings/1/">Open group</a>
+                </li>
+                
+                <li>
+                    <i class="fas fa-user-clock"></i>
+                    <span>Dana Ortiz is inactive but still listed in Engineering Team.</span>
+                    <a href="/readin-demo/group-settings/1/">Open group</a>
+                </li>
+                
+                <li>
+                    <i class="fas fa-user-slash"></i>
+                    <span>Program Management has no active owner.</span>
+                    <a href="/readin-demo/group-settings/3/">Open group</a>
+                </li>
+                
+            </ul>
+        </section>
+    </div>
+</div>
+
+<section class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h2>Latest messages</h2>
+        <a href="/readin-demo/message-search/">Search messages</a>
+    </div>
+    <div class="feed">
+        
+        <!-- Compliance Officers read through search. Everyone else opens the group. -->
+        <a class="feed-row" href="/readin-demo/messages/group-1/">
+            <span class="ri-avatar av-0 " title="Marcus Reed" aria-hidden="true">MR</span>
+            <span class="feed-text">
+                <span class="feed-who">Marcus Reed <small>in Engineering Team</small></span>
+                <span>Demo is Friday. Lunch order goes in Thursday.</span>
+            </span>
+            <span class="feed-side"><span class="lbl" data-label="Unclassified">Unclassified</span><small>Nov 20, 2026, 12:30 PM</small></span>
+        </a>
+        
+        <!-- Compliance Officers read through search. Everyone else opens the group. -->
+        <a class="feed-row" href="/readin-demo/messages/group-2/">
+            <span class="ri-avatar av-3 " title="Sarah Williams" aria-hidden="true">SW</span>
+            <span class="feed-text">
+                <span class="feed-who">Sarah Williams <small>in Cybersecurity Team</small></span>
+                <span>The security review is almost complete.</span>
+            </span>
+            <span class="feed-side"><span class="lbl" data-label="CUI">CUI</span><small>Oct 15, 2026, 9:05 AM</small></span>
+        </a>
+        
+        <!-- Compliance Officers read through search. Everyone else opens the group. -->
+        <a class="feed-row" href="/readin-demo/messages/group-1/">
+            <span class="ri-avatar av-1 " title="Valerie Luna" aria-hidden="true">VL</span>
+            <span class="feed-text">
+                <span class="feed-who">Valerie Luna <small>in Engineering Team</small></span>
+                <span>Hey team, any updates on the project?</span>
+            </span>
+            <span class="feed-side"><span class="lbl" data-label="Unclassified">Unclassified</span><small>Oct 15, 2026, 9:00 AM</small></span>
+        </a>
+        
+        <!-- Compliance Officers read through search. Everyone else opens the group. -->
+        <a class="feed-row" href="/readin-demo/messages/group-2/">
+            <span class="ri-avatar av-3 " title="Sarah Williams" aria-hidden="true">SW</span>
+            <span class="feed-text">
+                <span class="feed-who">Sarah Williams <small>in Cybersecurity Team</small></span>
+                <span>Firewall rule review complete, no findings.</span>
+            </span>
+            <span class="feed-side"><span class="lbl" data-label="CUI">CUI</span><small>Jun 2, 2026, 9:40 AM</small></span>
+        </a>
+        
+        <!-- Compliance Officers read through search. Everyone else opens the group. -->
+        <a class="feed-row" href="/readin-demo/messages/group-1/">
+            <span class="ri-avatar av-2 " title="Alex Kim" aria-hidden="true">AK</span>
+            <span class="feed-text">
+                <span class="feed-who">Alex Kim <small>in Engineering Team</small></span>
+                <span>Build 2.3 passed all regression tests.</span>
+            </span>
+            <span class="feed-side"><span class="lbl" data-label="Unclassified">Unclassified</span><small>May 14, 2026, 3:05 PM</small></span>
+        </a>
+        
+
+        <!-- Groups the person is listed in but isn't cleared for. No name is sent. -->
+        
+
+        
+    </div>
+</section>
+
+            </main>
+
+            <footer>&copy; 2026 ReadIn. All data is fictional.</footer>
+        </div>
+    </div>
+
+    <!-- Quick jump box: Ctrl+K opens it. readin.js fills it from the sidebar links. -->
+    <dialog class="ri-jump" id="jump-box" aria-label="Jump to a page">
+        <input type="text" id="jump-input" placeholder="Where do you want to go?" autocomplete="off" aria-label="Type a page name">
+        <div id="jump-list"></div>
+        <p>Up and down arrows to move, Enter to open, Esc to close</p>
+    </dialog>
+
+    <script src="/readin-demo/static/assets/bootstrap/js/bootstrap.min.js"></script>
+    <script src="/readin-demo/static/js/readin.js"></script>
+    <script src="/readin-demo/static/js/demo.js"></script>
+    
+</body>
 </html>

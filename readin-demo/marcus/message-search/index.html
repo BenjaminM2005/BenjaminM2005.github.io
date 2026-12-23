@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message Search - ReadIn</title>
+    <link rel="icon" href="/readin-demo/static/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/readin-demo/static/assets/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/readin-demo/static/assets/fonts/fontawesome-all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="/readin-demo/static/css/readin.css">
+    
+    <link rel="stylesheet" href="/readin-demo/static/css/demo.css">
+</head>
+
+<!-- data-today is the server's date. readin.js uses it to work out days left. -->
+<body data-today="2026-12-22">
+<div class="demo-bar" data-initials="MR"><div class="demo-people"><span class="demo-say">Live demo. View as</span><a href="/readin-demo/message-search/" title="Manages employees, groups, and clearances"><span class="clr-dot dot-3"></span>Valerie <small>Security Admin</small></a><a href="/readin-demo/jordan/message-search/" title="Reads every message and reviews what has expired"><span class="clr-dot dot-2"></span>Jordan <small>Compliance Officer</small></a><a class="on" aria-current="true" href="/readin-demo/marcus/message-search/" title="Owns the Engineering group"><span class="clr-dot dot-2"></span>Marcus <small>Employee</small></a><a href="/readin-demo/chris/message-search/" title="Clearance was lowered, so a group is locked"><span class="clr-dot dot-1"></span>Chris <small>Employee</small></a></div><a href="/#projects">Back to Ben Muya's portfolio</a></div>
+    <div id="wrapper">
+        <!-- Shared navy sidebar -->
+<nav class="ri-sidebar" id="ri-sidebar" aria-label="Main menu">
+    <a class="ri-brand" href="/readin-demo/marcus/"><span class="ri-brand-icon"><i class="fas fa-shield-alt"></i></span>ReadIn</a>
+    <div class="nav flex-column">
+
+
+
+<a class="nav-link " href="/readin-demo/marcus/"><i class="fas fa-home"></i>Home</a>
+
+
+
+
+
+
+
+<a class="nav-link " href="/readin-demo/marcus/group-directory/"><i class="fas fa-layer-group"></i>Groups</a>
+
+
+
+
+
+<a class="nav-link " href="/readin-demo/marcus/messages/"><i class="far fa-comments"></i>Group Chat</a>
+
+
+
+<a class="nav-link active-link" href="/readin-demo/marcus/message-search/"><i class="fas fa-search"></i>Message Search</a>
+
+
+
+
+
+
+<a class="nav-link" href="/readin-demo/login/"><i class="fas fa-sign-out-alt"></i>Logout</a></div>
+    <div class="ri-sidebar-foot">
+        <span class="clr-dot dot-2"></span>
+        You're cleared to Secret
+    </div>
+</nav>
+<div class="ri-backdrop" onclick="document.body.classList.remove('ri-nav-open')"></div>
+
+        <div id="content-wrapper">
+            <!-- Shared top bar: menu button (phones), quick jump, signed-in user -->
+<header class="ri-topbar">
+    <button class="ri-menu-btn" type="button" onclick="document.body.classList.toggle('ri-nav-open')" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+    <button class="ri-jump-btn" type="button" id="jump-open"><i class="fas fa-search"></i><span>Jump to a page</span><kbd>Ctrl K</kbd></button>
+    <div class="ri-user">
+        <span class="ri-role">Employee</span>
+        <span class="ri-avatar">M</span>
+        <span class="ri-user-text">
+            <span class="ri-user-name">Marcus</span>
+            <span class="ri-user-email">mreed@readin.com</span>
+        </span>
+    </div>
+</header>
+
+            <!-- Page marking. Starts at CUI (the safe choice), then readin.js sets it
+                 to the highest handling label that is showing on the page. -->
+            <div class="ri-marking" id="page-marking" data-label="CUI">
+                <strong>CUI</strong><span>Highest label on this page</span>
+            </div>
+
+            <main class="ri-main">
+                <!-- Messages from Flask. The category picks the color. -->
+                
+
+                
+<h1>Message Search</h1>
+<p class="lead-text">You&#39;ll only get results from groups you can open.</p>
+
+<!-- Search Filters -->
+<form class="card card-body filters" method="GET" action="/readin-demo/marcus/message-search/">
+    <div class="wide"><label for="keyword" class="form-label">Keyword</label>
+        <input type="text" class="form-control" id="keyword" name="keyword" value="" placeholder="e.g. review"></div>
+    <div><label for="sender" class="form-label">Sender</label>
+        <select class="form-select" id="sender" name="sender">
+            <option value="">Anyone</option>
+            <option value="akim@readin.com" >Alex Kim</option>
+            <option value="dortiz@readin.com" >Dana Ortiz</option>
+            <option value="mreed@readin.com" >Marcus Reed</option>
+            <option value="vluna@readin.com" >Valerie Luna</option>
+            
+        </select></div>
+    <div><label for="groupid" class="form-label">Group</label>
+        <select class="form-select" id="groupid" name="groupid">
+            <option value="">All groups</option>
+            <option value="1" >Engineering Team</option>
+            <option value="3" >Program Management</option>
+            
+        </select></div>
+    <div><label for="label" class="form-label">Handling label</label>
+        <select class="form-select" id="label" name="label">
+            <option value="">All labels</option>
+            <option value="Unclassified" >Unclassified</option>
+            <option value="CUI" >CUI</option>
+            <option value="ITAR" >ITAR</option>
+            <option value="LegalHold" >Legal Hold</option>
+            
+        </select></div>
+    <div><label for="startdate" class="form-label">From</label>
+        <input type="date" class="form-control" id="startdate" name="startdate" value=""></div>
+    <div><label for="enddate" class="form-label">To</label>
+        <input type="date" class="form-control" id="enddate" name="enddate" value=""></div>
+    <div class="filter-buttons"><button type="submit" class="btn btn-primary">Search</button>
+        <a href="/readin-demo/marcus/message-search/" class="btn btn-light">Clear</a></div>
+</form>
+
+<!-- UC 16 - Search Results -->
+<section class="card">
+    <h2 class="card-header">Results (<span id="result-count">9</span>)</h2>
+    
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead><tr>
+                <th data-sort>Sent</th><th data-sort>Sender</th><th data-sort>Group</th><th data-sort>Label</th><th>Message</th><th data-sort>Kept until</th>
+                
+            </tr></thead>
+            <tbody id="message-rows">
+                
+                <tr data-row>
+                    <td class="nowrap" data-value="2026-11-20 12:30:00"><time datetime="2026-11-20 12:30:00">Nov 20, 2026, 12:30 PM</time></td>
+                    <td class="nowrap">Marcus Reed</td>
+                    <td>Engineering Team</td>
+                    <td><span class="lbl" data-label="Unclassified">Unclassified</span></td>
+                    <!-- readin.js highlights the keyword in here -->
+                    <td class="message-text" data-highlight>Demo is Friday. Lunch order goes in Thursday.</td>
+                    <td class="nowrap" data-value="2027-11-20">Nov 20, 2027</td>
+                    <!-- UC 14 - Change Message Label -->
+                    
+                </tr>
+                
+                <tr data-row>
+                    <td class="nowrap" data-value="2026-10-15 09:00:00"><time datetime="2026-10-15 09:00:00">Oct 15, 2026, 9:00 AM</time></td>
+                    <td class="nowrap">Valerie Luna</td>
+                    <td>Engineering Team</td>
+                    <td><span class="lbl" data-label="Unclassified">Unclassified</span></td>
+                    <!-- readin.js highlights the keyword in here -->
+                    <td class="message-text" data-highlight>Hey team, any updates on the project?</td>
+                    <td class="nowrap" data-value="2027-10-15">Oct 15, 2027</td>
+                    <!-- UC 14 - Change Message Label -->
+                    
+                </tr>
+                
+                <tr data-row>
+                    <td class="nowrap" data-value="2026-05-14 15:05:00"><time datetime="2026-05-14 15:05:00">May 14, 2026, 3:05 PM</time></td>
+                    <td class="nowrap">Alex Kim</td>
+                    <td>Engineering Team</td>
+                    <td><span class="lbl" data-label="Unclassified">Unclassified</span></td>
+                    <!-- readin.js highlights the keyword in here -->
+                    <td class="message-text" data-highlight>Build 2.3 passed all regression tests.</td>
+                    <td class="nowrap" data-value="2027-05-14">May 14, 2027</td>
+                    <!-- UC 14 - Change Message Label -->
+                    
+                </tr>
+                
+                <tr data-row>
+                    <td class="nowrap" data-value="2026-04-22 13:10:00"><time datetime="2026-04-22 13:10:00">Apr 22, 2026, 1:10 PM</time></td>
+                    <td class="nowrap">Dana Ortiz</td>
+                    <td>Program Management</td>
+                    <td><span class="lbl" data-label="LegalHold">Legal Hold</span></td>
+                    <!-- readin.js highlights the keyword in here -->
+                    <td class="message-text" data-highlight>Contract mod 4 is with legal for review.</td>
+                    <td class="nowrap" data-value="9999">No expiration</td>
+                    <!-- UC 14 - Change Message Label -->
+                    
+                </tr>
+                
+                <tr data-row>
+                    <td class="nowrap" data-value="2026-04-09 11:20:00"><time datetime="2026-04-09 11:20:00">Apr 9, 2026, 11:20 AM</time></td>
+                    <td class="nowrap">Marcus Reed</td>
+                    <td>Engineering Team</td>
+                    <td><span class="lbl" data-label="ITAR">ITAR</span></td>
+                    <!-- readin.js highlights the keyword in here -->
+                    <td class="message-text" data-highlight>Export-controlled specs stay in the ITAR folder only.</td>
+                    <td class="nowrap" data-value="2031-04-09">Apr 9, 2031</td>
+                    <!-- UC 14 - Change Message Label -->
+                    
+                </tr>
+                
+                <tr data-row>
+                    <td class="nowrap" data-value="2026-02-20 10:30:00"><time datetime="2026-02-20 10:30:00">Feb 20, 2026, 10:30 AM</time></td>
+                    <td class="nowrap">Dana Ortiz</td>
+                    <td>Program Management</td>
+                    <td><span class="lbl" data-label="Unclassified">Unclassified</span></td>
+                    <!-- readin.js highlights the keyword in here -->
+                    <td class="message-text" data-highlight>Q2 schedule review moved to Thursday.</td>
+                    <td class="nowrap" data-value="2027-02-20">Feb 20, 2027</td>
+                    <!-- UC 14 - Change Message Label -->
+                    
+                </tr>
+                
+                <tr data-row>
+                    <td class="nowrap" data-value="2026-02-03 14:02:00"><time datetime="2026-02-03 14:02:00">Feb 3, 2026, 2:02 PM</time></td>
+                    <td class="nowrap">Alex Kim</td>
+                    <td>Engineering Team</td>
+                    <td><span class="lbl" data-label="CUI">CUI</span></td>
+                    <!-- readin.js highlights the keyword in here -->
+                    <td class="message-text" data-highlight>Test plan draft is uploaded to the team share.</td>
+                    <td class="nowrap" data-value="2029-02-03">Feb 3, 2029</td>
+                    <!-- UC 14 - Change Message Label -->
+                    
+                </tr>
+                
+                <tr data-row>
+                    <td class="nowrap" data-value="2026-01-12 09:15:00"><time datetime="2026-01-12 09:15:00">Jan 12, 2026, 9:15 AM</time></td>
+                    <td class="nowrap">Marcus Reed</td>
+                    <td>Engineering Team</td>
+                    <td><span class="lbl" data-label="Unclassified">Unclassified</span></td>
+                    <!-- readin.js highlights the keyword in here -->
+                    <td class="message-text" data-highlight>Kickoff for the radar upgrade is Monday at 9.</td>
+                    <td class="nowrap" data-value="2027-01-12">Jan 12, 2027</td>
+                    <!-- UC 14 - Change Message Label -->
+                    
+                </tr>
+                
+                <tr data-row>
+                    <td class="nowrap" data-value="2024-10-10 10:00:00"><time datetime="2024-10-10 10:00:00">Oct 10, 2024, 10:00 AM</time></td>
+                    <td class="nowrap">Alex Kim</td>
+                    <td>Engineering Team</td>
+                    <td><span class="lbl" data-label="Unclassified">Unclassified</span></td>
+                    <!-- readin.js highlights the keyword in here -->
+                    <td class="message-text" data-highlight>Old sprint notes. Archive after review.</td>
+                    <td class="nowrap" data-value="2025-10-10">Oct 10, 2025</td>
+                    <!-- UC 14 - Change Message Label -->
+                    
+                </tr>
+                
+            </tbody>
+        </table>
+    </div>
+    <p class="empty" id="no-rows" hidden>No messages match. Try a shorter keyword or clear a filter.</p>
+    
+</section>
+
+            </main>
+
+            <footer>&copy; 2026 ReadIn. All data is fictional.</footer>
+        </div>
+    </div>
+
+    <!-- Quick jump box: Ctrl+K opens it. readin.js fills it from the sidebar links. -->
+    <dialog class="ri-jump" id="jump-box" aria-label="Jump to a page">
+        <input type="text" id="jump-input" placeholder="Where do you want to go?" autocomplete="off" aria-label="Type a page name">
+        <div id="jump-list"></div>
+        <p>Up and down arrows to move, Enter to open, Esc to close</p>
+    </dialog>
+
+    <script src="/readin-demo/static/assets/bootstrap/js/bootstrap.min.js"></script>
+    <script src="/readin-demo/static/js/readin.js"></script>
+    <script src="/readin-demo/static/js/demo.js"></script>
+    
+</body>
+</html>

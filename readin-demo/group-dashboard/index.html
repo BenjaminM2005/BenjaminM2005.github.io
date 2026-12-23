@@ -1,24 +1,26 @@
 <!DOCTYPE html>
-<html data-bs-theme="light" lang="en">
-
+<html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
-    <title>Home - ReadIn</title>
+    <meta name="robots" content="noindex">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Group Dashboard - ReadIn</title>
+    <link rel="icon" href="/readin-demo/static/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/readin-demo/static/assets/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="/readin-demo/static/assets/fonts/fontawesome-all.min.css">
-    <link rel="stylesheet" href="/readin-demo/static/assets/fonts/font-awesome.min.css">
-    <link rel="stylesheet" href="/readin-demo/static/assets/fonts/fontawesome5-overrides.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
     <link rel="stylesheet" href="/readin-demo/static/css/readin.css">
+    
+    <link rel="stylesheet" href="/readin-demo/static/css/demo.css">
 </head>
 
-<body id="page-top"><div style="background:#1f2430;color:#e9e6e1;font:13px Arial,sans-serif;text-align:center;padding:8px 14px;position:relative;z-index:2000">Live demo of ReadIn with sample data. You're signed in as Valerie Luna (Security Admin). Saving is turned off. <a href="/#projects" style="color:#ffb27a;font-weight:600;margin-left:8px">&larr; Back to Ben Muya's portfolio</a></div>
+<!-- data-today is the server's date. readin.js uses it to work out days left. -->
+<body data-today="2026-12-22">
+<div class="demo-bar" data-initials="VL"><div class="demo-people"><span class="demo-say">Live demo. View as</span><a class="on" aria-current="true" href="/readin-demo/group-dashboard/" title="Manages employees, groups, and clearances"><span class="clr-dot dot-3"></span>Valerie <small>Security Admin</small></a><a href="/readin-demo/jordan/no-access/" title="Reads every message and reviews what has expired"><span class="clr-dot dot-2"></span>Jordan <small>Compliance Officer</small></a><a href="/readin-demo/marcus/no-access/" title="Owns the Engineering group"><span class="clr-dot dot-2"></span>Marcus <small>Employee</small></a><a href="/readin-demo/chris/no-access/" title="Clearance was lowered, so a group is locked"><span class="clr-dot dot-1"></span>Chris <small>Employee</small></a></div><a href="/#projects">Back to Ben Muya's portfolio</a></div>
     <div id="wrapper">
         <!-- Shared navy sidebar -->
-<nav class="ri-sidebar" id="ri-sidebar">
+<nav class="ri-sidebar" id="ri-sidebar" aria-label="Main menu">
     <a class="ri-brand" href="/readin-demo/"><span class="ri-brand-icon"><i class="fas fa-shield-alt"></i></span>ReadIn</a>
-    <p class="ri-nav-label">Workspace</p>
     <div class="nav flex-column">
 
 
@@ -55,79 +57,86 @@
 
 
 <a class="nav-link" href="/readin-demo/login/"><i class="fas fa-sign-out-alt"></i>Logout</a></div>
-    <div class="ri-sidebar-foot">Unclassified / CUI only</div>
-</nav>
-        <div class="d-flex flex-column" id="content-wrapper">
-            <div id="content">
-                <!-- Shared top bar: menu button (phones), page context, signed-in user -->
-<header class="ri-topbar">
-    <div class="d-flex align-items-center gap-3">
-        <button class="ri-menu-btn" type="button" onclick="document.body.classList.toggle('ri-nav-open')" aria-label="Open menu"><i class="fas fa-bars"></i></button>
-        <span class="ri-topbar-title"><strong>ReadIn</strong> &middot; Secure messaging workspace</span>
+    <div class="ri-sidebar-foot">
+        <span class="clr-dot dot-3"></span>
+        You're cleared to Top Secret
     </div>
+</nav>
+<div class="ri-backdrop" onclick="document.body.classList.remove('ri-nav-open')"></div>
+
+        <div id="content-wrapper">
+            <!-- Shared top bar: menu button (phones), quick jump, signed-in user -->
+<header class="ri-topbar">
+    <button class="ri-menu-btn" type="button" onclick="document.body.classList.toggle('ri-nav-open')" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+    <button class="ri-jump-btn" type="button" id="jump-open"><i class="fas fa-search"></i><span>Jump to a page</span><kbd>Ctrl K</kbd></button>
     <div class="ri-user">
-        <span class="ri-role">SecurityAdmin</span>
+        <span class="ri-role">Security Admin</span>
         <span class="ri-avatar">V</span>
-        <span>
-            <span class="ri-user-name d-block">Valerie</span>
-            <span class="ri-user-email d-block">vluna@readin.com</span>
+        <span class="ri-user-text">
+            <span class="ri-user-name">Valerie</span>
+            <span class="ri-user-email">vluna@readin.com</span>
         </span>
     </div>
 </header>
-                <div class="container-fluid">
-                    <h1>Group Dashboard</h1>
-                    <p>Number of groups by department.</p><a class="mb-4" href="/readin-demo/group-directory/">Back to Groups</a>
-                    <div class="card">
-                        <div class="card-body">
-                            <h4 class="card-title">Groups by Department</h4>
-                            
-<div id="groups-chart" style="min-height: 400px;"></div>
 
-                        </div>
-                    </div>
-                </div>
+            <!-- Page marking. Starts at CUI (the safe choice), then readin.js sets it
+                 to the highest handling label that is showing on the page. -->
+            <div class="ri-marking" id="page-marking" data-label="CUI">
+                <strong>CUI</strong><span>Highest label on this page</span>
             </div>
-            <footer class="bg-white sticky-footer">
-                <div class="container my-auto">
-                    <div class="text-center my-auto copyright"><span>Copyright © ReadIn 2026</span></div>
-                </div>
-            </footer>
-        </div><a class="border rounded d-inline scroll-to-top" href="#page-top"><i class="fas fa-angle-up"></i></a>
-    </div>
-    <script src="/readin-demo/static/assets/bootstrap/js/bootstrap.min.js"></script>
-    <script src="/readin-demo/static/assets/js/theme.js"></script>
-    <script src="https://cdn.fusioncharts.com/fusioncharts/latest/fusioncharts.js"></script>
-<script src="https://cdn.fusioncharts.com/fusioncharts/latest/themes/fusioncharts.theme.fusion.js"></script>
 
+            <main class="ri-main">
+                <!-- Messages from Flask. The category picks the color. -->
+                
+
+                
+<div class="page-head"><h1>Group Dashboard</h1><a class="btn btn-light" href="/readin-demo/group-directory/">Back to groups</a></div>
+<section class="card">
+    <h2 class="card-header">Groups by department</h2>
+    <div class="card-body">
+        
+        <div id="groups-chart" class="chart">Loading chart...</div>
+        <p class="help mb-0">Click a bar to see that department's groups.</p>
+        
+    </div>
+</section>
+
+            </main>
+
+            <footer>&copy; 2026 ReadIn. All data is fictional.</footer>
+        </div>
+    </div>
+
+    <!-- Quick jump box: Ctrl+K opens it. readin.js fills it from the sidebar links. -->
+    <dialog class="ri-jump" id="jump-box" aria-label="Jump to a page">
+        <input type="text" id="jump-input" placeholder="Where do you want to go?" autocomplete="off" aria-label="Type a page name">
+        <div id="jump-list"></div>
+        <p>Up and down arrows to move, Enter to open, Esc to close</p>
+    </dialog>
+
+    <script src="/readin-demo/static/assets/bootstrap/js/bootstrap.min.js"></script>
+    <script src="/readin-demo/static/js/readin.js"></script>
+    <script src="/readin-demo/static/js/demo.js"></script>
+    
+<script src="https://cdn.fusioncharts.com/fusioncharts/latest/fusioncharts.js"></script>
+<script src="https://cdn.fusioncharts.com/fusioncharts/latest/themes/fusioncharts.theme.fusion.js"></script>
 
 <script>
     FusionCharts.ready(function () {
         new FusionCharts({
-            type: "column2d",
-            renderAt: "groups-chart",
-            width: "100%",
-            height: "400",
-            dataFormat: "json",
+            type: 'column2d', renderAt: 'groups-chart', width: '100%', height: '380', dataFormat: 'json',
             dataSource: {
                 chart: {
-                    caption: "Groups by Department",
-                    xAxisName: "Department",
-                    yAxisName: "Number of Groups",
-                    theme: "fusion",
-                    paletteColors: "#e74a3b",
-                    showValues: "1",
-                    decimals: "0",
-                    forceDecimals: "0",
-                    formatNumberScale: "0",
-                    yAxisMinValue: "0"
+                    xAxisName: 'Department', yAxisName: 'Number of groups', theme: 'fusion',
+                    paletteColors: '#1f4e9c', showValues: '1', labelFontSize: '12',
+                    labelDisplay: window.innerWidth < 600 ? 'rotate' : 'wrap', slantLabels: '1', decimals: '0', formatNumberScale: '0', yAxisMinValue: '0'
                 },
-                data: [{"label": "Contracts", "value": 0}, {"label": "Cybersecurity", "value": 1}, {"label": "Engineering", "value": 1}, {"label": "HR", "value": 0}, {"label": "Program Management", "value": 1}]
+                data: [{"label": "Contracts", "link": "/readin-demo/group-directory/department-4/", "value": 0}, {"label": "Cybersecurity", "link": "/readin-demo/group-directory/department-1/", "value": 1}, {"label": "Engineering", "link": "/readin-demo/group-directory/department-2/", "value": 1}, {"label": "HR", "link": "/readin-demo/group-directory/department-5/", "value": 0}, {"label": "Program Management", "link": "/readin-demo/group-directory/department-3/", "value": 1}]
             }
         }).render();
     });
 </script>
 
-<script src="/readin-demo/static/js/demo.js"></script>
-</body>
 
+</body>
 </html>

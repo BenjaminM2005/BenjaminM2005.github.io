@@ -1,24 +1,26 @@
 <!DOCTYPE html>
-<html data-bs-theme="light" lang="en">
-
+<html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
-    <title>Home - ReadIn</title>
+    <meta name="robots" content="noindex">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groups - ReadIn</title>
+    <link rel="icon" href="/readin-demo/static/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/readin-demo/static/assets/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="/readin-demo/static/assets/fonts/fontawesome-all.min.css">
-    <link rel="stylesheet" href="/readin-demo/static/assets/fonts/font-awesome.min.css">
-    <link rel="stylesheet" href="/readin-demo/static/assets/fonts/fontawesome5-overrides.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
     <link rel="stylesheet" href="/readin-demo/static/css/readin.css">
+    
+    <link rel="stylesheet" href="/readin-demo/static/css/demo.css">
 </head>
 
-<body id="page-top"><div style="background:#1f2430;color:#e9e6e1;font:13px Arial,sans-serif;text-align:center;padding:8px 14px;position:relative;z-index:2000">Live demo of ReadIn with sample data. You're signed in as Valerie Luna (Security Admin). Saving is turned off. <a href="/#projects" style="color:#ffb27a;font-weight:600;margin-left:8px">&larr; Back to Ben Muya's portfolio</a></div>
+<!-- data-today is the server's date. readin.js uses it to work out days left. -->
+<body data-today="2026-12-22">
+<div class="demo-bar" data-initials="VL"><div class="demo-people"><span class="demo-say">Live demo. View as</span><a class="on" aria-current="true" href="/readin-demo/group-directory/" title="Manages employees, groups, and clearances"><span class="clr-dot dot-3"></span>Valerie <small>Security Admin</small></a><a href="/readin-demo/jordan/group-directory/" title="Reads every message and reviews what has expired"><span class="clr-dot dot-2"></span>Jordan <small>Compliance Officer</small></a><a href="/readin-demo/marcus/group-directory/" title="Owns the Engineering group"><span class="clr-dot dot-2"></span>Marcus <small>Employee</small></a><a href="/readin-demo/chris/group-directory/" title="Clearance was lowered, so a group is locked"><span class="clr-dot dot-1"></span>Chris <small>Employee</small></a></div><a href="/#projects">Back to Ben Muya's portfolio</a></div>
     <div id="wrapper">
         <!-- Shared navy sidebar -->
-<nav class="ri-sidebar" id="ri-sidebar">
+<nav class="ri-sidebar" id="ri-sidebar" aria-label="Main menu">
     <a class="ri-brand" href="/readin-demo/"><span class="ri-brand-icon"><i class="fas fa-shield-alt"></i></span>ReadIn</a>
-    <p class="ri-nav-label">Workspace</p>
     <div class="nav flex-column">
 
 
@@ -55,128 +57,149 @@
 
 
 <a class="nav-link" href="/readin-demo/login/"><i class="fas fa-sign-out-alt"></i>Logout</a></div>
-    <div class="ri-sidebar-foot">Unclassified / CUI only</div>
-</nav>
-        <div class="d-flex flex-column" id="content-wrapper">
-            <div id="content">
-                <!-- Shared top bar: menu button (phones), page context, signed-in user -->
-<header class="ri-topbar">
-    <div class="d-flex align-items-center gap-3">
-        <button class="ri-menu-btn" type="button" onclick="document.body.classList.toggle('ri-nav-open')" aria-label="Open menu"><i class="fas fa-bars"></i></button>
-        <span class="ri-topbar-title"><strong>ReadIn</strong> &middot; Secure messaging workspace</span>
+    <div class="ri-sidebar-foot">
+        <span class="clr-dot dot-3"></span>
+        You're cleared to Top Secret
     </div>
+</nav>
+<div class="ri-backdrop" onclick="document.body.classList.remove('ri-nav-open')"></div>
+
+        <div id="content-wrapper">
+            <!-- Shared top bar: menu button (phones), quick jump, signed-in user -->
+<header class="ri-topbar">
+    <button class="ri-menu-btn" type="button" onclick="document.body.classList.toggle('ri-nav-open')" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+    <button class="ri-jump-btn" type="button" id="jump-open"><i class="fas fa-search"></i><span>Jump to a page</span><kbd>Ctrl K</kbd></button>
     <div class="ri-user">
-        <span class="ri-role">SecurityAdmin</span>
+        <span class="ri-role">Security Admin</span>
         <span class="ri-avatar">V</span>
-        <span>
-            <span class="ri-user-name d-block">Valerie</span>
-            <span class="ri-user-email d-block">vluna@readin.com</span>
+        <span class="ri-user-text">
+            <span class="ri-user-name">Valerie</span>
+            <span class="ri-user-email">vluna@readin.com</span>
         </span>
     </div>
 </header>
-                <div class="container-fluid">
-                    <div class="row">
-                        <div class="col col-xxl-7">
-                            <h1>Group Directory</h1>
-                            <div class="card" style="margin-bottom: 24px;">
-                                <div class="card-body">
-                                    <h4 class="card-title">Search Groups</h4>
-                                    <form method="get" action="/readin-demo/group-directory/">
-                                        <div class="row">
-                                            <div class="col"><label class="form-label">Group Name</label><input class="form-control" type="text" name="groupname"
-       placeholder="Enter Group Name" value=""></div>
-                                            <div class="col"><label class="col-form-label">Department<select class="form-select" name="departmentid">
-                                                        <option value="" selected>All Departments</option>
-<option value="4" >Contracts</option><option value="1" >Cybersecurity</option><option value="2" >Engineering</option><option value="5" >HR</option><option value="3" >Program Management</option>
-                                                    </select></label></div>
-                                            <div class="col"><label class="col-form-label">Minimum Clearance<select class="form-select" name="minclearance">
-                                                        <option value="" selected>All Levels</option>
-<option value="0" >None</option>
-<option value="1" >Confidential</option>
-<option value="2" >Secret</option>
-<option value="3" >Top Secret</option>
-                                                    </select></label></div>
-                                        </div><button class="btn btn-primary" type="submit">Search</button>
-                                    </form>
-                                </div>
-                            </div>
-                            <div class="card">
-                                <div class="card-body">
-                                    <h4 class="card-title">Groups</h4>
-                                    <div class="table-responsive">
-                                        <table class="table">
-                                            <thead>
-                                                <tr>
-                                                    <th>Group Name</th>
-                                                    <th>Department</th>
-                                                    <th>Minimum Clearance</th>
-                                                    <th>Owner</th>
-                                                    <th>Members</th>
-                                                    <th>Actions</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-    
-    <tr>
-        <td>Cybersecurity Team</td>
-        <td>Cybersecurity</td>
-        <td><span class="clr clr-3">Top Secret</span></td>
-        <td>Sarah Williams</td>
-        <td>2</td>
-        <td>
-            <a href="/readin-demo/group-settings/2/">
-                Settings
-            </a>
-        </td>
-    </tr>
-    
-    <tr>
-        <td>Engineering Team</td>
-        <td>Engineering</td>
-        <td><span class="clr clr-2">Secret</span></td>
-        <td>Marcus Reed</td>
-        <td>5</td>
-        <td>
-            <a href="/readin-demo/group-settings/1/">
-                Settings
-            </a>
-        </td>
-    </tr>
-    
-    <tr>
-        <td>Program Management</td>
-        <td>Program Management</td>
-        <td><span class="clr clr-1">Confidential</span></td>
-        <td>No Owner</td>
-        <td>3</td>
-        <td>
-            <a href="/readin-demo/group-settings/3/">
-                Settings
-            </a>
-        </td>
-    </tr>
-    
-</tbody>
-                                        </table>
-                                    </div>
-                                    
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col"><a class="btn btn-primary" role="button" href="/readin-demo/create-group/">Create Group</a><a class="btn btn-primary" role="button" href="/readin-demo/group-dashboard/">Group Dashboard</a></div>
-                    </div>
-                </div>
-            </div>
-            <footer class="bg-white sticky-footer">
-                <div class="container my-auto">
-                    <div class="text-center my-auto copyright"><span>Copyright © ReadIn 2026</span></div>
-                </div>
-            </footer>
-        </div><a class="border rounded d-inline scroll-to-top" href="#page-top"><i class="fas fa-angle-up"></i></a>
-    </div>
-    <script src="/readin-demo/static/assets/bootstrap/js/bootstrap.min.js"></script>
-    <script src="/readin-demo/static/assets/js/theme.js"></script>
-<script src="/readin-demo/static/js/demo.js"></script>
-</body>
 
+            <!-- Page marking. Starts at CUI (the safe choice), then readin.js sets it
+                 to the highest handling label that is showing on the page. -->
+            <div class="ri-marking" id="page-marking" data-label="CUI">
+                <strong>CUI</strong><span>Highest label on this page</span>
+            </div>
+
+            <main class="ri-main">
+                <!-- Messages from Flask. The category picks the color. -->
+                
+
+                
+<div class="page-head">
+    <h1>Groups</h1>
+    <div>
+        <a class="btn btn-light" href="/readin-demo/group-dashboard/">Group dashboard</a>
+        <a class="btn btn-primary" href="/readin-demo/create-group/">Create group</a>
+    </div>
+</div>
+
+<form class="card card-body filters" method="get" action="/readin-demo/group-directory/">
+    <div class="wide"><label class="form-label" for="groupname">Group name</label>
+        <input class="form-control" type="text" id="groupname" name="groupname" placeholder="Start typing to filter" value="" data-live="#group-cards"></div>
+    <div><label class="form-label" for="departmentid">Department</label>
+        <select class="form-select" id="departmentid" name="departmentid">
+            <option value="">All departments</option>
+            <option value="4" >Contracts</option>
+            <option value="1" >Cybersecurity</option>
+            <option value="2" >Engineering</option>
+            <option value="5" >HR</option>
+            <option value="3" >Program Management</option>
+            
+        </select></div>
+    <div><label class="form-label" for="minclearance">Minimum clearance</label>
+        <select class="form-select" id="minclearance" name="minclearance">
+            <option value="">All levels</option>
+            <option value="0" >None</option>
+            <option value="1" >Confidential</option>
+            <option value="2" >Secret</option>
+            <option value="3" >Top Secret</option>
+            
+        </select></div>
+    <div class="filter-buttons"><button class="btn btn-primary" type="submit">Search</button>
+        <a class="btn btn-light" href="/readin-demo/group-directory/">Clear</a></div>
+</form>
+
+<!-- One folder per group. The tab color is the clearance it needs. -->
+<div class="folders" id="group-cards">
+    
+    <article class="folder" data-row data-level="3">
+        <div class="folder-tab"><span class="clr clr-3">Top Secret</span></div>
+        <div class="folder-body">
+            <h2 data-find>Cybersecurity Team</h2>
+            <p>Security operations and audits.</p>
+            <div class="faces">
+                <span class="ri-avatar av-3 " title="Sarah Williams" aria-hidden="true">SW</span><span class="ri-avatar av-1 " title="Valerie Luna" aria-hidden="true">VL</span>
+                <small>2 members</small>
+            </div>
+            <dl><div><dt>Department</dt><dd>Cybersecurity</dd></div>
+                <div><dt>Owner</dt><dd class="">Sarah Williams</dd></div></dl>
+            <div class="folder-links">
+                <a href="/readin-demo/messages/group-2/">Open chat</a>
+                <a href="/readin-demo/group-settings/2/">Settings</a>
+            </div>
+        </div>
+    </article>
+    
+    <article class="folder" data-row data-level="2">
+        <div class="folder-tab"><span class="clr clr-2">Secret</span></div>
+        <div class="folder-body">
+            <h2 data-find>Engineering Team</h2>
+            <p>Radar upgrade program engineering work.</p>
+            <div class="faces">
+                <span class="ri-avatar av-2 " title="Alex Kim" aria-hidden="true">AK</span><span class="ri-avatar av-1 " title="Chris Nguyen" aria-hidden="true">CN</span><span class="ri-avatar av-0 " title="Marcus Reed" aria-hidden="true">MR</span><span class="ri-avatar av-1 " title="Valerie Luna" aria-hidden="true">VL</span>
+                <small>5 members</small>
+            </div>
+            <dl><div><dt>Department</dt><dd>Engineering</dd></div>
+                <div><dt>Owner</dt><dd class="">Marcus Reed</dd></div></dl>
+            <div class="folder-links">
+                <a href="/readin-demo/messages/group-1/">Open chat</a>
+                <a href="/readin-demo/group-settings/1/">Settings</a>
+            </div>
+        </div>
+    </article>
+    
+    <article class="folder" data-row data-level="1">
+        <div class="folder-tab"><span class="clr clr-1">Confidential</span></div>
+        <div class="folder-body">
+            <h2 data-find>Program Management</h2>
+            <p>Schedules, budgets, and contract status.</p>
+            <div class="faces">
+                <span class="ri-avatar av-0 " title="Marcus Reed" aria-hidden="true">MR</span><span class="ri-avatar av-4 " title="Priya Shah" aria-hidden="true">PS</span>
+                <small>3 members</small>
+            </div>
+            <dl><div><dt>Department</dt><dd>Program Management</dd></div>
+                <div><dt>Owner</dt><dd class="warn">No active owner</dd></div></dl>
+            <div class="folder-links">
+                
+                <a href="/readin-demo/group-settings/3/">Settings</a>
+            </div>
+        </div>
+    </article>
+    
+</div>
+<p class="empty" id="no-rows" hidden>No group by that name. Try fewer letters.</p>
+
+            </main>
+
+            <footer>&copy; 2026 ReadIn. All data is fictional.</footer>
+        </div>
+    </div>
+
+    <!-- Quick jump box: Ctrl+K opens it. readin.js fills it from the sidebar links. -->
+    <dialog class="ri-jump" id="jump-box" aria-label="Jump to a page">
+        <input type="text" id="jump-input" placeholder="Where do you want to go?" autocomplete="off" aria-label="Type a page name">
+        <div id="jump-list"></div>
+        <p>Up and down arrows to move, Enter to open, Esc to close</p>
+    </dialog>
+
+    <script src="/readin-demo/static/assets/bootstrap/js/bootstrap.min.js"></script>
+    <script src="/readin-demo/static/js/readin.js"></script>
+    <script src="/readin-demo/static/js/demo.js"></script>
+    
+</body>
 </html>

@@ -1,0 +1,26 @@
+/* Only for the portfolio demo: the bar on top and the "view as" buttons */
+:root { --bar: 50px; }
+.demo-bar { position: sticky; top: 0; z-index: 1030; min-height: 50px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 8px 20px; background: #05080f; color: #e4e8f0; font: 14px/1.3 "Inter", Arial, sans-serif; }
+.demo-bar > a { color: #f3c95b; font-weight: 600; margin-left: auto; white-space: nowrap; }
+.demo-people { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.demo-people a { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border: 1px solid #3a4358; border-radius: 7px; color: #e4e8f0; text-decoration: none; }
+.demo-people a:hover { border-color: #f3c95b; }
+.demo-people a.on { background: #fff; border-color: #fff; color: #0d1b33; font-weight: 600; }
+.demo-people small { color: inherit; opacity: 0.75; font-weight: 400; }
+.demo-people .clr-dot { margin: 0; outline: 1px solid rgba(255, 255, 255, 0.5); }
+.demo-pick { display: grid; gap: 10px; }
+.demo-pick a { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #c9d2e0; border-radius: 10px; color: #1d2433; text-decoration: none; box-shadow: inset 5px 0 0 var(--tone); }
+.demo-pick a:hover { border-color: #1f4e9c; background: #f3f7fe; }
+.demo-pick span:last-child { display: grid; }
+.demo-toast { position: fixed; left: 50%; top: 66px; z-index: 1100; width: max-content; max-width: 92vw; padding: 12px 20px; border-radius: 10px; background: #05080f; color: #fff; font-weight: 500; box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35); transform: translate(-50%, -130px); opacity: 0; transition: transform 0.25s, opacity 0.25s; }
+.demo-toast.show { transform: translate(-50%, 0); opacity: 1; }
+body.login-page { padding-top: 0; align-content: center; }
+.login-page .demo-bar { position: fixed; left: 0; right: 0; }
+@media (max-width: 900px) {
+    :root { --bar: 0px; }
+    .demo-bar { position: relative; }
+    .demo-people small, .demo-say { display: none; }
+    .demo-bar > a { margin-left: 0; }
+    .login-page { align-content: flex-start !important; }
+    .login-page .demo-bar { position: relative; flex-basis: calc(100% + 48px); margin: 0 -24px; }
+}

@@ -1,39 +1,32 @@
 <!DOCTYPE html>
-<html data-bs-theme="light" lang="en">
-
+<html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
-    <title>Login - ReadIn</title>
+    <meta name="robots" content="noindex">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in - ReadIn</title>
+    <link rel="icon" href="/readin-demo/static/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/readin-demo/static/assets/bootstrap/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
     <link rel="stylesheet" href="/readin-demo/static/assets/fonts/fontawesome-all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
     <link rel="stylesheet" href="/readin-demo/static/css/readin.css">
+    <link rel="stylesheet" href="/readin-demo/static/css/demo.css">
 </head>
 
-<body><div style="background:#1f2430;color:#e9e6e1;font:13px Arial,sans-serif;text-align:center;padding:8px 14px;position:relative;z-index:2000">Live demo of ReadIn with sample data. Just click Sign In, no password needed. <a href="/#projects" style="color:#ffb27a;font-weight:600;margin-left:8px">&larr; Back to Ben Muya's portfolio</a></div>
-    <div class="ri-login">
-        <div class="ri-login-card">
-            <div class="text-center">
-                <span class="ri-brand-icon"><i class="fas fa-shield-alt"></i></span>
-                <h4 class="mb-1 fw-bold">Sign in to ReadIn</h4>
-                <p class="text-muted small mb-4">Secure messaging for cleared teams</p>
-            </div>
-            <!-- Show any message from Flask (e.g. wrong password) -->
-            
-            <!-- method="post" sends the email and password to the /login route -->
-            <form method="post" action="/readin-demo/login/"><input type="hidden" name="csrf_token" value="0b28efaa10fe893c34bd2b68b945d53e954deb5325b5b798b5d287f45c23388b">
-                <div class="mb-3"><label class="form-label small fw-semibold" for="email">Work email</label><input class="form-control" type="email" id="email" placeholder="name@company.com" name="email"></div>
-                <div class="mb-3"><label class="form-label small fw-semibold" for="password">Password</label><input class="form-control" type="password" id="password" placeholder="Password" name="password"></div>
-                <button class="btn btn-primary d-block w-100 py-2" type="submit">Sign In</button>
-            </form>
-            <!-- Notice shown under the Sign In button -->
-            <p class="ri-login-note mb-0">Authorized users only. Activity may be monitored and recorded.</p>
-        </div>
+<body class="login-page">
+<div class="demo-bar"><span>Live demo of ReadIn with made-up data. No password needed.</span><a href="/#projects">Back to Ben Muya's portfolio</a></div>
+    <div class="login-pitch">
+        <span class="ri-brand"><span class="ri-brand-icon"><i class="fas fa-shield-alt"></i></span>ReadIn</span>
+        <h1>You only see what you're read in to.</h1>
+        <p>Group messaging where your clearance decides which conversations open and which stay
+           <span class="redacted inline" aria-hidden="true"></span><span class="visually-hidden">hidden</span>.</p>
+    </div>
+
+    <div class="login-card">
+        <h2>Sign in as</h2>
+        <div class="demo-pick"><a href="/readin-demo/" data-level="3"><span class="ri-avatar">VL</span><span><strong>Valerie Luna</strong><small>Security Admin, Top Secret</small><small>Manages employees, groups, and clearances</small></span></a><a href="/readin-demo/jordan/" data-level="2"><span class="ri-avatar">JH</span><span><strong>Jordan Hayes</strong><small>Compliance Officer, Secret</small><small>Reads every message and reviews what has expired</small></span></a><a href="/readin-demo/marcus/" data-level="2"><span class="ri-avatar">MR</span><span><strong>Marcus Reed</strong><small>Employee, Secret</small><small>Owns the Engineering group</small></span></a><a href="/readin-demo/chris/" data-level="1"><span class="ri-avatar">CN</span><span><strong>Chris Nguyen</strong><small>Employee, Confidential</small><small>Clearance was lowered, so a group is locked</small></span></a></div>
+        <p class="login-note">Sample people and sample messages. Switch between them anytime from the bar on top.</p>
     </div>
     <script src="/readin-demo/static/assets/bootstrap/js/bootstrap.min.js"></script>
-    <script src="/readin-demo/static/assets/js/theme.js"></script>
-<script src="/readin-demo/static/js/demo.js"></script>
 </body>
-
 </html>

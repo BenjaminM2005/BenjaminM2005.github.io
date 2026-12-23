@@ -1,24 +1,26 @@
 <!DOCTYPE html>
-<html data-bs-theme="light" lang="en">
-
+<html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
-    <title>Employee Directory - ReadIn</title>
+    <meta name="robots" content="noindex">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employees - ReadIn</title>
+    <link rel="icon" href="/readin-demo/static/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/readin-demo/static/assets/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="/readin-demo/static/assets/fonts/fontawesome-all.min.css">
-    <link rel="stylesheet" href="/readin-demo/static/assets/fonts/font-awesome.min.css">
-    <link rel="stylesheet" href="/readin-demo/static/assets/fonts/fontawesome5-overrides.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
     <link rel="stylesheet" href="/readin-demo/static/css/readin.css">
+    
+    <link rel="stylesheet" href="/readin-demo/static/css/demo.css">
 </head>
 
-<body id="page-top"><div style="background:#1f2430;color:#e9e6e1;font:13px Arial,sans-serif;text-align:center;padding:8px 14px;position:relative;z-index:2000">Live demo of ReadIn with sample data. You're signed in as Valerie Luna (Security Admin). Saving is turned off. <a href="/#projects" style="color:#ffb27a;font-weight:600;margin-left:8px">&larr; Back to Ben Muya's portfolio</a></div>
+<!-- data-today is the server's date. readin.js uses it to work out days left. -->
+<body data-today="2026-12-22">
+<div class="demo-bar" data-initials="VL"><div class="demo-people"><span class="demo-say">Live demo. View as</span><a class="on" aria-current="true" href="/readin-demo/employee-directory/department-4/" title="Manages employees, groups, and clearances"><span class="clr-dot dot-3"></span>Valerie <small>Security Admin</small></a><a href="/readin-demo/jordan/no-access/" title="Reads every message and reviews what has expired"><span class="clr-dot dot-2"></span>Jordan <small>Compliance Officer</small></a><a href="/readin-demo/marcus/no-access/" title="Owns the Engineering group"><span class="clr-dot dot-2"></span>Marcus <small>Employee</small></a><a href="/readin-demo/chris/no-access/" title="Clearance was lowered, so a group is locked"><span class="clr-dot dot-1"></span>Chris <small>Employee</small></a></div><a href="/#projects">Back to Ben Muya's portfolio</a></div>
     <div id="wrapper">
         <!-- Shared navy sidebar -->
-<nav class="ri-sidebar" id="ri-sidebar">
+<nav class="ri-sidebar" id="ri-sidebar" aria-label="Main menu">
     <a class="ri-brand" href="/readin-demo/"><span class="ri-brand-icon"><i class="fas fa-shield-alt"></i></span>ReadIn</a>
-    <p class="ri-nav-label">Workspace</p>
     <div class="nav flex-column">
 
 
@@ -55,157 +57,134 @@
 
 
 <a class="nav-link" href="/readin-demo/login/"><i class="fas fa-sign-out-alt"></i>Logout</a></div>
-    <div class="ri-sidebar-foot">Unclassified / CUI only</div>
-</nav>
-        <div class="d-flex flex-column" id="content-wrapper">
-            <div id="content">
-                <!-- Shared top bar: menu button (phones), page context, signed-in user -->
-<header class="ri-topbar">
-    <div class="d-flex align-items-center gap-3">
-        <button class="ri-menu-btn" type="button" onclick="document.body.classList.toggle('ri-nav-open')" aria-label="Open menu"><i class="fas fa-bars"></i></button>
-        <span class="ri-topbar-title"><strong>ReadIn</strong> &middot; Secure messaging workspace</span>
+    <div class="ri-sidebar-foot">
+        <span class="clr-dot dot-3"></span>
+        You're cleared to Top Secret
     </div>
+</nav>
+<div class="ri-backdrop" onclick="document.body.classList.remove('ri-nav-open')"></div>
+
+        <div id="content-wrapper">
+            <!-- Shared top bar: menu button (phones), quick jump, signed-in user -->
+<header class="ri-topbar">
+    <button class="ri-menu-btn" type="button" onclick="document.body.classList.toggle('ri-nav-open')" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+    <button class="ri-jump-btn" type="button" id="jump-open"><i class="fas fa-search"></i><span>Jump to a page</span><kbd>Ctrl K</kbd></button>
     <div class="ri-user">
-        <span class="ri-role">SecurityAdmin</span>
+        <span class="ri-role">Security Admin</span>
         <span class="ri-avatar">V</span>
-        <span>
-            <span class="ri-user-name d-block">Valerie</span>
-            <span class="ri-user-email d-block">vluna@readin.com</span>
+        <span class="ri-user-text">
+            <span class="ri-user-name">Valerie</span>
+            <span class="ri-user-email">vluna@readin.com</span>
         </span>
     </div>
 </header>
-                <div class="container-fluid">
-                    <div class="d-sm-flex justify-content-between align-items-center mb-4">
-                        <h3 class="text-dark mb-0">Employee Directory</h3>
-                        <div><a class="btn btn-outline-primary" href="/readin-demo/workforce-dashboard/">Workforce Dashboard</a><a class="btn btn-primary ms-2" href="/readin-demo/add-employee/">+ Add Employee</a></div>
-                    </div>
-                    <!-- Show messages from add, edit, and delete.
-                         The category picks the color: success = green, warning = yellow, danger = red -->
-                    
-                    <div class="card shadow mb-4">
-                        <div class="card-header py-3">
-                            <p class="text-primary m-0 fw-bold">Search Employees</p>
-                        </div>
-                        <div class="card-body">
-                            <!-- method="get" puts the filters in the URL, e.g. /employee-directory?status=Active -->
-                            <!-- Each "selected" check keeps the user's choice showing after the search -->
-                            <form method="get" action="/readin-demo/employee-directory/">
-                            <div class="row mb-0 align-items-end">
-                                <div class="col-md-4"><label class="form-label" for="keyword"><strong>Name or Email</strong></label><input type="text" id="keyword" name="keyword" placeholder="Name or email" class="form-control" value=""></div>
-                                <div class="col-md-2"><label class="form-label" for="department"><strong>Department</strong></label><select id="department" name="department" class="form-select">
-                                        <option value="">All Departments</option>
-                                        <!-- One option per row in the department table -->
-                                        
-                                        <option value="4" selected>Contracts</option>
-                                        
-                                        <option value="1" >Cybersecurity</option>
-                                        
-                                        <option value="2" >Engineering</option>
-                                        
-                                        <option value="5" >HR</option>
-                                        
-                                        <option value="3" >Program Management</option>
-                                        
-                                    </select></div>
-                                <div class="col-md-2"><label class="form-label" for="clearance"><strong>Clearance</strong></label><select id="clearance" name="clearance" class="form-select">
-                                        <option value="">All Levels</option>
-                                        <option value="0" >None</option>
-                                        <option value="1" >Confidential</option>
-                                        <option value="2" >Secret</option>
-                                        <option value="3" >Top Secret</option>
-                                    </select></div>
-                                <div class="col-md-2"><label class="form-label" for="status"><strong>Status</strong></label><select id="status" name="status" class="form-select">
-                                        <option value="">All Statuses</option>
-                                        <option value="Active" >Active</option>
-                                        <option value="Inactive" >Inactive</option>
-                                    </select></div>
-                                <!-- type="submit" makes the button send the form.
-                                     Clear is a plain link back to the directory with no filters in the URL -->
-                                <div class="col-md-2 d-flex"><button class="btn btn-primary w-100" type="submit">Search</button><a class="btn btn-outline-secondary w-100 ms-2" href="/readin-demo/employee-directory/">Clear</a></div>
-                            </div>
-                            </form>
-                        </div>
-                    </div>
-                    <div class="card shadow">
-                        <div class="card-header py-3">
-                            <p class="text-primary m-0 fw-bold">Employees</p>
-                        </div>
-                        <div class="card-body">
-                            <!-- X = rows found by the search, Y = everyone in the employee table -->
-                            <p class="text-muted mb-0">Showing 2 of 9 employees</p>
-                            <div class="table-responsive mt-2 table" id="dataTable" role="grid" aria-describedby="dataTable_info">
-                                <table class="table table-hover my-0" id="dataTable">
-                                    <thead>
-                                        <tr>
-                                            <th>Name</th>
-                                            <th>Email</th>
-                                            <th>Department</th>
-                                            <th>Job Title</th>
-                                            <th>Clearance</th>
-                                            <th>Status</th>
-                                            <th>Actions</th>
-                                        </tr>
-                                    </thead>
-                                    <!-- Clearance is stored as 0-3; this list turns the number into a name -->
-                                    
-                                    <!-- Badge color for each level, in the same order: None, Confidential, Secret, Top Secret -->
-                                    
-                                    <tbody>
-                                        <!-- One table row per employee from the database -->
-                                        
-                                        <!-- Inactive rows use gray text. Bootstrap tables color each cell,
-                                             so the class goes on every <td>, not on the <tr> -->
-                                        
-                                        <tr>
-                                            <!-- "(You)" marks the logged-in admin's own row -->
-                                            <td class="">Jordan Hayes</td>
-                                            <td class="">jhayes@readin.com</td>
-                                            <td class="">Contracts</td>
-                                            <td class="">Compliance Officer</td>
-                                            <td class=""><span class="clr clr-2">Secret</span></td>
-                                            <!-- Green badge for Active, grey for anything else -->
-                                            <td class=""><span class="badge bg-success">Active</span></td>
-                                            <!-- Each button sends this employee's email to the edit or delete page -->
-                                            <!-- No Delete button on your own row (BR4) -->
-                                            <td class=""><a class="btn btn-secondary btn-sm" href="/readin-demo/edit-employee/jhayes/">Edit</a><a class="btn btn-danger btn-sm ms-1" href="/readin-demo/confirm-delete/jhayes/">Delete</a></td>
-                                        </tr>
-                                        <!-- "else" runs only when the loop had no employees -->
-                                        
-                                        <!-- Inactive rows use gray text. Bootstrap tables color each cell,
-                                             so the class goes on every <td>, not on the <tr> -->
-                                        
-                                        <tr>
-                                            <!-- "(You)" marks the logged-in admin's own row -->
-                                            <td class="">Priya Shah</td>
-                                            <td class="">pshah@readin.com</td>
-                                            <td class="">Contracts</td>
-                                            <td class="">Contracts Analyst</td>
-                                            <td class=""><span class="clr clr-1">Confidential</span></td>
-                                            <!-- Green badge for Active, grey for anything else -->
-                                            <td class=""><span class="badge bg-success">Active</span></td>
-                                            <!-- Each button sends this employee's email to the edit or delete page -->
-                                            <!-- No Delete button on your own row (BR4) -->
-                                            <td class=""><a class="btn btn-secondary btn-sm" href="/readin-demo/edit-employee/pshah/">Edit</a><a class="btn btn-danger btn-sm ms-1" href="/readin-demo/confirm-delete/pshah/">Delete</a></td>
-                                        </tr>
-                                        <!-- "else" runs only when the loop had no employees -->
-                                        
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <footer class="bg-white sticky-footer">
-                <div class="container my-auto">
-                    <div class="text-center my-auto copyright"><span>Copyright © ReadIn 2026</span></div>
-                </div>
-            </footer>
-        </div><a class="border rounded d-inline scroll-to-top" href="#page-top"><i class="fas fa-angle-up"></i></a>
-    </div>
-    <script src="/readin-demo/static/assets/bootstrap/js/bootstrap.min.js"></script>
-    <script src="/readin-demo/static/assets/js/theme.js"></script>
-<script src="/readin-demo/static/js/demo.js"></script>
-</body>
 
+            <!-- Page marking. Starts at CUI (the safe choice), then readin.js sets it
+                 to the highest handling label that is showing on the page. -->
+            <div class="ri-marking" id="page-marking" data-label="CUI">
+                <strong>CUI</strong><span>Highest label on this page</span>
+            </div>
+
+            <main class="ri-main">
+                <!-- Messages from Flask. The category picks the color. -->
+                
+
+                
+<div class="page-head">
+    <h1>Employees</h1>
+    <div><a class="btn btn-light" href="/readin-demo/workforce-dashboard/">Workforce dashboard</a>
+        <a class="btn btn-primary" href="/readin-demo/add-employee/">Add employee</a></div>
+</div>
+
+<!-- method="get" puts the filters in the URL, e.g. /employee-directory?status=Active -->
+<form class="card card-body filters" method="get" action="/readin-demo/employee-directory/">
+    <!-- data-live filters the table while you type. Pressing Search asks the database. -->
+    <div class="wide"><label class="form-label" for="keyword">Name or email</label>
+        <input type="text" id="keyword" name="keyword" placeholder="Start typing to filter" class="form-control" value="" data-live="#employee-rows"></div>
+    <div><label class="form-label" for="department">Department</label>
+        <select id="department" name="department" class="form-select">
+            <option value="">All departments</option>
+            <option value="4" selected>Contracts</option>
+            <option value="1" >Cybersecurity</option>
+            <option value="2" >Engineering</option>
+            <option value="5" >HR</option>
+            <option value="3" >Program Management</option>
+            
+        </select></div>
+    <div><label class="form-label" for="clearance">Clearance</label>
+        <select id="clearance" name="clearance" class="form-select">
+            <option value="">All levels</option>
+            <option value="0" >None</option>
+            <option value="1" >Confidential</option>
+            <option value="2" >Secret</option>
+            <option value="3" >Top Secret</option>
+            
+        </select></div>
+    <div><label class="form-label" for="status">Status</label>
+        <select id="status" name="status" class="form-select">
+            <option value="">Any status</option>
+            <option >Active</option>
+            <option >Inactive</option>
+            
+        </select></div>
+    <div class="filter-buttons"><button class="btn btn-primary" type="submit">Search</button>
+        <a class="btn btn-light" href="/readin-demo/employee-directory/">Clear</a></div>
+</form>
+
+<section class="card">
+    <h2 class="card-header">Showing <span id="result-count">2</span> of 9 employees</h2>
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <!-- data-sort makes a column sortable by clicking its heading -->
+            <thead><tr><th data-sort>Name</th><th data-sort>Department</th><th data-sort>Job title</th><th data-sort>Clearance</th><th data-sort>Status</th><th>Actions</th></tr></thead>
+            <tbody id="employee-rows">
+                
+                <tr data-row class="">
+                    <td data-value="Hayes Jordan"><span class="who"><span class="ri-avatar av-1 " title="Jordan Hayes" aria-hidden="true">JH</span>
+                        <span data-find><strong>Jordan Hayes</strong><small class="d-block">jhayes@readin.com</small></span></span></td>
+                    <td>Contracts</td>
+                    <td>Compliance Officer</td>
+                    <!-- Clearance is stored as 0-3, so sort by the number, not the word -->
+                    <td data-value="2"><span class="clr clr-2">Secret</span></td>
+                    <td><span class="status on">Active</span></td>
+                    <!-- No Delete button on your own row (BR4) -->
+                    <td class="nowrap"><a href="/readin-demo/edit-employee/jhayes/">Edit</a> <a class="danger-link" href="/readin-demo/confirm-delete/jhayes/">Delete</a></td>
+                </tr>
+                
+                <tr data-row class="">
+                    <td data-value="Shah Priya"><span class="who"><span class="ri-avatar av-4 " title="Priya Shah" aria-hidden="true">PS</span>
+                        <span data-find><strong>Priya Shah</strong><small class="d-block">pshah@readin.com</small></span></span></td>
+                    <td>Contracts</td>
+                    <td>Contracts Analyst</td>
+                    <!-- Clearance is stored as 0-3, so sort by the number, not the word -->
+                    <td data-value="1"><span class="clr clr-1">Confidential</span></td>
+                    <td><span class="status on">Active</span></td>
+                    <!-- No Delete button on your own row (BR4) -->
+                    <td class="nowrap"><a href="/readin-demo/edit-employee/pshah/">Edit</a> <a class="danger-link" href="/readin-demo/confirm-delete/pshah/">Delete</a></td>
+                </tr>
+                
+            </tbody>
+        </table>
+    </div>
+    <p class="empty" id="no-rows" hidden>Nobody by that name. Try fewer letters.</p>
+</section>
+
+            </main>
+
+            <footer>&copy; 2026 ReadIn. All data is fictional.</footer>
+        </div>
+    </div>
+
+    <!-- Quick jump box: Ctrl+K opens it. readin.js fills it from the sidebar links. -->
+    <dialog class="ri-jump" id="jump-box" aria-label="Jump to a page">
+        <input type="text" id="jump-input" placeholder="Where do you want to go?" autocomplete="off" aria-label="Type a page name">
+        <div id="jump-list"></div>
+        <p>Up and down arrows to move, Enter to open, Esc to close</p>
+    </dialog>
+
+    <script src="/readin-demo/static/assets/bootstrap/js/bootstrap.min.js"></script>
+    <script src="/readin-demo/static/js/readin.js"></script>
+    <script src="/readin-demo/static/js/demo.js"></script>
+    
+</body>
 </html>

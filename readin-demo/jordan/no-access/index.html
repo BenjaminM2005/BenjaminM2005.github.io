@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>No access - ReadIn</title>
+    <link rel="icon" href="/readin-demo/static/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/readin-demo/static/assets/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/readin-demo/static/assets/fonts/fontawesome-all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="/readin-demo/static/css/readin.css">
+    
+    <link rel="stylesheet" href="/readin-demo/static/css/demo.css">
+</head>
+
+<!-- data-today is the server's date. readin.js uses it to work out days left. -->
+<body data-today="2026-12-22">
+<div class="demo-bar" data-initials="JH"><div class="demo-people"><span class="demo-say">Live demo. View as</span><a href="/readin-demo/" title="Manages employees, groups, and clearances"><span class="clr-dot dot-3"></span>Valerie <small>Security Admin</small></a><a class="on" aria-current="true" href="/readin-demo/jordan/no-access/" title="Reads every message and reviews what has expired"><span class="clr-dot dot-2"></span>Jordan <small>Compliance Officer</small></a><a href="/readin-demo/marcus/" title="Owns the Engineering group"><span class="clr-dot dot-2"></span>Marcus <small>Employee</small></a><a href="/readin-demo/chris/" title="Clearance was lowered, so a group is locked"><span class="clr-dot dot-1"></span>Chris <small>Employee</small></a></div><a href="/#projects">Back to Ben Muya's portfolio</a></div>
+    <div id="wrapper">
+        <!-- Shared navy sidebar -->
+<nav class="ri-sidebar" id="ri-sidebar" aria-label="Main menu">
+    <a class="ri-brand" href="/readin-demo/jordan/"><span class="ri-brand-icon"><i class="fas fa-shield-alt"></i></span>ReadIn</a>
+    <div class="nav flex-column">
+
+
+
+<a class="nav-link " href="/readin-demo/jordan/"><i class="fas fa-home"></i>Home</a>
+
+
+
+
+
+<a class="nav-link " href="/readin-demo/jordan/workforce-dashboard/"><i class="fas fa-chart-pie"></i>Workforce Dashboard</a>
+
+
+
+<a class="nav-link " href="/readin-demo/jordan/group-directory/"><i class="fas fa-layer-group"></i>Groups</a>
+
+
+
+
+
+<a class="nav-link" href="/readin-demo/jordan/messages/"><i class="far fa-comments"></i>Group Chat</a>
+
+
+
+<a class="nav-link " href="/readin-demo/jordan/message-search/"><i class="fas fa-search"></i>Message Search</a>
+
+
+
+<a class="nav-link " href="/readin-demo/jordan/retention-review/"><i class="fas fa-archive"></i>Retention Review</a>
+
+
+
+<a class="nav-link " href="/readin-demo/jordan/messaging-dashboard/"><i class="fas fa-chart-line"></i>Messaging Dashboard</a>
+
+
+<a class="nav-link" href="/readin-demo/login/"><i class="fas fa-sign-out-alt"></i>Logout</a></div>
+    <div class="ri-sidebar-foot">
+        <span class="clr-dot dot-2"></span>
+        You're cleared to Secret
+    </div>
+</nav>
+<div class="ri-backdrop" onclick="document.body.classList.remove('ri-nav-open')"></div>
+
+        <div id="content-wrapper">
+            <!-- Shared top bar: menu button (phones), quick jump, signed-in user -->
+<header class="ri-topbar">
+    <button class="ri-menu-btn" type="button" onclick="document.body.classList.toggle('ri-nav-open')" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+    <button class="ri-jump-btn" type="button" id="jump-open"><i class="fas fa-search"></i><span>Jump to a page</span><kbd>Ctrl K</kbd></button>
+    <div class="ri-user">
+        <span class="ri-role">Compliance Officer</span>
+        <span class="ri-avatar">J</span>
+        <span class="ri-user-text">
+            <span class="ri-user-name">Jordan</span>
+            <span class="ri-user-email">jhayes@readin.com</span>
+        </span>
+    </div>
+</header>
+
+            <!-- Page marking. Starts at CUI (the safe choice), then readin.js sets it
+                 to the highest handling label that is showing on the page. -->
+            <div class="ri-marking" id="page-marking" data-label="CUI">
+                <strong>CUI</strong><span>Highest label on this page</span>
+            </div>
+
+            <main class="ri-main">
+                <!-- Messages from Flask. The category picks the color. -->
+                
+
+                
+<!-- Shown for any 403: the page or group is off limits for this person -->
+<div class="denied">
+    <div class="denied-sheet" aria-hidden="true">
+        <span class="redacted" style="width: 70%"></span><span class="redacted" style="width: 92%"></span>
+        <span class="redacted" style="width: 55%"></span><span class="redacted" style="width: 84%"></span>
+        <span class="redacted" style="width: 38%"></span>
+        <b>No access</b>
+    </div>
+    <h1>You're not read in to this</h1>
+    <p>Your role or clearance doesn't open this page. If you need it for your work, ask a Security Admin.</p>
+    <a class="btn btn-primary" href="/readin-demo/jordan/">Go to Home</a>
+</div>
+
+            </main>
+
+            <footer>&copy; 2026 ReadIn. All data is fictional.</footer>
+        </div>
+    </div>
+
+    <!-- Quick jump box: Ctrl+K opens it. readin.js fills it from the sidebar links. -->
+    <dialog class="ri-jump" id="jump-box" aria-label="Jump to a page">
+        <input type="text" id="jump-input" placeholder="Where do you want to go?" autocomplete="off" aria-label="Type a page name">
+        <div id="jump-list"></div>
+        <p>Up and down arrows to move, Enter to open, Esc to close</p>
+    </dialog>
+
+    <script src="/readin-demo/static/assets/bootstrap/js/bootstrap.min.js"></script>
+    <script src="/readin-demo/static/js/readin.js"></script>
+    <script src="/readin-demo/static/js/demo.js"></script>
+    
+</body>
+</html>

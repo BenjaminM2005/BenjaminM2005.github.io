@@ -1,24 +1,26 @@
 <!DOCTYPE html>
-<html data-bs-theme="light" lang="en">
-
+<html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
-    <title>Confirm Delete - ReadIn</title>
+    <meta name="robots" content="noindex">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deactivate Employee - ReadIn</title>
+    <link rel="icon" href="/readin-demo/static/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/readin-demo/static/assets/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="/readin-demo/static/assets/fonts/fontawesome-all.min.css">
-    <link rel="stylesheet" href="/readin-demo/static/assets/fonts/font-awesome.min.css">
-    <link rel="stylesheet" href="/readin-demo/static/assets/fonts/fontawesome5-overrides.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
     <link rel="stylesheet" href="/readin-demo/static/css/readin.css">
+    
+    <link rel="stylesheet" href="/readin-demo/static/css/demo.css">
 </head>
 
-<body id="page-top"><div style="background:#1f2430;color:#e9e6e1;font:13px Arial,sans-serif;text-align:center;padding:8px 14px;position:relative;z-index:2000">Live demo of ReadIn with sample data. You're signed in as Valerie Luna (Security Admin). Saving is turned off. <a href="/#projects" style="color:#ffb27a;font-weight:600;margin-left:8px">&larr; Back to Ben Muya's portfolio</a></div>
+<!-- data-today is the server's date. readin.js uses it to work out days left. -->
+<body data-today="2026-12-22">
+<div class="demo-bar" data-initials="VL"><div class="demo-people"><span class="demo-say">Live demo. View as</span><a class="on" aria-current="true" href="/readin-demo/confirm-delete/akim/" title="Manages employees, groups, and clearances"><span class="clr-dot dot-3"></span>Valerie <small>Security Admin</small></a><a href="/readin-demo/jordan/no-access/" title="Reads every message and reviews what has expired"><span class="clr-dot dot-2"></span>Jordan <small>Compliance Officer</small></a><a href="/readin-demo/marcus/no-access/" title="Owns the Engineering group"><span class="clr-dot dot-2"></span>Marcus <small>Employee</small></a><a href="/readin-demo/chris/no-access/" title="Clearance was lowered, so a group is locked"><span class="clr-dot dot-1"></span>Chris <small>Employee</small></a></div><a href="/#projects">Back to Ben Muya's portfolio</a></div>
     <div id="wrapper">
         <!-- Shared navy sidebar -->
-<nav class="ri-sidebar" id="ri-sidebar">
+<nav class="ri-sidebar" id="ri-sidebar" aria-label="Main menu">
     <a class="ri-brand" href="/readin-demo/"><span class="ri-brand-icon"><i class="fas fa-shield-alt"></i></span>ReadIn</a>
-    <p class="ri-nav-label">Workspace</p>
     <div class="nav flex-column">
 
 
@@ -55,72 +57,77 @@
 
 
 <a class="nav-link" href="/readin-demo/login/"><i class="fas fa-sign-out-alt"></i>Logout</a></div>
-    <div class="ri-sidebar-foot">Unclassified / CUI only</div>
-</nav>
-        <div class="d-flex flex-column" id="content-wrapper">
-            <div id="content">
-                <!-- Shared top bar: menu button (phones), page context, signed-in user -->
-<header class="ri-topbar">
-    <div class="d-flex align-items-center gap-3">
-        <button class="ri-menu-btn" type="button" onclick="document.body.classList.toggle('ri-nav-open')" aria-label="Open menu"><i class="fas fa-bars"></i></button>
-        <span class="ri-topbar-title"><strong>ReadIn</strong> &middot; Secure messaging workspace</span>
+    <div class="ri-sidebar-foot">
+        <span class="clr-dot dot-3"></span>
+        You're cleared to Top Secret
     </div>
+</nav>
+<div class="ri-backdrop" onclick="document.body.classList.remove('ri-nav-open')"></div>
+
+        <div id="content-wrapper">
+            <!-- Shared top bar: menu button (phones), quick jump, signed-in user -->
+<header class="ri-topbar">
+    <button class="ri-menu-btn" type="button" onclick="document.body.classList.toggle('ri-nav-open')" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+    <button class="ri-jump-btn" type="button" id="jump-open"><i class="fas fa-search"></i><span>Jump to a page</span><kbd>Ctrl K</kbd></button>
     <div class="ri-user">
-        <span class="ri-role">SecurityAdmin</span>
+        <span class="ri-role">Security Admin</span>
         <span class="ri-avatar">V</span>
-        <span>
-            <span class="ri-user-name d-block">Valerie</span>
-            <span class="ri-user-email d-block">vluna@readin.com</span>
+        <span class="ri-user-text">
+            <span class="ri-user-name">Valerie</span>
+            <span class="ri-user-email">vluna@readin.com</span>
         </span>
     </div>
 </header>
-                <div class="container-fluid">
-                    <div class="d-sm-flex justify-content-between align-items-center mb-4">
-                        <h3 class="text-dark mb-0">Delete Employee</h3><a class="btn btn-secondary" href="/readin-demo/employee-directory/">Back to Directory</a>
-                    </div>
-                    <div class="row">
-                        <div class="col-lg-6">
-                            <div class="card shadow mb-4">
-                                <div class="card-header py-3">
-                                    <p class="text-primary m-0 fw-bold">Confirm Delete</p>
-                                </div>
-                                <div class="card-body text-center"><i class="fas fa-user-times text-primary mb-3 fa-4x"></i>
-                                    <!-- The heading says "Deactivate" when the employee has sent messages (BR5) -->
-                                    <h5 class="text-dark mb-3">Deactivate this employee account?</h5>
-                                    <!-- The employee's details, from the database -->
-                                    <p class="text-dark mb-1"><strong>Name: </strong>Alex Kim</p>
-                                    <p class="text-dark mb-1"><strong>Email: </strong>akim@readin.com</p>
-                                    <p class="text-dark mb-1"><strong>Department: </strong>Engineering</p>
-                                    <p class="text-dark mb-1"><strong>Job Title: </strong>Software Engineer</p>
-                                    <p class="text-dark mb-1"><strong>Status: </strong><span class="badge bg-success">Active</span></p>
-                                    <p class="text-muted mb-2"></p>
-                                    <!-- BR5: if the employee has sent messages, the account is deactivated instead -->
-                                    
-                                    <div class="mb-3 alert alert-warning" role="alert">
-                                        <p class="text-dark mb-0">This employee has sent 3 messages, so the account will be deactivated instead of deleted (BR5).</p>
-                                    </div>
-                                    
-                                    <!-- method="post" sends the delete request; the email stays in the URL -->
-                                    <form method="post" action="/readin-demo/confirm-delete/akim/"><input type="hidden" name="csrf_token" value="demo">
-                                        <!-- The button says "Deactivate" when the employee has messages -->
-                                        <div class="mt-0 mb-0"><button class="btn btn-danger" type="submit">Deactivate</button><a class="btn btn-secondary ms-2" href="/readin-demo/employee-directory/">Cancel</a></div>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <footer class="bg-white sticky-footer">
-                <div class="container my-auto">
-                    <div class="text-center my-auto copyright"><span>Copyright © ReadIn 2026</span></div>
-                </div>
-            </footer>
-        </div><a class="border rounded d-inline scroll-to-top" href="#page-top"><i class="fas fa-angle-up"></i></a>
-    </div>
-    <script src="/readin-demo/static/assets/bootstrap/js/bootstrap.min.js"></script>
-    <script src="/readin-demo/static/assets/js/theme.js"></script>
-<script src="/readin-demo/static/js/demo.js"></script>
-</body>
 
+            <!-- Page marking. Starts at CUI (the safe choice), then readin.js sets it
+                 to the highest handling label that is showing on the page. -->
+            <div class="ri-marking" id="page-marking" data-label="CUI">
+                <strong>CUI</strong><span>Highest label on this page</span>
+            </div>
+
+            <main class="ri-main">
+                <!-- Messages from Flask. The category picks the color. -->
+                
+
+                
+<!-- BR5: an employee who has sent messages is deactivated instead of deleted -->
+
+<div class="page-head"><h1>Deactivate Alex Kim?</h1><a class="btn btn-light" href="/readin-demo/employee-directory/">Back to employees</a></div>
+
+<section class="card card-body form-narrow">
+    <div class="who mb-3"><span class="ri-avatar av-2 big" title="Alex Kim" aria-hidden="true">AK</span>
+        <span><strong>Alex Kim</strong> <span class="status on">Active</span>
+        <small class="d-block">Software Engineer, Engineering</small><small class="d-block">akim@readin.com</small></span></div>
+
+    
+    <div class="alert alert-warning" role="alert"><strong>The account will be deactivated, not deleted.</strong>
+        Alex has sent 3 messages, and those have to stay on record. They won't be able to sign in anymore.</div>
+    
+
+    <!-- method="post" sends the request; the email stays in the URL -->
+    <form method="post" action="/readin-demo/confirm-delete/akim/">
+        <input type="hidden" name="csrf_token" value="demo">
+        <button class="btn btn-danger" type="submit">Deactivate account</button>
+        <a class="btn btn-light" href="/readin-demo/employee-directory/">Cancel</a>
+    </form>
+</section>
+
+            </main>
+
+            <footer>&copy; 2026 ReadIn. All data is fictional.</footer>
+        </div>
+    </div>
+
+    <!-- Quick jump box: Ctrl+K opens it. readin.js fills it from the sidebar links. -->
+    <dialog class="ri-jump" id="jump-box" aria-label="Jump to a page">
+        <input type="text" id="jump-input" placeholder="Where do you want to go?" autocomplete="off" aria-label="Type a page name">
+        <div id="jump-list"></div>
+        <p>Up and down arrows to move, Enter to open, Esc to close</p>
+    </dialog>
+
+    <script src="/readin-demo/static/assets/bootstrap/js/bootstrap.min.js"></script>
+    <script src="/readin-demo/static/js/readin.js"></script>
+    <script src="/readin-demo/static/js/demo.js"></script>
+    
+</body>
 </html>

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Group Chat - ReadIn</title>
+    <link rel="icon" href="/readin-demo/static/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/readin-demo/static/assets/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/readin-demo/static/assets/fonts/fontawesome-all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="/readin-demo/static/css/readin.css">
+    
+    <link rel="stylesheet" href="/readin-demo/static/css/demo.css">
+</head>
+
+<!-- data-today is the server's date. readin.js uses it to work out days left. -->
+<body data-today="2026-12-22">
+<div class="demo-bar" data-initials="MR"><div class="demo-people"><span class="demo-say">Live demo. View as</span><a href="/readin-demo/messages/group-1/" title="Manages employees, groups, and clearances"><span class="clr-dot dot-3"></span>Valerie <small>Security Admin</small></a><a href="/readin-demo/jordan/no-access/" title="Reads every message and reviews what has expired"><span class="clr-dot dot-2"></span>Jordan <small>Compliance Officer</small></a><a class="on" aria-current="true" href="/readin-demo/marcus/messages/group-1/" title="Owns the Engineering group"><span class="clr-dot dot-2"></span>Marcus <small>Employee</small></a><a href="/readin-demo/chris/no-access/" title="Clearance was lowered, so a group is locked"><span class="clr-dot dot-1"></span>Chris <small>Employee</small></a></div><a href="/#projects">Back to Ben Muya's portfolio</a></div>
+    <div id="wrapper">
+        <!-- Shared navy sidebar -->
+<nav class="ri-sidebar" id="ri-sidebar" aria-label="Main menu">
+    <a class="ri-brand" href="/readin-demo/marcus/"><span class="ri-brand-icon"><i class="fas fa-shield-alt"></i></span>ReadIn</a>
+    <div class="nav flex-column">
+
+
+
+<a class="nav-link " href="/readin-demo/marcus/"><i class="fas fa-home"></i>Home</a>
+
+
+
+
+
+
+
+<a class="nav-link " href="/readin-demo/marcus/group-directory/"><i class="fas fa-layer-group"></i>Groups</a>
+
+
+
+
+
+<a class="nav-link active-link" href="/readin-demo/marcus/messages/"><i class="far fa-comments"></i>Group Chat</a>
+
+
+
+<a class="nav-link " href="/readin-demo/marcus/message-search/"><i class="fas fa-search"></i>Message Search</a>
+
+
+
+
+
+
+<a class="nav-link" href="/readin-demo/login/"><i class="fas fa-sign-out-alt"></i>Logout</a></div>
+    <div class="ri-sidebar-foot">
+        <span class="clr-dot dot-2"></span>
+        You're cleared to Secret
+    </div>
+</nav>
+<div class="ri-backdrop" onclick="document.body.classList.remove('ri-nav-open')"></div>
+
+        <div id="content-wrapper">
+            <!-- Shared top bar: menu button (phones), quick jump, signed-in user -->
+<header class="ri-topbar">
+    <button class="ri-menu-btn" type="button" onclick="document.body.classList.toggle('ri-nav-open')" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+    <button class="ri-jump-btn" type="button" id="jump-open"><i class="fas fa-search"></i><span>Jump to a page</span><kbd>Ctrl K</kbd></button>
+    <div class="ri-user">
+        <span class="ri-role">Employee</span>
+        <span class="ri-avatar">M</span>
+        <span class="ri-user-text">
+            <span class="ri-user-name">Marcus</span>
+            <span class="ri-user-email">mreed@readin.com</span>
+        </span>
+    </div>
+</header>
+
+            <!-- Page marking. Starts at CUI (the safe choice), then readin.js sets it
+                 to the highest handling label that is showing on the page. -->
+            <div class="ri-marking" id="page-marking" data-label="CUI">
+                <strong>CUI</strong><span>Highest label on this page</span>
+            </div>
+
+            <main class="ri-main">
+                <!-- Messages from Flask. The category picks the color. -->
+                
+
+                
+<h1>Group Chat</h1>
+
+<div class="chat">
+
+    <!-- Group list -->
+    <nav class="card chat-groups" aria-label="Your groups">
+        <h2 class="card-header">Your groups</h2>
+        
+        <a class="chat-group on"
+           href="/readin-demo/marcus/messages/group-1/" data-level="2">
+            <span>Engineering Team</span>
+            <small>7 messages</small>
+        </a>
+        
+        <a class="chat-group "
+           href="/readin-demo/marcus/messages/group-3/" data-level="1">
+            <span>Program Management</span>
+            <small>2 messages</small>
+        </a>
+        
+        <!-- Groups this person is in but isn't cleared for. No name is sent. -->
+        
+        
+    </nav>
+
+    <!-- Messaging area -->
+    <section class="card chat-main">
+        
+        <div class="card-header chat-head">
+            <div>
+                <h2>Engineering Team <span class="clr clr-2">Secret</span></h2>
+                <p>Radar upgrade program engineering work.</p>
+            </div>
+            <!-- Show only one handling label. readin.js hides the other messages. -->
+            <div class="chips" id="label-filter" role="group" aria-label="Show messages by label">
+                <button type="button" class="on" data-show="all">All</button>
+                
+                <button type="button" data-show="Unclassified">Unclassified</button>
+                
+                <button type="button" data-show="CUI">CUI</button>
+                
+                <button type="button" data-show="ITAR">ITAR</button>
+                
+            </div>
+        </div>
+
+        <div class="chat-area" id="chat-area">
+            
+            
+            <article class="msg " data-row data-msg-label="Unclassified">
+                <span class="ri-avatar av-2 " title="Alex Kim" aria-hidden="true">AK</span>
+                <div class="msg-box" data-label-edge="Unclassified">
+                    <header>
+                        <strong>Alex Kim</strong>
+                        <span class="lbl" data-label="Unclassified">Unclassified</span>
+                    </header>
+                    <p class="message-text">Old sprint notes. Archive after review.</p>
+                    <footer>
+                        <span>Oct 10, 2024, 10:00 AM</span>
+                        
+<span class="keep" data-sent="2024-10-10 10:00:00" data-keep="2025-10-10"><span class="keep-bar"><i></i></span><span class="keep-text">Kept until Oct 10, 2025</span></span>
+
+
+                        
+                    </footer>
+
+                    <!-- UC 13 - Edit Message -->
+                    
+                </div>
+            </article>
+            
+            
+            <article class="msg mine" data-row data-msg-label="Unclassified">
+                <span class="ri-avatar av-0 " title="Marcus Reed" aria-hidden="true">MR</span>
+                <div class="msg-box" data-label-edge="Unclassified">
+                    <header>
+                        <strong>You</strong>
+                        <span class="lbl" data-label="Unclassified">Unclassified</span>
+                    </header>
+                    <p class="message-text">Kickoff for the radar upgrade is Monday at 9.</p>
+                    <footer>
+                        <span>Jan 12, 2026, 9:15 AM</span>
+                        
+<span class="keep" data-sent="2026-01-12 09:15:00" data-keep="2027-01-12"><span class="keep-bar"><i></i></span><span class="keep-text">Kept until Jan 12, 2027</span></span>
+
+
+                        
+                        <button type="button" class="link-btn" onclick="toggleEdit(3)">Edit</button>
+                        
+                    </footer>
+
+                    <!-- UC 13 - Edit Message -->
+                    
+                    <form method="POST" id="edit-3" class="d-none mt-2"
+                          action="/readin-demo/marcus/messages/group-1/">
+                        <input type="hidden" name="csrf_token" value="demo">
+                        <input type="hidden" name="action" value="edit">
+                        <input type="hidden" name="messageid" value="3">
+                        <label for="edit-body-3" class="form-label">Edit message</label>
+                        <textarea id="edit-body-3" name="messagebody" class="form-control mb-2"
+                                  rows="3" maxlength="2000" required>Kickoff for the radar upgrade is Monday at 9.</textarea>
+                        <button type="submit" class="btn btn-sm btn-primary">Save</button>
+                        <button type="button" class="btn btn-sm btn-light" onclick="toggleEdit(3)">Cancel</button>
+                    </form>
+                    
+                </div>
+            </article>
+            
+            
+            <article class="msg " data-row data-msg-label="CUI">
+                <span class="ri-avatar av-2 " title="Alex Kim" aria-hidden="true">AK</span>
+                <div class="msg-box" data-label-edge="CUI">
+                    <header>
+                        <strong>Alex Kim</strong>
+                        <span class="lbl" data-label="CUI">CUI</span>
+                    </header>
+                    <p class="message-text">Test plan draft is uploaded to the team share.</p>
+                    <footer>
+                        <span>Feb 3, 2026, 2:02 PM</span>
+                        
+<span class="keep" data-sent="2026-02-03 14:02:00" data-keep="2029-02-03"><span class="keep-bar"><i></i></span><span class="keep-text">Kept until Feb 3, 2029</span></span>
+
+
+                        
+                    </footer>
+
+                    <!-- UC 13 - Edit Message -->
+                    
+                </div>
+            </article>
+            
+            
+            <article class="msg mine" data-row data-msg-label="ITAR">
+                <span class="ri-avatar av-0 " title="Marcus Reed" aria-hidden="true">MR</span>
+                <div class="msg-box" data-label-edge="ITAR">
+                    <header>
+                        <strong>You</strong>
+                        <span class="lbl" data-label="ITAR">ITAR</span>
+                    </header>
+                    <p class="message-text">Export-controlled specs stay in the ITAR folder only.</p>
+                    <footer>
+                        <span>Apr 9, 2026, 11:20 AM</span>
+                        
+<span class="keep" data-sent="2026-04-09 11:20:00" data-keep="2031-04-09"><span class="keep-bar"><i></i></span><span class="keep-text">Kept until Apr 9, 2031</span></span>
+
+
+                        
+                        <button type="button" class="link-btn" onclick="toggleEdit(8)">Edit</button>
+                        
+                    </footer>
+
+                    <!-- UC 13 - Edit Message -->
+                    
+                    <form method="POST" id="edit-8" class="d-none mt-2"
+                          action="/readin-demo/marcus/messages/group-1/">
+                        <input type="hidden" name="csrf_token" value="demo">
+                        <input type="hidden" name="action" value="edit">
+                        <input type="hidden" name="messageid" value="8">
+                        <label for="edit-body-8" class="form-label">Edit message</label>
+                        <textarea id="edit-body-8" name="messagebody" class="form-control mb-2"
+                                  rows="3" maxlength="2000" required>Export-controlled specs stay in the ITAR folder only.</textarea>
+                        <button type="submit" class="btn btn-sm btn-primary">Save</button>
+                        <button type="button" class="btn btn-sm btn-light" onclick="toggleEdit(8)">Cancel</button>
+                    </form>
+                    
+                </div>
+            </article>
+            
+            
+            <article class="msg " data-row data-msg-label="Unclassified">
+                <span class="ri-avatar av-2 " title="Alex Kim" aria-hidden="true">AK</span>
+                <div class="msg-box" data-label-edge="Unclassified">
+                    <header>
+                        <strong>Alex Kim</strong>
+                        <span class="lbl" data-label="Unclassified">Unclassified</span>
+                    </header>
+                    <p class="message-text">Build 2.3 passed all regression tests.</p>
+                    <footer>
+                        <span>May 14, 2026, 3:05 PM (edited)</span>
+                        
+<span class="keep" data-sent="2026-05-14 15:05:00" data-keep="2027-05-14"><span class="keep-bar"><i></i></span><span class="keep-text">Kept until May 14, 2027</span></span>
+
+
+                        
+                    </footer>
+
+                    <!-- UC 13 - Edit Message -->
+                    
+                </div>
+            </article>
+            
+            
+            <article class="msg " data-row data-msg-label="Unclassified">
+                <span class="ri-avatar av-1 " title="Valerie Luna" aria-hidden="true">VL</span>
+                <div class="msg-box" data-label-edge="Unclassified">
+                    <header>
+                        <strong>Valerie Luna</strong>
+                        <span class="lbl" data-label="Unclassified">Unclassified</span>
+                    </header>
+                    <p class="message-text">Hey team, any updates on the project?</p>
+                    <footer>
+                        <span>Oct 15, 2026, 9:00 AM</span>
+                        
+<span class="keep" data-sent="2026-10-15 09:00:00" data-keep="2027-10-15"><span class="keep-bar"><i></i></span><span class="keep-text">Kept until Oct 15, 2027</span></span>
+
+
+                        
+                    </footer>
+
+                    <!-- UC 13 - Edit Message -->
+                    
+                </div>
+            </article>
+            
+            
+            <article class="msg mine" data-row data-msg-label="Unclassified">
+                <span class="ri-avatar av-0 " title="Marcus Reed" aria-hidden="true">MR</span>
+                <div class="msg-box" data-label-edge="Unclassified">
+                    <header>
+                        <strong>You</strong>
+                        <span class="lbl" data-label="Unclassified">Unclassified</span>
+                    </header>
+                    <p class="message-text">Demo is Friday. Lunch order goes in Thursday.</p>
+                    <footer>
+                        <span>Nov 20, 2026, 12:30 PM</span>
+                        
+<span class="keep" data-sent="2026-11-20 12:30:00" data-keep="2027-11-20"><span class="keep-bar"><i></i></span><span class="keep-text">Kept until Nov 20, 2027</span></span>
+
+
+                        
+                        <button type="button" class="link-btn" onclick="toggleEdit(14)">Edit</button>
+                        
+                    </footer>
+
+                    <!-- UC 13 - Edit Message -->
+                    
+                    <form method="POST" id="edit-14" class="d-none mt-2"
+                          action="/readin-demo/marcus/messages/group-1/">
+                        <input type="hidden" name="csrf_token" value="demo">
+                        <input type="hidden" name="action" value="edit">
+                        <input type="hidden" name="messageid" value="14">
+                        <label for="edit-body-14" class="form-label">Edit message</label>
+                        <textarea id="edit-body-14" name="messagebody" class="form-control mb-2"
+                                  rows="3" maxlength="2000" required>Demo is Friday. Lunch order goes in Thursday.</textarea>
+                        <button type="submit" class="btn btn-sm btn-primary">Save</button>
+                        <button type="button" class="btn btn-sm btn-light" onclick="toggleEdit(14)">Cancel</button>
+                    </form>
+                    
+                </div>
+            </article>
+            
+        </div>
+
+        <!-- UC 12 - Send Message. The label changes the color and the keep-until date. -->
+        <form class="composer" id="composer" method="POST" data-label-edge="Unclassified"
+              action="/readin-demo/marcus/messages/group-1/">
+            <input type="hidden" name="csrf_token" value="demo">
+            <input type="hidden" name="action" value="send">
+            <fieldset class="label-pick">
+                <legend>How should this be handled?</legend>
+                
+                <label><input type="radio" name="handlinglabel" value="Unclassified" data-years="1" checked><span data-label="Unclassified">Unclassified</span></label>
+                
+                <label><input type="radio" name="handlinglabel" value="CUI" data-years="3" ><span data-label="CUI">CUI</span></label>
+                
+                <label><input type="radio" name="handlinglabel" value="ITAR" data-years="5" ><span data-label="ITAR">ITAR</span></label>
+                
+            </fieldset>
+            <textarea class="form-control" id="messagebody" name="messagebody" rows="2" maxlength="2000"
+                      placeholder="Write to Engineering Team" aria-label="Message" required></textarea>
+            <div class="composer-foot">
+                <span id="composer-note" aria-live="polite"></span>
+                <span id="composer-count">0 / 2000</span>
+                <button type="submit" class="btn btn-primary">Send</button>
+            </div>
+        </form>
+        
+    </section>
+</div>
+
+            </main>
+
+            <footer>&copy; 2026 ReadIn. All data is fictional.</footer>
+        </div>
+    </div>
+
+    <!-- Quick jump box: Ctrl+K opens it. readin.js fills it from the sidebar links. -->
+    <dialog class="ri-jump" id="jump-box" aria-label="Jump to a page">
+        <input type="text" id="jump-input" placeholder="Where do you want to go?" autocomplete="off" aria-label="Type a page name">
+        <div id="jump-list"></div>
+        <p>Up and down arrows to move, Enter to open, Esc to close</p>
+    </dialog>
+
+    <script src="/readin-demo/static/assets/bootstrap/js/bootstrap.min.js"></script>
+    <script src="/readin-demo/static/js/readin.js"></script>
+    <script src="/readin-demo/static/js/demo.js"></script>
+    
+</body>
+</html>

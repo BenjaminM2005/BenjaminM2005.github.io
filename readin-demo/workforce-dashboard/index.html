@@ -1,24 +1,26 @@
 <!DOCTYPE html>
-<html data-bs-theme="light" lang="en">
-
+<html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <meta name="robots" content="noindex">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Workforce Dashboard - ReadIn</title>
+    <link rel="icon" href="/readin-demo/static/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/readin-demo/static/assets/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="/readin-demo/static/assets/fonts/fontawesome-all.min.css">
-    <link rel="stylesheet" href="/readin-demo/static/assets/fonts/font-awesome.min.css">
-    <link rel="stylesheet" href="/readin-demo/static/assets/fonts/fontawesome5-overrides.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
     <link rel="stylesheet" href="/readin-demo/static/css/readin.css">
+    
+    <link rel="stylesheet" href="/readin-demo/static/css/demo.css">
 </head>
 
-<body id="page-top"><div style="background:#1f2430;color:#e9e6e1;font:13px Arial,sans-serif;text-align:center;padding:8px 14px;position:relative;z-index:2000">Live demo of ReadIn with sample data. You're signed in as Valerie Luna (Security Admin). Saving is turned off. <a href="/#projects" style="color:#ffb27a;font-weight:600;margin-left:8px">&larr; Back to Ben Muya's portfolio</a></div>
+<!-- data-today is the server's date. readin.js uses it to work out days left. -->
+<body data-today="2026-12-22">
+<div class="demo-bar" data-initials="VL"><div class="demo-people"><span class="demo-say">Live demo. View as</span><a class="on" aria-current="true" href="/readin-demo/workforce-dashboard/" title="Manages employees, groups, and clearances"><span class="clr-dot dot-3"></span>Valerie <small>Security Admin</small></a><a href="/readin-demo/jordan/workforce-dashboard/" title="Reads every message and reviews what has expired"><span class="clr-dot dot-2"></span>Jordan <small>Compliance Officer</small></a><a href="/readin-demo/marcus/no-access/" title="Owns the Engineering group"><span class="clr-dot dot-2"></span>Marcus <small>Employee</small></a><a href="/readin-demo/chris/no-access/" title="Clearance was lowered, so a group is locked"><span class="clr-dot dot-1"></span>Chris <small>Employee</small></a></div><a href="/#projects">Back to Ben Muya's portfolio</a></div>
     <div id="wrapper">
         <!-- Shared navy sidebar -->
-<nav class="ri-sidebar" id="ri-sidebar">
+<nav class="ri-sidebar" id="ri-sidebar" aria-label="Main menu">
     <a class="ri-brand" href="/readin-demo/"><span class="ri-brand-icon"><i class="fas fa-shield-alt"></i></span>ReadIn</a>
-    <p class="ri-nav-label">Workspace</p>
     <div class="nav flex-column">
 
 
@@ -55,148 +57,165 @@
 
 
 <a class="nav-link" href="/readin-demo/login/"><i class="fas fa-sign-out-alt"></i>Logout</a></div>
-    <div class="ri-sidebar-foot">Unclassified / CUI only</div>
-</nav>
-        <div class="d-flex flex-column" id="content-wrapper">
-            <div id="content">
-                <!-- Shared top bar: menu button (phones), page context, signed-in user -->
-<header class="ri-topbar">
-    <div class="d-flex align-items-center gap-3">
-        <button class="ri-menu-btn" type="button" onclick="document.body.classList.toggle('ri-nav-open')" aria-label="Open menu"><i class="fas fa-bars"></i></button>
-        <span class="ri-topbar-title"><strong>ReadIn</strong> &middot; Secure messaging workspace</span>
+    <div class="ri-sidebar-foot">
+        <span class="clr-dot dot-3"></span>
+        You're cleared to Top Secret
     </div>
+</nav>
+<div class="ri-backdrop" onclick="document.body.classList.remove('ri-nav-open')"></div>
+
+        <div id="content-wrapper">
+            <!-- Shared top bar: menu button (phones), quick jump, signed-in user -->
+<header class="ri-topbar">
+    <button class="ri-menu-btn" type="button" onclick="document.body.classList.toggle('ri-nav-open')" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+    <button class="ri-jump-btn" type="button" id="jump-open"><i class="fas fa-search"></i><span>Jump to a page</span><kbd>Ctrl K</kbd></button>
     <div class="ri-user">
-        <span class="ri-role">SecurityAdmin</span>
+        <span class="ri-role">Security Admin</span>
         <span class="ri-avatar">V</span>
-        <span>
-            <span class="ri-user-name d-block">Valerie</span>
-            <span class="ri-user-email d-block">vluna@readin.com</span>
+        <span class="ri-user-text">
+            <span class="ri-user-name">Valerie</span>
+            <span class="ri-user-email">vluna@readin.com</span>
         </span>
     </div>
 </header>
-                <div class="container-fluid">
-                    <div class="d-sm-flex justify-content-between align-items-center mb-4">
-                        <h3 class="text-dark mb-0">Workforce Dashboard</h3>
-                    </div>
-                    <!-- Two charts side by side: col-lg-6 is half the width on large screens -->
-                    <div class="row">
-                        <div class="col-lg-6">
-                            <div class="card shadow mb-4">
-                                <div class="card-header py-3">
-                                    <p class="text-primary m-0 fw-bold">Employees by Department</p>
-                                </div>
-                                <div class="card-body text-center">
-                                    <!-- FusionCharts draws the chart inside this empty div -->
-                                    <div id="chart-container"></div>
-                                    <p class="text-muted mt-3 mb-0">Only Active accounts are counted (BR6).</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-6">
-                            <div class="card shadow mb-4">
-                                <div class="card-header py-3">
-                                    <p class="text-primary m-0 fw-bold">Active Employees by Clearance Level</p>
-                                </div>
-                                <div class="card-body text-center">
-                                    <!-- FusionCharts draws the doughnut chart inside this empty div -->
-                                    <div id="clearance-chart-container"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Small cards with the totals -->
-                    <div class="row">
-                        <div class="col-md-4">
-                            <div class="card shadow mb-4">
-                                <div class="card-body text-center">
-                                    <p class="text-muted mb-1">Total Employees</p>
-                                    <h3 class="text-dark mb-0">9</h3>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="card shadow mb-4">
-                                <div class="card-body text-center">
-                                    <p class="text-muted mb-1">Active Employees</p>
-                                    <h3 class="text-success mb-0">8</h3>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="card shadow mb-4">
-                                <div class="card-body text-center">
-                                    <p class="text-muted mb-1">Inactive Employees</p>
-                                    <h3 class="text-secondary mb-0">1</h3>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+
+            <!-- Page marking. Starts at CUI (the safe choice), then readin.js sets it
+                 to the highest handling label that is showing on the page. -->
+            <div class="ri-marking" id="page-marking" data-label="CUI">
+                <strong>CUI</strong><span>Highest label on this page</span>
             </div>
-            <footer class="bg-white sticky-footer">
-                <div class="container my-auto">
-                    <div class="text-center my-auto copyright"><span>Copyright © ReadIn 2026</span></div>
-                </div>
-            </footer>
-        </div><a class="border rounded d-inline scroll-to-top" href="#page-top"><i class="fas fa-angle-up"></i></a>
+
+            <main class="ri-main">
+                <!-- Messages from Flask. The category picks the color. -->
+                
+
+                
+<h1>Workforce Dashboard</h1>
+
+<div class="stats">
+    <div class="card stat"><span>All employees</span><strong data-count>9</strong></div>
+    <div class="card stat"><span>Active</span><strong data-count>8</strong></div>
+    <div class="card stat"><span>Inactive</span><strong data-count>1</strong></div>
+</div>
+
+<!-- Clearance check: move the slider to see who could join a group at that level.
+     Only Security Admins get the names. -->
+
+<section class="card">
+    <h2 class="card-header">Clearance check</h2>
+    <div class="card-body check" id="clearance-check">
+        <label for="check-level">If a group needed this clearance, who could join?</label>
+        <input type="range" id="check-level" min="0" max="3" value="2" step="1">
+        <div class="check-scale"><span>None</span><span>Confidential</span><span>Secret</span><span>Top Secret</span></div>
+        <p id="check-result" aria-live="polite"></p>
+        <div class="check-people">
+            
+            <span class="check-person" data-level="3"><span class="ri-avatar av-3 " title="Sarah Williams" aria-hidden="true">SW</span>
+                <span class="check-name">Sarah Williams<small>Cybersecurity Analyst</small></span></span>
+            
+            <span class="check-person" data-level="3"><span class="ri-avatar av-1 " title="Valerie Luna" aria-hidden="true">VL</span>
+                <span class="check-name">Valerie Luna<small>Security Administrator</small></span></span>
+            
+            <span class="check-person" data-level="2"><span class="ri-avatar av-2 " title="Alex Kim" aria-hidden="true">AK</span>
+                <span class="check-name">Alex Kim<small>Software Engineer</small></span></span>
+            
+            <span class="check-person" data-level="2"><span class="ri-avatar av-1 " title="Jordan Hayes" aria-hidden="true">JH</span>
+                <span class="check-name">Jordan Hayes<small>Compliance Officer</small></span></span>
+            
+            <span class="check-person" data-level="2"><span class="ri-avatar av-0 " title="Marcus Reed" aria-hidden="true">MR</span>
+                <span class="check-name">Marcus Reed<small>Systems Engineer</small></span></span>
+            
+            <span class="check-person" data-level="1"><span class="ri-avatar av-1 " title="Chris Nguyen" aria-hidden="true">CN</span>
+                <span class="check-name">Chris Nguyen<small>Network Engineer</small></span></span>
+            
+            <span class="check-person" data-level="1"><span class="ri-avatar av-4 " title="Priya Shah" aria-hidden="true">PS</span>
+                <span class="check-name">Priya Shah<small>Contracts Analyst</small></span></span>
+            
+            <span class="check-person" data-level="0"><span class="ri-avatar av-2 " title="Taylor Brooks" aria-hidden="true">TB</span>
+                <span class="check-name">Taylor Brooks<small>HR Specialist</small></span></span>
+            
+        </div>
     </div>
+</section>
+
+
+<div class="two-col">
+    <section class="card">
+        <h2 class="card-header">Active employees by department</h2>
+        <div class="card-body">
+            <!-- FusionCharts draws the chart inside this div -->
+            <div id="chart-container" class="chart">Loading chart...</div>
+            <p class="help mb-0">Click a bar to open that department in the directory.</p>
+        </div>
+    </section>
+    <section class="card">
+        <h2 class="card-header">Active employees by clearance</h2>
+        <div class="card-body"><div id="clearance-chart-container" class="chart">Loading chart...</div></div>
+    </section>
+</div>
+
+            </main>
+
+            <footer>&copy; 2026 ReadIn. All data is fictional.</footer>
+        </div>
+    </div>
+
+    <!-- Quick jump box: Ctrl+K opens it. readin.js fills it from the sidebar links. -->
+    <dialog class="ri-jump" id="jump-box" aria-label="Jump to a page">
+        <input type="text" id="jump-input" placeholder="Where do you want to go?" autocomplete="off" aria-label="Type a page name">
+        <div id="jump-list"></div>
+        <p>Up and down arrows to move, Enter to open, Esc to close</p>
+    </dialog>
+
     <script src="/readin-demo/static/assets/bootstrap/js/bootstrap.min.js"></script>
-    <script src="/readin-demo/static/assets/js/theme.js"></script>
+    <script src="/readin-demo/static/js/readin.js"></script>
+    <script src="/readin-demo/static/js/demo.js"></script>
+    
+<!-- Load FusionCharts and its "fusion" theme from the FusionCharts CDN -->
+<script src="https://cdn.fusioncharts.com/fusioncharts/latest/fusioncharts.js"></script>
+<script src="https://cdn.fusioncharts.com/fusioncharts/latest/themes/fusioncharts.theme.fusion.js"></script>
+<script>
+    // Data from Flask. tojson turns the Python list into JavaScript,
+    // e.g. [{"label": "HR", "value": 3}, {"label": "Engineering", "value": 5}]
+    const chartData = [{"label": "Contracts", "link": "/readin-demo/employee-directory/department-4/", "value": 2}, {"label": "Cybersecurity", "link": "/readin-demo/employee-directory/department-1/", "value": 2}, {"label": "Engineering", "link": "/readin-demo/employee-directory/department-2/", "value": 3}, {"label": "HR", "link": "/readin-demo/employee-directory/department-5/", "value": 1}, {"label": "Program Management", "link": "/readin-demo/employee-directory/department-3/", "value": 0}];
+    const clearanceData = [{"color": "#6b7486", "label": "None", "value": 1}, {"color": "#0033a0", "label": "Confidential", "value": 2}, {"color": "#c8102e", "label": "Secret", "value": 3}, {"color": "#f08300", "label": "Top Secret", "value": 2}];
 
-    <!-- Load FusionCharts and its "fusion" theme from the FusionCharts CDN -->
-    <script src="https://cdn.fusioncharts.com/fusioncharts/latest/fusioncharts.js"></script>
-    <script src="https://cdn.fusioncharts.com/fusioncharts/latest/themes/fusioncharts.theme.fusion.js"></script>
-    <script>
-        // Data from Flask. tojson turns the Python list into JavaScript,
-        // e.g. [{"label": "HR", "value": 3}, {"label": "Engineering", "value": 5}]
-        const chartData = [{"label": "Contracts", "link": "/employee-directory.html?department=4", "value": 2}, {"label": "Cybersecurity", "link": "/employee-directory.html?department=1", "value": 2}, {"label": "Engineering", "link": "/employee-directory.html?department=2", "value": 3}, {"label": "HR", "link": "/employee-directory.html?department=5", "value": 1}, {"label": "Program Management", "link": "/employee-directory.html?department=3", "value": 0}];
-        // Same idea for the clearance chart, e.g. [{"label": "Secret", "value": 4}, ...]
-        const clearanceData = [{"color": "#858796", "label": "None", "value": 1}, {"color": "#4E73DF", "label": "Confidential", "value": 2}, {"color": "#F6C23E", "label": "Secret", "value": 3}, {"color": "#E74A3B", "label": "Top Secret", "value": 2}];
+    // Phones are too narrow for side-by-side labels, so tilt them there
+    const onPhone = window.innerWidth < 600;
 
-        // Draw the chart once FusionCharts has loaded
-        FusionCharts.ready(function () {
-            new FusionCharts({
-                type: 'column2d',              // a simple column chart
-                renderAt: 'chart-container',   // the id of the div above
-                width: '100%',
-                height: '400',
-                dataFormat: 'json',
-                dataSource: {
-                    chart: {
-                        caption: 'Employees by Department',
-                        xAxisName: 'Department',
-                        yAxisName: 'Employees',
-                        paletteColors: '#E74A3B',   // every bar in ReadIn red
-                        theme: 'fusion'
-                    },
-                    data: chartData
-                }
-            }).render();
+    // Draw the charts once FusionCharts has loaded
+    FusionCharts.ready(function () {
+        new FusionCharts({
+            type: 'column2d',              // a simple column chart
+            renderAt: 'chart-container',   // the id of the div above
+            width: '100%', height: '360', dataFormat: 'json',
+            dataSource: {
+                chart: { xAxisName: 'Department', yAxisName: 'Employees', paletteColors: '#1f4e9c', showValues: '1', labelFontSize: '12', labelDisplay: onPhone ? 'rotate' : 'wrap', slantLabels: '1', theme: 'fusion' },
+                data: chartData
+            }
+        }).render();
 
-            // Second chart: a doughnut of Active employees by clearance level
-            new FusionCharts({
-                type: 'doughnut2d',
-                renderAt: 'clearance-chart-container',
-                width: '100%',
-                height: '400',
-                dataFormat: 'json',
-                dataSource: {
-                    chart: {
-                        caption: 'Active Employees by Clearance Level',
-                        showPercentValues: '0',     // show the count, not the percent
-                        showValues: '1',
-                        labelSepChar: ': ',         // label looks like "Secret: 3"
-                        defaultCenterLabel: '8 Active',   // total in the middle
-                        showLegend: '0',            // no legend under the chart
-                        plotToolText: '$label: $value employees',    // text when you hover a slice
-                        theme: 'fusion'
-                    },
-                    data: clearanceData
-                }
-            }).render();
-        });
-    </script>
-<script src="/readin-demo/static/js/demo.js"></script>
+        // Second chart: a doughnut of Active employees by clearance level
+        new FusionCharts({
+            type: 'doughnut2d',
+            renderAt: 'clearance-chart-container',
+            width: '100%', height: '360', dataFormat: 'json',
+            dataSource: {
+                chart: {
+                    showPercentValues: '0',     // show the count, not the percent
+                    showValues: '1',
+                    labelSepChar: ': ',         // label looks like "Secret: 3"
+                    defaultCenterLabel: '8 active',   // total in the middle
+                    showLegend: '0',
+                    pieRadius: onPhone ? '62' : '115', doughnutRadius: onPhone ? '36' : '58', labelFontSize: onPhone ? '11' : '14',
+                    plotToolText: '$label: $value employees',    // text when you hover a slice
+                    theme: 'fusion'
+                },
+                data: clearanceData
+            }
+        }).render();
+    });
+</script>
+
 </body>
-
 </html>
