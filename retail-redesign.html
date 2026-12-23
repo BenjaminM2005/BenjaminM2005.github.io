@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retail System Redesign | Ben Muya</title>
+  <meta name="description" content="How I redesigned a comic book store's sales system with an editable cart and a returns process.">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    try {
+      var saved = localStorage.getItem("theme");
+      if (saved) { document.documentElement.setAttribute("data-theme", saved); }
+    } catch (e) {}
+  </script>
+  <style>
+    :root { --bg:#fbfaf8; --tint:#f3f0eb; --card:#fff; --text:#22252d; --muted:#626775; --border:#e7e3dd; --heading:#13213a; --accent:#861f41; --new:#fdeee2; --head:"Space Grotesk",Arial,sans-serif; }
+    [data-theme="dark"] { --bg:#0e1320; --tint:#131a2b; --card:#171f33; --text:#dfe3ec; --muted:#a2aabc; --border:#2b3654; --heading:#f3f5fa; --accent:#f0a06a; --new:#3a2a24; color-scheme:dark; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,Arial,sans-serif; color:var(--text); background:var(--bg); line-height:1.65; }
+    h1,h2,h3 { font-family:var(--head); color:var(--heading); line-height:1.2; text-wrap:balance; }
+    .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+    header { background:#0f1a2e; color:#d5dae6; padding:28px 0 52px; }
+    header a { color:#fff; font-weight:600; }
+    header h1 { color:#fff; font-size:clamp(32px,6vw,52px); margin:40px 0 12px; }
+    header p { max-width:620px; font-size:18px; margin:0; }
+    section { padding:44px 0 0; }
+    section p { max-width:680px; }
+    h2 { font-size:28px; margin:0 0 10px; }
+    button { font:inherit; font-weight:600; min-height:44px; padding:9px 18px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); cursor:pointer; }
+    button:hover:not(:disabled) { border-color:var(--accent); }
+    button:disabled { opacity:.45; cursor:not-allowed; }
+    button:focus-visible, a:focus-visible { outline:3px solid #e5751f; outline-offset:2px; }
+    button.on, button.main { background:#861f41; border-color:#861f41; color:#fff; }
+    .row { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0; }
+    .flow { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:12px; }
+    .flow li { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+    .flow li.new { background:var(--new); border-color:#e5751f; }
+    .flow b { display:block; color:var(--heading); }
+    .flow span { font-size:14px; color:var(--muted); }
+    .shop { display:grid; grid-template-columns:3fr 2fr; gap:24px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; margin-top:20px; }
+    .shop > div { min-width:0; }
+    .facts { display:flex; flex-wrap:wrap; gap:8px 28px; margin:0 0 14px; }
+    .facts strong { font-family:var(--head); font-size:24px; color:var(--heading); display:block; line-height:1.2; }
+    .facts div { font-size:14px; color:var(--muted); }
+    #message { min-height:80px; margin:0; font-size:17px; }
+    #log { margin:0; padding-left:20px; font-size:15px; }
+    .two { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+    .end { background:var(--tint); margin-top:52px; padding:36px 0; }
+    .end a { color:var(--accent); font-weight:600; }
+    @media (max-width:720px) { .shop,.two { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a href="index.html#projects">Back to my projects</a>
+      <h1>Retail System Redesign</h1>
+      <p>A comic book store could sell a comic just fine. It just had no answer for "wait, I didn't want two" or "can I return this?" So I designed both.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h2>What changed</h2>
+      <p>This was a systems analysis class project. I mapped how the store worked first, then designed a better version on top of it. Switch between the two to compare.</p>
+      <div class="row">
+        <button type="button" id="see-before">Before</button>
+        <button type="button" id="see-after">After</button>
+      </div>
+      <ol class="flow" id="flow"></ol>
+    </section>
+
+    <section>
+      <h2>Try it as a customer</h2>
+      <p>This follows whichever version you picked above. Buy a comic, change your mind, then try to bring it back.</p>
+      <div class="shop">
+        <div>
+          <h3 style="margin-top:0">Star Runner #4</h3>
+          <div class="facts">
+            <div><strong id="stock"></strong>in stock</div>
+            <div><strong id="cart"></strong>in cart</div>
+            <div><strong id="state"></strong>order status</div>
+          </div>
+          <p id="message" aria-live="polite"></p>
+          <div class="row" id="actions"></div>
+        </div>
+        <div>
+          <h3 style="margin-top:0">What the system did</h3>
+          <ol id="log"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Two choices that kept it simple</h2>
+      <div class="two">
+        <div>
+          <h3>No separate Inventory class</h3>
+          <p>Each comic already knows its own stock quantity, so a second place to track it would just be one more thing to keep in sync. Comic, Cart, and Order cover everything.</p>
+        </div>
+        <div>
+          <h3>No separate Refund class</h3>
+          <p>A return is really just another stage in an order's life. Adding a Return Requested state kept it all in one place. If the store later needed partial refunds, I'd rethink that.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="end">
+    <div class="wrap">
+      <h2>See the full design</h2>
+      <p>The document has the use cases, activity, sequence, and class diagrams, state machines, and contracts. I modeled it in Visual Paradigm.</p>
+      <p><a href="downloads/ComicStore-TO-BE-Design.pdf" target="_blank">Open the design document (PDF)</a></p>
+    </div>
+  </div>
+
+  <script>
+    var before = [
+      ["Pick a comic", "Out of stock? Get a similar one"],
+      ["Add to cart", "The system checks stock first"],
+      ["Check out", "Customer info and order ID"],
+      ["Get the comic", "An employee brings it out"]
+    ];
+    var after = [
+      before[0], before[1],
+      ["Review the cart", "Change quantities or remove items", true],
+      before[2], before[3],
+      ["Ask for a return", "Find the order, inspect the comic", true],
+      ["Approve or deny", "Approved comics go back in stock", true]
+    ];
+    var redesigned, stock, cart, bought, log;
+
+    function $(id) { return document.getElementById(id); }
+
+    function start(isAfter) {
+      redesigned = isAfter;
+      $("see-before").className = isAfter ? "" : "on";
+      $("see-after").className = isAfter ? "on" : "";
+      $("see-before").setAttribute("aria-pressed", !isAfter);
+      $("see-after").setAttribute("aria-pressed", isAfter);
+      $("flow").innerHTML = (isAfter ? after : before).map(function (s) {
+        return "<li" + (s[2] ? ' class="new"' : "") + "><b>" + s[0] + (s[2] ? " (new)" : "") + "</b><span>" + s[1] + "</span></li>";
+      }).join("");
+      restart();
+    }
+
+    function restart() {
+      stock = 5; cart = 0; bought = 0; log = [];
+      show("None", "You're looking at the last few copies.", [["Add 2 to cart", add]]);
+    }
+
+    function show(state, message, buttons, note) {
+      if (note) { log.push(note); }
+      $("stock").textContent = stock;
+      $("cart").textContent = cart;
+      $("state").textContent = state;
+      $("message").textContent = message;
+      $("log").innerHTML = log.length ? log.map(function (x) { return "<li>" + x + "</li>"; }).join("") : "Nothing yet.";
+      $("actions").innerHTML = "";
+      buttons.forEach(function (b, i) {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.textContent = b[0];
+        if (i === 0) { button.className = "main"; }
+        if (b[1]) { button.onclick = b[1]; } else { button.disabled = true; }
+        $("actions").appendChild(button);
+      });
+    }
+
+    function add() {
+      cart = 2;
+      if (redesigned) { review("Checked stock, added 2 to the cart"); }
+      else { show("None", "You only wanted one, but there's no way to change it. You can check out or walk away.", [["Check out", checkout], ["Remove one", null], ["Walk away", restart]], "Checked stock, added 2 to the cart"); }
+    }
+
+    function review(note) {
+      if (cart === 0) { show("None", "Your cart is empty, so no order was made.", [["Start over", restart]], note); return; }
+      show("None", "Here's your cart. Nothing is ordered until you confirm.", [["Confirm order", checkout], ["Remove one", removeOne]], note);
+    }
+
+    function removeOne() { cart = cart - 1; review("Updated the cart to " + cart); }
+
+    function checkout() {
+      bought = cart; stock = stock - bought; cart = 0;
+      var buttons = redesigned ? [["Ask for a return", askReturn], ["Start over", restart]] : [["Start over", restart], ["Ask for a return", null]];
+      var text = redesigned ? "You've got your order. Changed your mind? You can bring it back." : "You've got your order. If something's wrong with it, the system has no next step.";
+      show("Completed", text, buttons, "Created the order, stock is now " + stock);
+    }
+
+    function askReturn() {
+      show("Return Requested", "The employee found your order and is checking the condition.", [["Good condition", approve], ["Bad condition", deny]], "Found the order, marked Return Requested");
+    }
+
+    function approve() { stock = stock + bought; show("Refunded", "Refund approved. The store can sell it again.", [["Start over", restart]], "Issued the refund, stock is back to " + stock); }
+    function deny() { show("Return Denied", "Refund denied because of the condition. Stock doesn't change.", [["Start over", restart]], "Denied the refund"); }
+
+    $("see-before").onclick = function () { start(false); };
+    $("see-after").onclick = function () { start(true); };
+    start(true);
+  </script>
+</body>
+</html>
