@@ -6,69 +6,90 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
     <title>Employee Directory - ReadIn</title>
     <link rel="stylesheet" href="/readin-demo/static/assets/bootstrap/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i&amp;display=swap">
     <link rel="stylesheet" href="/readin-demo/static/assets/fonts/fontawesome-all.min.css">
     <link rel="stylesheet" href="/readin-demo/static/assets/fonts/font-awesome.min.css">
     <link rel="stylesheet" href="/readin-demo/static/assets/fonts/fontawesome5-overrides.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="/readin-demo/static/css/readin.css">
 </head>
 
 <body id="page-top"><div style="background:#1f2430;color:#e9e6e1;font:13px Arial,sans-serif;text-align:center;padding:8px 14px;position:relative;z-index:2000">Live demo of ReadIn with sample data. You're signed in as Valerie Luna (Security Admin). Saving is turned off. <a href="/#projects" style="color:#ffb27a;font-weight:600;margin-left:8px">&larr; Back to Ben Muya's portfolio</a></div>
     <div id="wrapper">
-        <nav class="navbar align-items-start p-0 sidebar sidebar-dark bg-danger navbar-dark" style="min-width:220px;min-height:100vh;align-self:stretch;"><div class="container-fluid d-flex flex-column align-items-stretch p-0"><a class="navbar-brand text-white px-3 py-3" href="/readin-demo/">🔒 ReadIn</a><div class="nav flex-column">
+        <!-- Shared navy sidebar -->
+<nav class="ri-sidebar" id="ri-sidebar">
+    <a class="ri-brand" href="/readin-demo/"><span class="ri-brand-icon"><i class="fas fa-shield-alt"></i></span>ReadIn</a>
+    <p class="ri-nav-label">Workspace</p>
+    <div class="nav flex-column">
 
 
 
-<a class="nav-link text-white px-3 py-2 " href="/readin-demo/">Home</a>
+<a class="nav-link " href="/readin-demo/"><i class="fas fa-home"></i>Home</a>
 
 
 
-<a class="nav-link text-white px-3 py-2 active-link fw-bold" href="/readin-demo/employee-directory/">Employees</a>
+<a class="nav-link active-link" href="/readin-demo/employee-directory/"><i class="fas fa-users"></i>Employees</a>
 
 
 
-<a class="nav-link text-white px-3 py-2 " href="/readin-demo/workforce-dashboard/">Workforce Dashboard</a>
+<a class="nav-link " href="/readin-demo/workforce-dashboard/"><i class="fas fa-chart-pie"></i>Workforce Dashboard</a>
 
 
 
-<a class="nav-link text-white px-3 py-2 " href="/readin-demo/group-directory/">Groups</a>
+<a class="nav-link " href="/readin-demo/group-directory/"><i class="fas fa-layer-group"></i>Groups</a>
 
 
 
-<a class="nav-link text-white px-3 py-2 " href="/readin-demo/group-dashboard/">Group Dashboard</a>
+<a class="nav-link " href="/readin-demo/group-dashboard/"><i class="fas fa-chart-bar"></i>Group Dashboard</a>
 
 
 
-<a class="nav-link text-white px-3 py-2 " href="/readin-demo/messages/">Group Chat</a>
+<a class="nav-link " href="/readin-demo/messages/"><i class="far fa-comments"></i>Group Chat</a>
 
 
 
-<a class="nav-link text-white px-3 py-2 " href="/readin-demo/message-search/">Message Search</a>
+<a class="nav-link " href="/readin-demo/message-search/"><i class="fas fa-search"></i>Message Search</a>
 
 
 
 
 
 
-<a class="nav-link text-white px-3 py-2" href="/readin-demo/login/">Logout</a></div></div></nav>
+<a class="nav-link" href="/readin-demo/login/"><i class="fas fa-sign-out-alt"></i>Logout</a></div>
+    <div class="ri-sidebar-foot">Unclassified / CUI only</div>
+</nav>
         <div class="d-flex flex-column" id="content-wrapper">
             <div id="content">
-                <header class="bg-white shadow-sm text-end p-3 mb-4">Valerie · vluna@readin.com · SecurityAdmin | ReadIn</header>
+                <!-- Shared top bar: menu button (phones), page context, signed-in user -->
+<header class="ri-topbar">
+    <div class="d-flex align-items-center gap-3">
+        <button class="ri-menu-btn" type="button" onclick="document.body.classList.toggle('ri-nav-open')" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+        <span class="ri-topbar-title"><strong>ReadIn</strong> &middot; Secure messaging workspace</span>
+    </div>
+    <div class="ri-user">
+        <span class="ri-role">SecurityAdmin</span>
+        <span class="ri-avatar">V</span>
+        <span>
+            <span class="ri-user-name d-block">Valerie</span>
+            <span class="ri-user-email d-block">vluna@readin.com</span>
+        </span>
+    </div>
+</header>
                 <div class="container-fluid">
                     <div class="d-sm-flex justify-content-between align-items-center mb-4">
                         <h3 class="text-dark mb-0">Employee Directory</h3>
-                        <div><a class="btn btn-outline-danger" href="/readin-demo/workforce-dashboard/">Workforce Dashboard</a><a class="btn btn-danger ms-2" href="/readin-demo/add-employee/">+ Add Employee</a></div>
+                        <div><a class="btn btn-outline-primary" href="/readin-demo/workforce-dashboard/">Workforce Dashboard</a><a class="btn btn-primary ms-2" href="/readin-demo/add-employee/">+ Add Employee</a></div>
                     </div>
                     <!-- Show messages from add, edit, and delete.
                          The category picks the color: success = green, warning = yellow, danger = red -->
                     
                     <div class="card shadow mb-4">
                         <div class="card-header py-3">
-                            <p class="text-danger m-0 fw-bold">Search Employees</p>
+                            <p class="text-primary m-0 fw-bold">Search Employees</p>
                         </div>
                         <div class="card-body">
                             <!-- method="get" puts the filters in the URL, e.g. /employee-directory?status=Active -->
                             <!-- Each "selected" check keeps the user's choice showing after the search -->
-                            <form method="get" action="#">
+                            <form method="get" action="/readin-demo/employee-directory/">
                             <div class="row mb-0 align-items-end">
                                 <div class="col-md-4"><label class="form-label" for="keyword"><strong>Name or Email</strong></label><input type="text" id="keyword" name="keyword" placeholder="Name or email" class="form-control" value=""></div>
                                 <div class="col-md-2"><label class="form-label" for="department"><strong>Department</strong></label><select id="department" name="department" class="form-select">
@@ -100,14 +121,14 @@
                                     </select></div>
                                 <!-- type="submit" makes the button send the form.
                                      Clear is a plain link back to the directory with no filters in the URL -->
-                                <div class="col-md-2 d-flex"><button class="btn btn-danger w-100" type="submit">Search</button><a class="btn btn-outline-secondary w-100 ms-2" href="/readin-demo/employee-directory/">Clear</a></div>
+                                <div class="col-md-2 d-flex"><button class="btn btn-primary w-100" type="submit">Search</button><a class="btn btn-outline-secondary w-100 ms-2" href="/readin-demo/employee-directory/">Clear</a></div>
                             </div>
                             </form>
                         </div>
                     </div>
                     <div class="card shadow">
                         <div class="card-header py-3">
-                            <p class="text-danger m-0 fw-bold">Employees</p>
+                            <p class="text-primary m-0 fw-bold">Employees</p>
                         </div>
                         <div class="card-body">
                             <!-- X = rows found by the search, Y = everyone in the employee table -->
@@ -141,7 +162,7 @@
                                             <td class="">tbrooks@readin.com</td>
                                             <td class="">HR</td>
                                             <td class="">HR Specialist</td>
-                                            <td class=""><span class="badge bg-secondary">None</span></td>
+                                            <td class=""><span class="clr clr-0">None</span></td>
                                             <!-- Green badge for Active, grey for anything else -->
                                             <td class=""><span class="badge bg-success">Active</span></td>
                                             <!-- Each button sends this employee's email to the edit or delete page -->
@@ -159,7 +180,7 @@
                                             <td class="">jhayes@readin.com</td>
                                             <td class="">Contracts</td>
                                             <td class="">Compliance Officer</td>
-                                            <td class=""><span class="badge bg-warning text-dark">Secret</span></td>
+                                            <td class=""><span class="clr clr-2">Secret</span></td>
                                             <!-- Green badge for Active, grey for anything else -->
                                             <td class=""><span class="badge bg-success">Active</span></td>
                                             <!-- Each button sends this employee's email to the edit or delete page -->
@@ -177,7 +198,7 @@
                                             <td class="">akim@readin.com</td>
                                             <td class="">Engineering</td>
                                             <td class="">Software Engineer</td>
-                                            <td class=""><span class="badge bg-warning text-dark">Secret</span></td>
+                                            <td class=""><span class="clr clr-2">Secret</span></td>
                                             <!-- Green badge for Active, grey for anything else -->
                                             <td class=""><span class="badge bg-success">Active</span></td>
                                             <!-- Each button sends this employee's email to the edit or delete page -->
@@ -195,7 +216,7 @@
                                             <td class="">vluna@readin.com</td>
                                             <td class="">Cybersecurity</td>
                                             <td class="">Security Administrator</td>
-                                            <td class=""><span class="badge bg-danger">Top Secret</span></td>
+                                            <td class=""><span class="clr clr-3">Top Secret</span></td>
                                             <!-- Green badge for Active, grey for anything else -->
                                             <td class=""><span class="badge bg-success">Active</span></td>
                                             <!-- Each button sends this employee's email to the edit or delete page -->
@@ -213,7 +234,7 @@
                                             <td class="">cnguyen@readin.com</td>
                                             <td class="">Engineering</td>
                                             <td class="">Network Engineer</td>
-                                            <td class=""><span class="badge bg-primary">Confidential</span></td>
+                                            <td class=""><span class="clr clr-1">Confidential</span></td>
                                             <!-- Green badge for Active, grey for anything else -->
                                             <td class=""><span class="badge bg-success">Active</span></td>
                                             <!-- Each button sends this employee's email to the edit or delete page -->
@@ -231,7 +252,7 @@
                                             <td class="text-muted">dortiz@readin.com</td>
                                             <td class="text-muted">Program Management</td>
                                             <td class="text-muted">Program Manager</td>
-                                            <td class="text-muted"><span class="badge bg-warning text-dark">Secret</span></td>
+                                            <td class="text-muted"><span class="clr clr-2">Secret</span></td>
                                             <!-- Green badge for Active, grey for anything else -->
                                             <td class="text-muted"><span class="badge bg-secondary">Inactive</span></td>
                                             <!-- Each button sends this employee's email to the edit or delete page -->
@@ -249,7 +270,7 @@
                                             <td class="">mreed@readin.com</td>
                                             <td class="">Engineering</td>
                                             <td class="">Systems Engineer</td>
-                                            <td class=""><span class="badge bg-warning text-dark">Secret</span></td>
+                                            <td class=""><span class="clr clr-2">Secret</span></td>
                                             <!-- Green badge for Active, grey for anything else -->
                                             <td class=""><span class="badge bg-success">Active</span></td>
                                             <!-- Each button sends this employee's email to the edit or delete page -->
@@ -267,7 +288,7 @@
                                             <td class="">pshah@readin.com</td>
                                             <td class="">Contracts</td>
                                             <td class="">Contracts Analyst</td>
-                                            <td class=""><span class="badge bg-primary">Confidential</span></td>
+                                            <td class=""><span class="clr clr-1">Confidential</span></td>
                                             <!-- Green badge for Active, grey for anything else -->
                                             <td class=""><span class="badge bg-success">Active</span></td>
                                             <!-- Each button sends this employee's email to the edit or delete page -->
@@ -285,7 +306,7 @@
                                             <td class="">swilliams@readin.com</td>
                                             <td class="">Cybersecurity</td>
                                             <td class="">Cybersecurity Analyst</td>
-                                            <td class=""><span class="badge bg-danger">Top Secret</span></td>
+                                            <td class=""><span class="clr clr-3">Top Secret</span></td>
                                             <!-- Green badge for Active, grey for anything else -->
                                             <td class=""><span class="badge bg-success">Active</span></td>
                                             <!-- Each button sends this employee's email to the edit or delete page -->

@@ -8,76 +8,10 @@
 ReadIn - Message Search
 </title>
 
-    <!-- Bootstrap CSS from the original Flask template -->
-    <link href="/readin-demo/static/css/styles.css" rel="stylesheet">
-
-    <style>
-        body {
-            background: #f4f5f8;
-            font-family: Arial, sans-serif;
-        }
-
-        .sidebar {
-            background-color: #e74a3b;
-            min-height: 100vh;
-            color: white;
-        }
-
-        .sidebar .nav-link {
-            color: white;
-            padding: 12px;
-        }
-
-        .sidebar .nav-link:hover,
-        .sidebar .active-link {
-            background-color: #c0392b;
-        }
-
-        .topbar {
-            background-color: white;
-            padding: 15px;
-        }
-
-        .chat-area {
-            min-height: 300px;
-            max-height: 500px;
-            overflow-y: auto;
-            background-color: white;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            padding: 15px;
-        }
-
-        .selected-group {
-            background-color: #e74a3b;
-            color: white;
-        }
-
-        .message-text {
-            white-space: pre-wrap;
-            overflow-wrap: anywhere;
-        }
-
-        .own-message {
-            background-color: #fff4f3;
-        }
-
-        .stat-card {
-            border-left: 4px solid #e74a3b;
-        }
-
-        .stat-number {
-            font-size: 32px;
-            font-weight: bold;
-            color: #e74a3b;
-        }
-
-        footer {
-            background-color: white;
-            padding: 20px;
-            text-align: center;
-        }
-    </style>
+    <link rel="stylesheet" href="/readin-demo/static/assets/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/readin-demo/static/assets/fonts/fontawesome-all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="/readin-demo/static/css/readin.css">
 
     
     
@@ -86,66 +20,78 @@ ReadIn - Message Search
 
 <body><div style="background:#1f2430;color:#e9e6e1;font:13px Arial,sans-serif;text-align:center;padding:8px 14px;position:relative;z-index:2000">Live demo of ReadIn with sample data. You're signed in as Valerie Luna (Security Admin). Saving is turned off. <a href="/#projects" style="color:#ffb27a;font-weight:600;margin-left:8px">&larr; Back to Ben Muya's portfolio</a></div>
 
-    <div class="container-fluid">
-        <div class="row">
+    <div id="wrapper">
 
-            <!-- Shared sidebar -->
-            <aside class="col-md-2 sidebar p-3">
-
-                <h4 class="mb-4">🔒 ReadIn</h4>
-
-                <nav class="nav flex-column">
-
-
-
-<a class="nav-link text-white px-3 py-2 " href="/readin-demo/">Home</a>
+        <!-- Shared sidebar -->
+        <!-- Shared navy sidebar -->
+<nav class="ri-sidebar" id="ri-sidebar">
+    <a class="ri-brand" href="/readin-demo/"><span class="ri-brand-icon"><i class="fas fa-shield-alt"></i></span>ReadIn</a>
+    <p class="ri-nav-label">Workspace</p>
+    <div class="nav flex-column">
 
 
 
-<a class="nav-link text-white px-3 py-2 " href="/readin-demo/employee-directory/">Employees</a>
+<a class="nav-link " href="/readin-demo/"><i class="fas fa-home"></i>Home</a>
 
 
 
-<a class="nav-link text-white px-3 py-2 " href="/readin-demo/workforce-dashboard/">Workforce Dashboard</a>
+<a class="nav-link " href="/readin-demo/employee-directory/"><i class="fas fa-users"></i>Employees</a>
 
 
 
-<a class="nav-link text-white px-3 py-2 " href="/readin-demo/group-directory/">Groups</a>
+<a class="nav-link " href="/readin-demo/workforce-dashboard/"><i class="fas fa-chart-pie"></i>Workforce Dashboard</a>
 
 
 
-<a class="nav-link text-white px-3 py-2 " href="/readin-demo/group-dashboard/">Group Dashboard</a>
+<a class="nav-link " href="/readin-demo/group-directory/"><i class="fas fa-layer-group"></i>Groups</a>
 
 
 
-<a class="nav-link text-white px-3 py-2 " href="/readin-demo/messages/">Group Chat</a>
+<a class="nav-link " href="/readin-demo/group-dashboard/"><i class="fas fa-chart-bar"></i>Group Dashboard</a>
 
 
 
-<a class="nav-link text-white px-3 py-2 active-link fw-bold" href="/readin-demo/message-search/">Message Search</a>
+<a class="nav-link " href="/readin-demo/messages/"><i class="far fa-comments"></i>Group Chat</a>
 
+
+
+<a class="nav-link active-link" href="/readin-demo/message-search/"><i class="fas fa-search"></i>Message Search</a>
 
 
 
 
 
-<a class="nav-link text-white px-3 py-2" href="/readin-demo/login/">Logout</a></nav>
 
-            </aside>
+<a class="nav-link" href="/readin-demo/login/"><i class="fas fa-sign-out-alt"></i>Logout</a></div>
+    <div class="ri-sidebar-foot">Unclassified / CUI only</div>
+</nav>
 
-            <!-- Main content -->
-            <div class="col-md-10 p-0 d-flex flex-column">
+        <div class="d-flex flex-column" id="content-wrapper">
 
-                <!-- Shared header -->
-                <header class="bg-white shadow-sm text-end p-3 mb-4">Valerie · vluna@readin.com · SecurityAdmin | ReadIn</header>
+            <!-- Shared header -->
+            <!-- Shared top bar: menu button (phones), page context, signed-in user -->
+<header class="ri-topbar">
+    <div class="d-flex align-items-center gap-3">
+        <button class="ri-menu-btn" type="button" onclick="document.body.classList.toggle('ri-nav-open')" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+        <span class="ri-topbar-title"><strong>ReadIn</strong> &middot; Secure messaging workspace</span>
+    </div>
+    <div class="ri-user">
+        <span class="ri-role">SecurityAdmin</span>
+        <span class="ri-avatar">V</span>
+        <span>
+            <span class="ri-user-name d-block">Valerie</span>
+            <span class="ri-user-email d-block">vluna@readin.com</span>
+        </span>
+    </div>
+</header>
 
-                <main class="container-fluid p-4 flex-grow-1">
+            <main class="ri-main flex-grow-1">
 
-                    <!-- Feedback messages -->
-                    
+                <!-- Feedback messages -->
+                
 
-                    <!-- Individual page content -->
-                    
+                <!-- Individual page content -->
+                
 <h2>Message Search</h2>
 
 <p class="text-muted">
@@ -164,7 +110,7 @@ ReadIn - Message Search
     <div class="card-body">
 
         <form method="GET"
-              action="#">
+              action="/readin-demo/message-search/">
 
             <div class="row mb-3">
 
@@ -373,7 +319,7 @@ ReadIn - Message Search
                 <div class="col-md-3">
 
                     <button type="submit"
-                            class="btn btn-danger w-100">
+                            class="btn btn-primary w-100">
                         Search
                     </button>
 
@@ -890,14 +836,10 @@ ReadIn - Message Search
 
 
 
-                </main>
+            </main>
 
-                <!-- Shared footer -->
-                <footer class="text-muted">
-                    Copyright &copy; ReadIn 2026
-                </footer>
-
-            </div>
+            <!-- Shared footer -->
+            <footer>Copyright &copy; ReadIn 2026</footer>
 
         </div>
     </div>

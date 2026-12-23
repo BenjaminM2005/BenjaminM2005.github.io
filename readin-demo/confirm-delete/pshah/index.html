@@ -6,53 +6,74 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
     <title>Confirm Delete - ReadIn</title>
     <link rel="stylesheet" href="/readin-demo/static/assets/bootstrap/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i&amp;display=swap">
     <link rel="stylesheet" href="/readin-demo/static/assets/fonts/fontawesome-all.min.css">
     <link rel="stylesheet" href="/readin-demo/static/assets/fonts/font-awesome.min.css">
     <link rel="stylesheet" href="/readin-demo/static/assets/fonts/fontawesome5-overrides.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="/readin-demo/static/css/readin.css">
 </head>
 
 <body id="page-top"><div style="background:#1f2430;color:#e9e6e1;font:13px Arial,sans-serif;text-align:center;padding:8px 14px;position:relative;z-index:2000">Live demo of ReadIn with sample data. You're signed in as Valerie Luna (Security Admin). Saving is turned off. <a href="/#projects" style="color:#ffb27a;font-weight:600;margin-left:8px">&larr; Back to Ben Muya's portfolio</a></div>
     <div id="wrapper">
-        <nav class="navbar align-items-start p-0 sidebar sidebar-dark bg-danger navbar-dark" style="min-width:220px;min-height:100vh;align-self:stretch;"><div class="container-fluid d-flex flex-column align-items-stretch p-0"><a class="navbar-brand text-white px-3 py-3" href="/readin-demo/">🔒 ReadIn</a><div class="nav flex-column">
+        <!-- Shared navy sidebar -->
+<nav class="ri-sidebar" id="ri-sidebar">
+    <a class="ri-brand" href="/readin-demo/"><span class="ri-brand-icon"><i class="fas fa-shield-alt"></i></span>ReadIn</a>
+    <p class="ri-nav-label">Workspace</p>
+    <div class="nav flex-column">
 
 
 
-<a class="nav-link text-white px-3 py-2 " href="/readin-demo/">Home</a>
+<a class="nav-link " href="/readin-demo/"><i class="fas fa-home"></i>Home</a>
 
 
 
-<a class="nav-link text-white px-3 py-2 " href="/readin-demo/employee-directory/">Employees</a>
+<a class="nav-link " href="/readin-demo/employee-directory/"><i class="fas fa-users"></i>Employees</a>
 
 
 
-<a class="nav-link text-white px-3 py-2 " href="/readin-demo/workforce-dashboard/">Workforce Dashboard</a>
+<a class="nav-link " href="/readin-demo/workforce-dashboard/"><i class="fas fa-chart-pie"></i>Workforce Dashboard</a>
 
 
 
-<a class="nav-link text-white px-3 py-2 " href="/readin-demo/group-directory/">Groups</a>
+<a class="nav-link " href="/readin-demo/group-directory/"><i class="fas fa-layer-group"></i>Groups</a>
 
 
 
-<a class="nav-link text-white px-3 py-2 " href="/readin-demo/group-dashboard/">Group Dashboard</a>
+<a class="nav-link " href="/readin-demo/group-dashboard/"><i class="fas fa-chart-bar"></i>Group Dashboard</a>
 
 
 
-<a class="nav-link text-white px-3 py-2 " href="/readin-demo/messages/">Group Chat</a>
+<a class="nav-link " href="/readin-demo/messages/"><i class="far fa-comments"></i>Group Chat</a>
 
 
 
-<a class="nav-link text-white px-3 py-2 " href="/readin-demo/message-search/">Message Search</a>
+<a class="nav-link " href="/readin-demo/message-search/"><i class="fas fa-search"></i>Message Search</a>
 
 
 
 
 
 
-<a class="nav-link text-white px-3 py-2" href="/readin-demo/login/">Logout</a></div></div></nav>
+<a class="nav-link" href="/readin-demo/login/"><i class="fas fa-sign-out-alt"></i>Logout</a></div>
+    <div class="ri-sidebar-foot">Unclassified / CUI only</div>
+</nav>
         <div class="d-flex flex-column" id="content-wrapper">
             <div id="content">
-                <header class="bg-white shadow-sm text-end p-3 mb-4">Valerie · vluna@readin.com · SecurityAdmin | ReadIn</header>
+                <!-- Shared top bar: menu button (phones), page context, signed-in user -->
+<header class="ri-topbar">
+    <div class="d-flex align-items-center gap-3">
+        <button class="ri-menu-btn" type="button" onclick="document.body.classList.toggle('ri-nav-open')" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+        <span class="ri-topbar-title"><strong>ReadIn</strong> &middot; Secure messaging workspace</span>
+    </div>
+    <div class="ri-user">
+        <span class="ri-role">SecurityAdmin</span>
+        <span class="ri-avatar">V</span>
+        <span>
+            <span class="ri-user-name d-block">Valerie</span>
+            <span class="ri-user-email d-block">vluna@readin.com</span>
+        </span>
+    </div>
+</header>
                 <div class="container-fluid">
                     <div class="d-sm-flex justify-content-between align-items-center mb-4">
                         <h3 class="text-dark mb-0">Delete Employee</h3><a class="btn btn-secondary" href="/readin-demo/employee-directory/">Back to Directory</a>
@@ -61,9 +82,9 @@
                         <div class="col-lg-6">
                             <div class="card shadow mb-4">
                                 <div class="card-header py-3">
-                                    <p class="text-danger m-0 fw-bold">Confirm Delete</p>
+                                    <p class="text-primary m-0 fw-bold">Confirm Delete</p>
                                 </div>
-                                <div class="card-body text-center"><i class="fas fa-user-times text-danger mb-3 fa-4x"></i>
+                                <div class="card-body text-center"><i class="fas fa-user-times text-primary mb-3 fa-4x"></i>
                                     <!-- The heading says "Deactivate" when the employee has sent messages (BR5) -->
                                     <h5 class="text-dark mb-3">Delete this employee account?</h5>
                                     <!-- The employee's details, from the database -->
@@ -81,7 +102,7 @@
                                     <p class="text-muted mb-3">If this employee has sent any messages, the account will be deactivated instead, so the messages stay on record.</p>
                                     
                                     <!-- method="post" sends the delete request; the email stays in the URL -->
-                                    <form method="post" action="#"><input type="hidden" name="csrf_token" value="2e2e6202f629264a52f2a1eba947371e52a1c48ecc846a27fc779d49a6ee9a31">
+                                    <form method="post" action="/readin-demo/confirm-delete/pshah/"><input type="hidden" name="csrf_token" value="demo">
                                         <!-- The button says "Deactivate" when the employee has messages -->
                                         <div class="mt-0 mb-0"><button class="btn btn-danger" type="submit">Confirm Delete</button><a class="btn btn-secondary ms-2" href="/readin-demo/employee-directory/">Cancel</a></div>
                                     </form>
